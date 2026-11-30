@@ -146,6 +146,12 @@
       </section>
       <section id="feedback-view" class="view" hidden><div class="panel"><header class="panel-head"><h2>Feedback</h2><a href="/feedback" target="_blank">Feedback page ↗</a></header><div id="feedback-list"></div><div class="feedback-paging"><button id="feedback-prev" class="btn">←</button><span id="feedback-page"></span><button id="feedback-next" class="btn">→</button></div></div></section><section id="testers-view" class="view" hidden><div class="panel"><header class="panel-head"><h2>Testeurs · Testers</h2><a href="/testers" target="_blank">Signup page ↗</a></header><div id="testers-list" class="table-wrap"></div></div></section>
       <section id="learners-view" class="view" hidden>
+        <section class="panel downloads-panel">
+          <header class="panel-head"><h2 data-i18n="First-time iOS downloads">Premiers téléchargements iOS</h2>
+            <label class="btn report-import"><span data-i18n="Import Apple reports">Importer des rapports Apple</span><input type="file" id="download-import" multiple accept=".txt,.tsv,.gz" aria-label="Importer des rapports Apple" data-i18n-aria-label="Import Apple reports"></label></header>
+          <p id="download-status" role="status"></p><div id="download-summary"></div>
+        </section>
+        <h2 data-i18n="Learner accounts">Comptes apprenants</h2>
         <div id="learner-stats" class="stats"></div>
         <div class="toolbar">
           <label class="search"><svg><use href="#i-search"/></svg><input id="learner-search" type="search" placeholder="Rechercher un nom ou une adresse e-mail" data-i18n-placeholder="Search names and emails" aria-label="Rechercher des apprenants" data-i18n-aria-label="Search learners"></label>

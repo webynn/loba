@@ -1,3 +1,4 @@
+import { dailyDownloads } from './apple-downloads.js';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { hashToken, verifyPassword, validateLesson, validateLanguage, validateLearner, LEARNER_PASSWORD_MIN, sniffAudio, AUDIO_MAX_BYTES, LANGUAGE_CODE, fail } from './security.js';
@@ -162,7 +163,7 @@ export function createApp(store, {origin, production = false, google = null, sen
       if (path.startsWith('/api/')) {
         if (!['GET','HEAD'].includes(method)) {
           if (!allowedOrigins.has(req.headers.origin)) throw fail(403, 'Request origin is not allowed.');
-          if (path !== '/api/admin/audio' && path !== '/api/admin/music/upload' && !(req.headers['content-type'] || '').startsWith('application/json')) throw fail(415, 'Use application/json.');
+          if (path !== '/api/admin/ios-downloads' && path !== '/api/admin/audio' && path !== '/api/admin/music/upload' && !(req.headers['content-type'] || '').startsWith('application/json')) throw fail(415, 'Use application/json.');
         }
         if (path.startsWith('/api/learn/')) {
           if (path === '/api/learn/auth-options' && method === 'GET') return json(200, {google:!!google, googleOrigin:google?.origin || null, app:!!google, appProtocol:google ? 2 : null});
@@ -392,6 +393,14 @@ export function createApp(store, {origin, production = false, google = null, sen
           const raw = new URL(req.url, origin).searchParams.get('page') || '1';
           if (!/^[1-9]\d{0,6}$/.test(raw)) throw fail(400, 'Invalid activity page.');
           return json(200, await store.activityPage(Number(raw), 20));
+        }
+        if (path === '/api/admin/ios-downloads') {
+          if (method === 'POST') {
+            const report = dailyDownloads(await bytes(req, 8 * 1024 * 1024));
+            await store.saveDownloadDay(report);
+            return json(200, {day: report.day});
+          }
+          if (method === 'GET') return json(200, {days: await store.downloadDays()});
         }
         if (path === '/api/admin/learners' && method === 'GET') return json(200,{learners:(await store.learnerList()).map(learnerSummary)});
         if (path === '/api/admin/accounts' && method === 'GET') return json(200,{accounts:await store.pendingAccounts()});

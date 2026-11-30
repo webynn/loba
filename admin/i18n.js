@@ -1,6 +1,24 @@
 // Studio UI only: lesson content and input values are never translated.
 const StudioI18n = (() => {
   const messages = {
+  "First-time iOS downloads": "Premiers téléchargements iOS",
+  "Import Apple reports": "Importer des rapports Apple",
+  "Learner accounts": "Comptes apprenants",
+  "Import daily Summary Sales Reports from App Store Connect to see downloads by day and territory.": "Importez les rapports de ventes quotidiens « Summary Sales » d’App Store Connect pour afficher les téléchargements par jour et par territoire.",
+  "Total across imported reports": "Total des rapports importés",
+  "reported days": "jours couverts",
+  "Downloads per day": "Téléchargements par jour",
+  "View daily counts": "Voir les chiffres par jour",
+  "Downloads by country or region": "Téléchargements par pays ou région",
+  "No first-time downloads in these reports.": "Aucun premier téléchargement dans ces rapports.",
+  "Reports imported": "Rapports importés",
+  "Importing": "Importation",
+  "Invalid or oversized gzip report.": "Rapport gzip invalide ou trop volumineux.",
+  "Choose an Apple daily Summary Sales Report.": "Sélectionnez un rapport quotidien Summary Sales d’Apple.",
+  "Choose a single daily report.": "Sélectionnez un rapport portant sur une seule journée.",
+  "Invalid territory or units.": "Territoire ou quantité non valide.",
+  "This report contains no CongoLingo records.": "Ce rapport ne contient aucune ligne pour CongoLingo."
+,
   "Sign-in method": "Mode de connexion",
   "All sign-in methods": "Toutes les connexions",
   "Email and password": "E-mail et mot de passe",

@@ -250,6 +250,12 @@ export class Store {
    * Every learner with a summary of their saved progress. Progress is the learner app's own JSON,
    * so values are read as text here and checked in JavaScript rather than cast in SQL.
    */
+  async saveDownloadDay({day,countries}) {
+    await this.pool.query('INSERT INTO studio_ios_download_days(day,countries) VALUES($1,$2) ON CONFLICT(day) DO UPDATE SET countries=EXCLUDED.countries', [day,countries]);
+  }
+  async downloadDays() {
+    return (await this.pool.query("SELECT to_char(day,'YYYY-MM-DD') AS day,countries FROM studio_ios_download_days ORDER BY day")).rows;
+  }
   async learnerList() {
     return (await this.pool.query(`SELECT l.id,l.name,l.email,l.created_at,p.updated_at,(l.google_sub IS NOT NULL) AS google_linked,(l.password_hash IS NOT NULL) AS password_login,
         p.state->>'lang' AS lang,p.state->>'xp' AS xp,p.state->>'streak' AS streak,p.state->>'bestStreak' AS best_streak,

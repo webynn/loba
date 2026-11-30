@@ -83,7 +83,7 @@ function navigate(view) {
   if(view==='feedback') loadFeedback(1);
   if(view==='testers') loadTesters();
   if(view==='accounts') refreshAccounts();
-  if(view==='learners') loadLearners();
+  if(view==='learners') { loadDownloads(); loadLearners(); }
   if(view==='activity') loadActivity(1);
   for(const section of document.querySelectorAll('.view')) section.hidden=section.id!==view+'-view';
   document.querySelectorAll('.nav-item').forEach(b=>{ const on=b.dataset.view===view; b.classList.toggle('active',on); if(on)b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
@@ -503,7 +503,7 @@ $('lesson-form').onchange=e=>{ if(e.target.type==='radio') { state.dirty=true; u
 $('learner-search').oninput=e=>{ state.learnerSearch=e.target.value; renderLearners(); };
 $('learner-language').onchange=e=>{ state.learnerLanguage=e.target.value; renderLearners(); };
 $('learner-provider').onchange=e=>{state.learnerProvider=e.target.value;renderLearners();};
-$('refresh-learners').onclick=loadLearners;
+$('refresh-learners').onclick=()=>{ loadDownloads(); loadLearners(); };
 $('refresh-activity').onclick=()=>loadActivity(1);
 $('activity-prev').onclick=()=>loadActivity(state.activityPage-1);
 $('activity-next').onclick=()=>loadActivity(state.activityPage+1);
@@ -692,3 +692,66 @@ async function loadFeedback(page){
 }
 $('feedback-prev').onclick=()=>loadFeedback(feedbackPage-1);
 $('feedback-next').onclick=()=>loadFeedback(feedbackPage+1);
+
+let downloadRequest = 0;
+async function loadDownloads() {
+  const request = ++downloadRequest;
+  const target = $('download-summary');
+  try {
+    const {days} = await api('/api/admin/ios-downloads');
+    if (request !== downloadRequest) return;
+    if (!days.length) {
+      target.innerHTML = '<p class="muted">'+t('Import daily Summary Sales Reports from App Store Connect to see downloads by day and territory.')+'</p>';
+      return;
+    }
+    const locale = StudioI18n.locale;
+    const format = new Intl.NumberFormat(locale);
+    const names = new Intl.DisplayNames([locale], {type:'region'});
+    const calendar = new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+    const byCountry = new Map();
+    const totals = days.map(({day,countries})=>{
+      let count = 0;
+      for (const [country,n] of Object.entries(countries)) {
+        byCountry.set(country,(byCountry.get(country)||0)+n);
+        count += n;
+      }
+      return {time:Date.parse(day),label:calendar.format(Date.parse(day)),count};
+    });
+    const total = totals.reduce((sum,d)=>sum+d.count,0);
+    const max = totals.reduce((largest,d)=>Math.max(largest,d.count),1);
+    const span = (totals.at(-1).time-totals[0].time)/86400000+1;
+    const bars = totals.map(d=>{
+      const x = (0.5+(d.time-totals[0].time)/86400000)*600/span;
+      const height = 124*d.count/max;
+      const width = Math.min(32,440/span);
+      return '<rect x="'+(x-width/2)+'" y="'+(136-height)+'" width="'+width+'" height="'+Math.max(1,height)+'" rx="1" fill="#226a55"><title>'+esc(d.label)+' · '+d.count+'</title></rect>';
+    }).join('');
+    const territories = [...byCountry].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+    const items = territories.map(([code,n])=>'<li><span>'+esc(names.of(code))+'</span><strong>'+format.format(n)+'</strong></li>').join('');
+    target.innerHTML = '<strong class="download-total">'+format.format(total)+'</strong><p class="download-range">'+t('Total across imported reports')+' · '+days.length+' '+t('reported days')+'</p>'+
+      '<div class="download-grid"><div><h3>'+t('Downloads per day')+'</h3><svg role="img" aria-label="'+t('Downloads per day')+'" viewBox="-48 0 654 148"><text x="-5" y="16" text-anchor="end" font-size="12">'+format.format(max)+'</text><text x="-5" y="139" text-anchor="end" font-size="12">0</text><path d="M0 136 H600 M0 74 H600 M0 12 H600" stroke="#d1d9cc" fill="none"/>'+bars+'</svg>'+
+      '<div class="download-axis"><span>'+esc(totals[0].label)+'</span><span>'+esc(totals.at(-1).label)+'</span></div>'+
+      '<details><summary>'+t('View daily counts')+'</summary><table><tbody>'+totals.map(d=>'<tr><th scope="row">'+esc(d.label)+'</th><td>'+format.format(d.count)+'</td></tr>').join('')+'</tbody></table></details></div>'+
+      '<div><h3>'+t('Downloads by country or region')+'</h3>'+(items?'<ol>'+items+'</ol>':'<p>'+t('No first-time downloads in these reports.')+'</p>')+'</div></div>';
+  } catch(error) { if(request===downloadRequest) target.textContent=error.message; }
+}
+
+$('download-import').onchange = async event => {
+  const input = event.currentTarget;
+  const files = Array.from(input.files);
+  const status = $('download-status');
+  input.disabled = true;
+  let completed = 0;
+  try {
+    for (const file of files) {
+      status.textContent = t('Importing')+' '+file.name;
+      await api('/api/admin/ios-downloads',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:file});
+      completed++;
+    }
+    status.textContent = t('Reports imported')+' · '+completed;
+  } catch(error) {
+    status.textContent = files[completed].name+' · '+error.message+' ('+completed+'/'+files.length+')';
+  } finally {
+    input.value = ''; input.disabled = false; await loadDownloads();
+  }
+};
