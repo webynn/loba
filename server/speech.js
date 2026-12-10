@@ -1,0 +1,33 @@
+import {fail} from './security.js';
+
+export function speechLab(env = process.env, request = fetch) {
+  const {SPEECH_MODAL_URL:url, SPEECH_MODAL_KEY:key, SPEECH_MODAL_SECRET:secret, SPEECH_ELEVEN_KEY:scribe} = env;
+  const available = {
+    meta: Boolean(key && secret && /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)?\.modal\.run\/?$/.test(url)),
+    scribe: Boolean(scribe)
+  };
+  async function run(provider, pcm) {
+    if (!available[provider] || !['meta','scribe'].includes(provider)) throw fail(503, 'Provider unavailable.');
+    const start = performance.now();
+    let target = url, headers = {'Modal-Key':key,'Modal-Secret':secret,'Content-Type':'application/octet-stream'}, body = pcm;
+    if (provider === 'scribe') {
+      target = 'https://api.elevenlabs.io/v1/speech-to-text';
+      headers = {'xi-api-key':scribe};
+      body = new FormData();
+      body.set('file', new Blob([pcm]), 'speech.pcm');
+      body.set('file_format','pcm_s16le_16');
+      body.set('model_id','scribe_v3');
+      body.set('language_code','lin');
+    }
+    try {
+      const res = await request(target,{method:'POST',headers,body,redirect:'error',signal:AbortSignal.timeout(140000)});
+      if (!res.ok) throw Error();
+      const {text} = await res.json();
+      if (typeof text !== 'string' || text.length > 4000) throw Error();
+      return {text,ms:Math.round(performance.now()-start)};
+    } catch {
+      throw fail(502,'Transcription failed. Check the provider connection.');
+    }
+  }
+  return {available,run};
+}

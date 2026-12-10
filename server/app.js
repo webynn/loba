@@ -1,3 +1,4 @@
+import {speechLab} from './speech.js';
 import { dailyDownloads } from './apple-downloads.js';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -77,7 +78,7 @@ function progressState(value) {
   return value;
 }
 
-export function createApp(store, {origin, production = false, google = null, sendReset = null, learnDir = new URL('../learn/dist/', import.meta.url)}) {
+export function createApp(store, {origin, production = false, speech = speechLab(), google = null, sendReset = null, learnDir = new URL('../learn/dist/', import.meta.url)}) {
   // Explicit production domains; never trust arbitrary Host or forwarded headers.
   const allowedOrigins = new Set([origin, ...(production ? ['https://congolingo.com', 'https://www.congolingo.com', 'https://studio.congolingo.com'] : [])]);
   const cookieName = production ? '__Host-loba_session' : 'loba_session';
@@ -163,7 +164,7 @@ export function createApp(store, {origin, production = false, google = null, sen
       if (path.startsWith('/api/')) {
         if (!['GET','HEAD'].includes(method)) {
           if (!allowedOrigins.has(req.headers.origin)) throw fail(403, 'Request origin is not allowed.');
-          if (path !== '/api/admin/ios-downloads' && path !== '/api/admin/audio' && path !== '/api/admin/music/upload' && !(req.headers['content-type'] || '').startsWith('application/json')) throw fail(415, 'Use application/json.');
+          if (path !== '/api/learn/speech' && path !== '/api/admin/speech' && path !== '/api/admin/ios-downloads' && path !== '/api/admin/audio' && path !== '/api/admin/music/upload' && !(req.headers['content-type'] || '').startsWith('application/json')) throw fail(415, 'Use application/json.');
         }
         if (path.startsWith('/api/learn/')) {
           if (path === '/api/learn/auth-options' && method === 'GET') return json(200, {google:!!google, googleOrigin:google?.origin || null, app:!!google, appProtocol:google ? 2 : null});
@@ -306,6 +307,21 @@ export function createApp(store, {origin, production = false, google = null, sen
           const learner = token ? await store.learnerSession(hashToken(token)) : null;
           if (path === '/api/learn/me' && method === 'GET') return json(200, learner ? {learner:publicLearner(learner), progress:await store.progress(learner.id)} : {learner:null});
           if (!learner) throw fail(401, 'Sign in to continue.');
+          if (path === '/api/learn/speech') {
+            if (method === 'GET') return json(200,{available:speech.available.meta});
+            if (method !== 'POST') throw fail(405,'Method not allowed.');
+            if (!speech.available.meta) throw fail(503,'Speaking practice is unavailable.');
+            if (req.headers['content-type'] !== 'application/octet-stream') throw fail(415,'Expected PCM audio.');
+            // 8 seconds of signed little-endian mono audio at 16 kHz. Never persist a learner clip.
+            const pcm = await bytes(req,256000);
+            if (pcm.length < 8000 || pcm.length % 2) throw fail(400,'Invalid audio.');
+            let peak=0;
+            for (let i=0;i<pcm.length;i+=2) peak=Math.max(peak,Math.abs(pcm.readInt16LE(i)));
+            if (peak < 100) return json(200,{text:''});
+            if (!await store.loginAllowed(hashToken('learner-speech:'+learner.id))) throw fail(429,'Try again in 15 minutes.');
+            const {text} = await speech.run('meta',pcm);
+            return json(200,{text});
+          }
           if (path === '/api/learn/progress' && method === 'PUT') {
             const input = await body(req, PROGRESS_MAX_BYTES);
             return json(200, await store.saveProgress(learner.id, progressState(input?.state)));
@@ -369,6 +385,17 @@ export function createApp(store, {origin, production = false, google = null, sen
         if (!user) throw fail(401, 'Sign in to continue.');
         if (path === '/api/auth/me' && method === 'GET') return json(200,{user});
         if (path === '/api/auth/logout' && method === 'POST') { await store.logout(tokenHash); res.setHeader('Set-Cookie',cookie('',0)); return json(200,{ok:true}); }
+        if (path === '/api/admin/speech') {
+          if (method === 'GET') return json(200,speech.available);
+          if (method !== 'POST') throw fail(405,'Method not allowed.');
+          const provider = new URL(req.url,origin).searchParams.get('provider');
+          if (!['meta','scribe'].includes(provider)) throw fail(400,'Unknown provider.');
+          if (req.headers['content-type'] !== 'application/octet-stream') throw fail(415,'Expected PCM audio.');
+          const pcm = await bytes(req, 20 * 16000 * 2);
+          if (pcm.length < 3200 || pcm.length % 2) throw fail(400,'Invalid audio.');
+          if (!await store.loginAllowed(hashToken('speech:' + provider + ':' + user.email))) throw fail(429,'Try again in 15 minutes.');
+          return json(200,await speech.run(provider,pcm));
+        }
         if (path === '/api/admin/feedback' && method === 'GET') {
           const raw = new URL(req.url, origin).searchParams.get('page') || '1';
           if (!/^[1-9]\d{0,6}$/.test(raw)) throw fail(400, 'Invalid page.');
@@ -463,7 +490,7 @@ export function createApp(store, {origin, production = false, google = null, sen
         res.writeHead(302, {Location: studioHost ? '/studio' : '/learn/'}); return res.end();
       }
       if (path === '/learn' || path.startsWith('/learn/')) return await serveLearn(res, path, method, learnDir);
-      const files = {'/reset-password':'../recovery/index.html','/reset-password/':'../recovery/index.html','/recovery/form.js':'../recovery/form.js','/recovery/style.css':'../recovery/style.css','/support':'../mobile/support.html','/support/':'../mobile/support.html','/privacy':'../mobile/privacy.html','/privacy/':'../mobile/privacy.html','/feedback':'../feedback/index.html','/feedback/':'../feedback/index.html','/feedback/app.js':'../feedback/app.js','/feedback/style.css':'../feedback/style.css','/creators':'../creators/index.html','/creators/':'../creators/index.html','/creators/app.js':'../creators/app.js','/creators/style.css':'../creators/style.css','/testers':'../testers/index.html','/testers/':'../testers/index.html','/testers/app.js':'../testers/app.js','/testers/style.css':'../testers/style.css','/studio':'../admin/index.html','/studio/':'../admin/index.html','/admin':'../admin/index.html','/admin/':'../admin/index.html','/admin/i18n.js':'../admin/i18n.js','/admin/audio-cleanup.js':'../admin/audio-cleanup.js','/admin/app.js':'../admin/app.js','/admin/style.css':'../admin/style.css','/privacy.html':'../privacy.html','/manifest.webmanifest':'../manifest.webmanifest','/icons/icon-192.png':'../icons/icon-192.png','/icons/icon-512.png':'../icons/icon-512.png','/icons/icon-maskable-512.png':'../icons/icon-maskable-512.png','/icons/apple-touch-icon.png':'../icons/apple-touch-icon.png'};
+      const files = {'/reset-password':'../recovery/index.html','/reset-password/':'../recovery/index.html','/recovery/form.js':'../recovery/form.js','/recovery/style.css':'../recovery/style.css','/support':'../mobile/support.html','/support/':'../mobile/support.html','/privacy':'../mobile/privacy.html','/privacy/':'../mobile/privacy.html','/feedback':'../feedback/index.html','/feedback/':'../feedback/index.html','/feedback/app.js':'../feedback/app.js','/feedback/style.css':'../feedback/style.css','/creators':'../creators/index.html','/creators/':'../creators/index.html','/creators/app.js':'../creators/app.js','/creators/style.css':'../creators/style.css','/testers':'../testers/index.html','/testers/':'../testers/index.html','/testers/app.js':'../testers/app.js','/testers/style.css':'../testers/style.css','/studio':'../admin/index.html','/studio/':'../admin/index.html','/admin':'../admin/index.html','/admin/':'../admin/index.html','/admin/i18n.js':'../admin/i18n.js','/admin/audio-cleanup.js':'../admin/audio-cleanup.js','/admin/speech.js':'../admin/speech.js','/admin/app.js':'../admin/app.js','/admin/style.css':'../admin/style.css','/privacy.html':'../privacy.html','/manifest.webmanifest':'../manifest.webmanifest','/icons/icon-192.png':'../icons/icon-192.png','/icons/icon-512.png':'../icons/icon-512.png','/icons/icon-maskable-512.png':'../icons/icon-maskable-512.png','/icons/apple-touch-icon.png':'../icons/apple-touch-icon.png'};
       const file = path === '/signup' || path === '/signup/' ? '../admin/index.html' : files[path]; if (!file) throw fail(404,'Page not found.');
       res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
       const ext = file.split('.').at(-1);

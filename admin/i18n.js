@@ -1,6 +1,25 @@
 // Studio UI only: lesson content and input values are never translated.
 const StudioI18n = (() => {
   const messages = {
+  "Try a Lingala lesson clip": "Essayer un extrait en lingala",
+  "Lesson audio unavailable.": "Extrait indisponible.",
+  "Speech Lab": "Labo vocal",
+  "Kinshasa Lingala \u00b7 20 seconds maximum": "Lingala de Kinshasa · 20 secondes maximum",
+  "Try a greeting, a longer sentence or a mix of Lingala and French.": "Essayez une salutation, une phrase plus longue ou un mélange de lingala et de français.",
+  "What did you say?": "Qu’avez-vous dit ?",
+  "Use a recording you have permission to share. Only the audio goes to the selected services when you press Transcribe.": "Utilisez un enregistrement que vous pouvez partager. Seul le son est envoyé aux services choisis quand vous appuyez sur Transcrire.",
+  "Transcribe": "Transcrire",
+  "Clear": "Effacer",
+  "Lower word error rate means a closer transcript. This does not measure pronunciation.": "Un taux d’erreur plus faible indique une transcription plus fidèle. La prononciation n’est pas évaluée.",
+  "No speech service connected.": "Aucun service vocal connecté.",
+  "Choose a valid audio clip up to 20 seconds and 5 MB.": "Choisissez un extrait audio valide de 20 secondes et 5 Mo maximum.",
+  "Microphone unavailable.": "Micro indisponible.",
+  "Transcribing\u2026": "Transcription en cours…",
+  "No speech recognized.": "Aucune parole reconnue.",
+  "Word error rate": "Taux d’erreur par mot",
+  "Provider unavailable.": "Service indisponible.",
+  "Transcription failed. Check the provider connection.": "Échec de la transcription. Vérifiez la connexion au service.",
+
   "First-time iOS downloads": "Premiers téléchargements iOS",
   "Import Apple reports": "Importer des rapports Apple",
   "Learner accounts": "Comptes apprenants",

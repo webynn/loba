@@ -501,3 +501,84 @@ test('public password reset links load the recovery form and both assets', async
     assert.equal((await invoke(app, {url})).status, 200);
   }
 });
+
+test('Speech Lab requires a Studio session, origin, bounded PCM and rate allowance', async()=>{
+  const store=fakeStore(), token='a'.repeat(64);
+  store.sessions.set(hashToken(token),{email:'private@example.com'});
+  let calls=0;
+  const speech={available:{meta:true,scribe:false}, async run(provider,pcm){
+    calls++; assert.equal(provider,'meta'); assert.equal(pcm.length,32000); return {text:'Mbote'};
+  }};
+  const app=createApp(store,{origin,speech});
+  const url='/api/admin/speech', headers={origin,cookie:'loba_session='+token,'content-type':'application/octet-stream'};
+  const send=opts=>invoke(app,{url:url+'?provider=meta',method:'POST',headers,raw:Buffer.alloc(32000),...opts});
+  assert.equal((await invoke(app,{url})).status,401);
+  assert.deepEqual((await invoke(app,{url,headers})).data,speech.available);
+  assert.equal((await send({headers:{...headers,cookie:''}})).status,401);
+  assert.equal((await send({headers:{...headers,origin:'https://evil.example'}})).status,403);
+  assert.equal((await send({raw:Buffer.alloc(3201)})).status,400);
+  assert.equal((await send({raw:Buffer.alloc(640002)})).status,413);
+  assert.equal((await send({url:url+'?provider=other'})).status,400);
+  store.allowed=false;
+  assert.equal((await send()).status,429);
+  store.allowed=true;
+  assert.equal((await send()).data.text,'Mbote');
+  assert.equal(calls,1);
+});
+
+test('Speech Lab isolates keys and never exposes upstream error bodies',async()=>{
+  const {speechLab}=await import('../server/speech.js');
+  const env={SPEECH_MODAL_URL:'https://test--lab.modal.run',SPEECH_MODAL_KEY:'key',SPEECH_MODAL_SECRET:'secret',SPEECH_ELEVEN_KEY:'other'};
+  const seen=[];
+  const lab=speechLab(env,async(url,opts)=>{
+    seen.push({url,...opts});
+    return new Response(JSON.stringify({text:'Mbote'}));
+  });
+  assert.deepEqual(speechLab({}).available,{meta:false,scribe:false});
+  assert.equal(speechLab({...env,SPEECH_MODAL_URL:'https://test.modal.run.fake.com'}).available.meta,false);
+  assert.equal(speechLab({...env,SPEECH_MODAL_URL:'https://test--lab.us-east.modal.run'}).available.meta,true);
+  assert.equal(speechLab({...env,SPEECH_MODAL_URL:'https://test--lab.us-east.modal.run@fake.com'}).available.meta,false);
+  const pcm=Buffer.alloc(32000);
+  assert.equal((await lab.run('meta',pcm)).text,'Mbote');
+  await lab.run('scribe',pcm);
+  assert.equal(seen[0].body,pcm);
+  assert.equal(seen[0].headers['Modal-Secret'],'secret');
+  assert.equal(seen[0].headers['xi-api-key'],undefined);
+  assert.equal(seen[1].headers['Modal-Secret'],undefined);
+  assert.equal(seen[1].body.get('language_code'),'lin');
+  assert.equal(seen[1].body.get('file').size,pcm.length);
+  await assert.rejects(speechLab(env,async()=>new Response('private',{status:500})).run('meta',pcm),/Transcription failed/);
+});
+
+test('Speech Lab counts substitutions, insertions and omissions with Lingala orthography',async()=>{
+  const {runInNewContext}=await import('node:vm');
+  const wer=runInNewContext((await readFile(new URL('../admin/speech.js',import.meta.url),'utf8'))+'\nwordError');
+  assert.equal(wer('Mbote, sango nini?', 'mbote sango nini'),0);
+  assert.equal(wer('Sango nini','Sango'),50);
+  assert.equal(wer('Sango nini','Sango nini lelo'),50);
+  assert.equal(wer('ɛ','e'),100);
+  assert.equal(wer('',''),null);
+});
+
+test('Speech practice restricts recordings to authenticated learners and the Lingala service',async()=>{
+  const store=fakeStore(), token='d'.repeat(64), url='/api/learn/speech';
+  store.learnersMap.set('speaker',{id:'speaker',email:'student@example.com',name:'Student'});
+  store.learnerSessions.set(hashToken(token),'speaker');
+  const headers={origin,cookie:'loba_learner='+token,'content-type':'application/octet-stream'};
+  const calls=[];
+  const speech={available:{meta:true},run:async(p,pcm)=>{calls.push(p);return {text:'Sango nini?',ms:510}}};
+  const app=createApp(store,{origin,speech});
+  const send=(opts={})=>invoke(app,{url,method:'POST',headers,raw:Buffer.alloc(32000,10),...opts});
+  assert.equal((await send({headers:{...headers,cookie:''}})).status,401);
+  assert.equal((await send({headers:{...headers,origin:'https://fake.example'}})).status,403);
+  assert.equal((await send({raw:Buffer.alloc(256002)})).status,413);
+  assert.equal((await send({raw:Buffer.alloc(32001)})).status,400);
+  assert.deepEqual((await send({raw:Buffer.alloc(32000)})).data,{text:''});
+  assert.deepEqual((await send({url:url+'?provider=scribe'})).data,{text:'Sango nini?'});
+  store.allowed=false;
+  assert.equal((await send()).status,429);
+  speech.available.meta=false;
+  assert.equal((await send()).status,503);
+  assert.deepEqual(calls,['meta']);
+  assert.equal(store.audioMap.size,0);
+});

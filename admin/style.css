@@ -560,3 +560,13 @@ body:has(#workspace:not([hidden])) > .studio-language { display: none; }
 .download-grid details {margin-top:12px}
 .download-grid details table {width:100%}
 @media(max-width:720px){.download-grid{grid-template-columns:1fr;gap:8px}}
+
+.speech-panel {display:grid;gap:18px;padding:clamp(16px,3vw,32px);margin-top:20px}
+.speech-panel audio,.speech-panel input[type=file] {max-width:100%}
+.speech-actions {display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.speech-actions label {display:flex;gap:6px;align-items:center;font-weight:700}
+.speech-actions label:has(:disabled) {opacity:.55}
+#speech-output {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+#speech-output article {border-radius:18px;background:#f4f6ff;padding:20px;color:#2e2664;overflow-wrap:anywhere}
+#speech-output p {font-size:1.15rem;line-height:1.5}
+#speech-status:empty,#speech-output:empty {display:none}

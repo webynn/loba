@@ -21,7 +21,7 @@ function applyVars(root=document) {
   root.querySelectorAll('[data-c]').forEach(el=>el.style.setProperty('--c',el.dataset.c));
   root.querySelectorAll('[data-pct]').forEach(el=>el.style.setProperty('--pct',el.dataset.pct+'%'));
 }
-function showLogin() { $('loading').hidden=true; $('workspace').hidden=true; $('login').hidden=false; const signup=location.pathname.replace(/\/$/,'')==='/signup'; $('login-form').hidden=signup; $('signup-form').hidden=!signup; }
+function showLogin() { lab.clear(); $('loading').hidden=true; $('workspace').hidden=true; $('login').hidden=false; const signup=location.pathname.replace(/\/$/,'')==='/signup'; $('login-form').hidden=signup; $('signup-form').hidden=!signup; }
 function showWorkspace(user) { $('loading').hidden=true; $('login').hidden=true; $('workspace').hidden=false; $('user-email').textContent=user.email; $('avatar').textContent=user.email[0].toUpperCase(); }
 
 const lang = code => state.languages.find(l=>l.code===code) || {code,name_en:code.toUpperCase(),name_fr:code.toUpperCase(),color:'#98a2b3',published:false,position:999};
@@ -73,10 +73,14 @@ const views = () => ({
   languages:[t("Languages"),t("Every language CongoLingo teaches, and whether learners can see it."),'language'],
   learners:[t('Learners'),t('Everyone who created an account in the learner app, and how far they’ve got.'),null],
   accounts:[t("Team"),t("People who can edit lessons in Studio."),null],
+  speech:[t('Speech Lab'),t('Kinshasa Lingala · 20 seconds maximum'),null],
   music:[t('Music'),t('Childhood songs, ready for a new generation.'),null],
   activity:[t("Activity"),t("What your team has created, edited and published."),null],
 });
+const lab = createSpeechLab($,t,api);
 function navigate(view) {
+  if(state.view==='speech' && view!=='speech') lab.clear();
+  if(view==='speech') lab.connect();
   state.view=view;
   for(const audio of document.querySelectorAll('#music-list audio')) audio.pause();
   if(view==='music') loadMusic();
