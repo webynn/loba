@@ -35,5 +35,6 @@ export function speechLab(env = process.env, request = fetch) {
     }
   }
   // Studio can validate a new model before enabling learner uploads.
-  return {available,run,learnerEnabled:env.SPEECH_LEARNERS_ENABLED === 'true'};
+  return {available,run,learnerEnabled:env.SPEECH_LEARNERS_ENABLED === 'true',
+    callsEnabled:env.SPEECH_LEARNERS_ENABLED === 'calls'};
 }

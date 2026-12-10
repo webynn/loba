@@ -308,7 +308,10 @@ export function createApp(store, {origin, production = false, speech = speechLab
           if (path === '/api/learn/me' && method === 'GET') return json(200, learner ? {learner:publicLearner(learner), progress:await store.progress(learner.id)} : {learner:null});
           if (!learner) throw fail(401, 'Sign in to continue.');
           if (path === '/api/learn/speech') {
-            const available = speech.available.meta && speech.learnerEnabled === true;
+            // A calls-only rollout leaves the older record-and-send screens unchanged.
+            // Mode selects the UI contract. Authentication and limits apply to both.
+            const call = new URL(req.url,origin).searchParams.get('mode') === 'call';
+            const available = speech.available.meta && (speech.learnerEnabled === true || (call && speech.callsEnabled === true));
             if (method === 'GET') return json(200,{available});
             if (method !== 'POST') throw fail(405,'Method not allowed.');
             if (!available) throw fail(503,'Speaking practice is unavailable.');
@@ -320,8 +323,8 @@ export function createApp(store, {origin, production = false, speech = speechLab
             for (let i=0;i<pcm.length;i+=2) peak=Math.max(peak,Math.abs(pcm.readInt16LE(i)));
             if (peak < 100) return json(200,{text:''});
             if (!await store.loginAllowed(hashToken('learner-speech:'+learner.id))) throw fail(429,'Try again in 15 minutes.');
-            const {text} = await speech.run('meta',pcm);
-            return json(200,{text});
+            const {text,ms} = await speech.run('meta',pcm);
+            return json(200,call ? {text,ms,provider:'meta'} : {text});
           }
           if (path === '/api/learn/progress' && method === 'PUT') {
             const input = await body(req, PROGRESS_MAX_BYTES);

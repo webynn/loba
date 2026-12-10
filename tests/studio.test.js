@@ -587,3 +587,38 @@ test('Speech practice restricts recordings to authenticated learners and the Lin
   assert.deepEqual(calls,['meta']);
   assert.equal(store.audioMap.size,0);
 });
+
+test('Call Kapi scopes Meta availability, limits all signed-in turns, and keeps other speaking screens unchanged',async()=>{
+  const store=fakeStore(), token='b'.repeat(64), url='/api/learn/speech', endpoint=url+'?mode=call';
+  store.learnersMap.set('caller',{id:'caller',email:'caller@example.com',name:'Caller'});
+  store.learnerSessions.set(hashToken(token),'caller');
+  const headers={origin,cookie:'loba_learner='+token,'content-type':'application/octet-stream'};
+  const pcm=Buffer.alloc(32000,9);
+  let uploads=0;
+  const {speechLab}=await import('../server/speech.js');
+  const lab=speechLab({SPEECH_MODAL_URL:'https://test--lab.us-east.modal.run',SPEECH_MODAL_KEY:'dummy',
+    SPEECH_MODAL_SECRET:'dummy',SPEECH_LEARNERS_ENABLED:'calls'},async (url,opts)=>{
+    assert.equal(url,'https://test--lab.us-east.modal.run');
+    assert.deepEqual(opts.body,pcm);
+    uploads++;
+    return Response.json({text:'Nalingi kosomba mbisi'});
+  });
+  const app=createApp(store,{origin,speech:lab});
+  const send=(opts={})=>invoke(app,{url:endpoint,method:'POST',headers,raw:pcm,...opts});
+  assert.equal((await invoke(app,{url:endpoint})).status,401);
+  assert.equal((await send({headers:{...headers,origin:'https://bad.example'}})).status,403);
+  assert.deepEqual((await invoke(app,{url,headers})).data,{available:false});
+  assert.deepEqual((await invoke(app,{url:endpoint,headers})).data,{available:true});
+  assert.equal((await send({url})).status,503);
+  assert.equal((await send({raw:Buffer.alloc(256002)})).status,413);
+  assert.deepEqual((await send({raw:Buffer.alloc(8000)})).data,{text:''});
+  const result=await send({url:endpoint+'&provider=scribe'});
+  assert.equal(result.status,200);
+  assert.equal(result.data.text,'Nalingi kosomba mbisi');
+  assert.equal(result.data.provider,'meta');
+  assert.ok(result.data.ms>=0);
+  store.allowed=false;
+  assert.equal((await send()).status,429);
+  assert.equal(uploads,1);
+  assert.equal(store.audioMap.size,0);
+});
