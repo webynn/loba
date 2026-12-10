@@ -12,6 +12,14 @@ image = (
                  "liblzma-dev", "libbz2-dev", "zlib1g-dev", "libgomp1")
     .pip_install("torch==2.8.0", "torchaudio==2.8.0", "fairseq2[arrow]==0.6.0",
                  "omnilingual-asr==0.2.0", "fastapi[standard]")
+    # fairseq2 0.6 needs NumPy 1.x. Newer Arrow wheels can require NumPy 2
+    # at import time. Reuse the cached PyTorch layer, then test on CPU.
+    .pip_install("numpy==1.26.4", "pyarrow==20.0.0")
+    .run_commands(
+        "python -c 'import numpy, pyarrow; "
+        "from omnilingual_asr.models.inference.pipeline import ASRInferencePipeline; "
+        "print(numpy.__version__, pyarrow.__version__, ASRInferencePipeline.__name__)'"
+    )
 )
 cache = modal.Volume.from_name("congolingo-asr-weights", create_if_missing=True)
 
