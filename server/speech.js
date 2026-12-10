@@ -19,14 +19,19 @@ export function speechLab(env = process.env, request = fetch) {
       body.set('model_id','scribe_v3');
       body.set('language_code','lin');
     }
+    let status;
     try {
-      const res = await request(target,{method:'POST',headers,body,redirect:'error',signal:AbortSignal.timeout(140000)});
+      const res = await request(target,{method:'POST',headers,body,redirect:'manual',signal:AbortSignal.timeout(140000)});
+      status=res.status;
       if (!res.ok) throw Error();
       const {text} = await res.json();
       if (typeof text !== 'string' || text.length > 4000) throw Error();
       return {text,ms:Math.round(performance.now()-start)};
-    } catch {
-      throw fail(502,'Transcription failed. Check the provider connection.');
+    } catch (error) {
+      const code = error?.cause?.code;
+      const detail = status ? 'HTTP ' + status : error?.name === 'TimeoutError' ? 'timeout'
+        : ['ECONNRESET','ETIMEDOUT','ENOTFOUND','ECONNREFUSED','UND_ERR_CONNECT_TIMEOUT','EAI_AGAIN'].includes(code) ? code : 'network';
+      throw fail(502,'Transcription failed. Check the provider connection. (' + detail + ')');
     }
   }
   return {available,run};
