@@ -633,3 +633,29 @@ test('Call Kapi scopes Meta availability, limits all signed-in turns, and keeps 
   assert.equal(uploads,1);
   assert.equal(store.audioMap.size,0);
 });
+
+test('Kapi Live is isolated from general speech access and trusts only the pilot session',async()=>{
+  const store=fakeStore(), id='p', token='f'.repeat(64), url='/api/learn/kapi';
+  store.learnersMap.set(id,{id,email:'pilot@example.com'});
+  store.learnerSessions.set(hashToken(token),id);
+  let calls=0;
+  const speech={available:{meta:true},learnerEnabled:true,pilotAllowed:()=>false};
+  const kapi={available:true,turn:async(account,input,allowed)=>{
+    assert.equal(account,id);assert.equal(input.consent,true);assert.ok(await allowed());calls++;
+    return {step:1};
+  }};
+  const app=createApp(store,{origin,speech,kapi}),headers={'content-type':'application/json',origin,cookie:'loba_learner='+token};
+  const send=(changes={})=>invoke(app,{url,method:'POST',headers,data:{consent:true,email:'pilot@example.com'},...changes});
+  assert.equal((await invoke(app,{url})).status,401);
+  assert.deepEqual((await invoke(app,{url,headers})).data,{available:false});
+  assert.equal((await send()).status,503);
+  speech.pilotAllowed=email=>email==='pilot@example.com';
+  assert.equal((await send({headers:{...headers,origin:'https://other.example'}})).status,403);
+  assert.equal((await send({data:{idea:'x'.repeat(9100)}})).status,413);
+  assert.equal(calls,0);
+  const result=await send();
+  assert.equal(result.headers['cache-control'],'no-store');
+  assert.equal(result.data.step,1);assert.equal(calls,1);
+  kapi.available=false;
+  assert.equal((await send()).status,503);
+});

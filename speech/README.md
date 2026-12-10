@@ -15,3 +15,13 @@ In Studio → Speech Lab, use a consented sample of 20 seconds or less. Listen b
 Compare the same recordings across both models. Include short greetings, natural Kinshasa Lingala, Lingala mixed with French and different adult speakers. Count failed requests separately. Note first-call and warm latency separately. Word error rate counts insertions, deletions and replacements divided by reference word count. It can exceed 100%. Have a fluent reviewer check spelling variants before judging errors.
 
 To shut down, stop congolingo-speech in Modal, revoke the dedicated proxy token, remove the Studio settings and delete the dedicated congolingo-asr-weights volume if no longer needed.
+
+## Kapi Live private pilot
+
+The signed-in learner must match the existing call pilot hash. Keep broad transcription disabled. Set KAPI_OPENAI_KEY (Responses with gpt-5.4-mini and Moderations), KAPI_ELEVEN_KEY (Eleven v4 text-to-speech), and KAPI_VOICE_ID (a voice you are licensed to use). Use dedicated project credentials with spending limits. The general learner switch never enables generation. Removing the pilot hash disables both private endpoints.
+
+On the Mac, run Connect-Kapi.command from a checkout with Node dependencies and a signed-in Railway CLI. It confirms the selected account without displaying the hash, checks a two-turn narrated story and requests explicit activation before setting production variables. It can list voices if the key allows that. The test uses paid credits. Verify that the second page responds to the learner forgetting their money. Ask a fluent speaker to review pronunciation and wording. Never paste keys into chat or commit them.
+
+GET /api/learn/kapi checks access. POST with consent, mode (chat, story, listen), topic, level, ui, optional idea and review generates the first turn. Further turns take the opaque cursor and the reply. Listen mode takes an empty reply. Modal handles raw audio through the separate existing call endpoint. OpenAI handles moderation and generation, ElevenLabs receives the generated spoken lines. No generation request uses a learner account identifier. A bookmark is bound to one learner and expires in seven days or on text credential rotation. Kapi cannot resume old bookmarks after rotation, but locally saved audio still plays. Responses and clips are never written to the learner database. Provider retention settings still apply.
+
+There are separate limits of ten generated pages and ten transcription calls per account per fifteen minutes. Pause, replay, and the optional one-story shelf are managed by the native apps. This is a private pilot without billing or a public subscription entitlement.

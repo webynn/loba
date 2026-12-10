@@ -1,4 +1,5 @@
 import {speechLab} from './speech.js';
+import {kapiService} from './kapi.js';
 import { dailyDownloads } from './apple-downloads.js';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -78,7 +79,7 @@ function progressState(value) {
   return value;
 }
 
-export function createApp(store, {origin, production = false, speech = speechLab(), google = null, sendReset = null, learnDir = new URL('../learn/dist/', import.meta.url)}) {
+export function createApp(store, {origin, production = false, speech = speechLab(), kapi = kapiService(), google = null, sendReset = null, learnDir = new URL('../learn/dist/', import.meta.url)}) {
   // Explicit production domains; never trust arbitrary Host or forwarded headers.
   const allowedOrigins = new Set([origin, ...(production ? ['https://congolingo.com', 'https://www.congolingo.com', 'https://studio.congolingo.com'] : [])]);
   const cookieName = production ? '__Host-loba_session' : 'loba_session';
@@ -307,6 +308,22 @@ export function createApp(store, {origin, production = false, speech = speechLab
           const learner = token ? await store.learnerSession(hashToken(token)) : null;
           if (path === '/api/learn/me' && method === 'GET') return json(200, learner ? {learner:publicLearner(learner), progress:await store.progress(learner.id)} : {learner:null});
           if (!learner) throw fail(401, 'Sign in to continue.');
+          if (path === '/api/learn/kapi') {
+            // The general transcription switch does not grant paid AI access.
+            const available = kapi.available && speech.available.meta && speech.pilotAllowed?.(learner.email) === true;
+            if (method === 'GET') return json(200,{available});
+            if (method !== 'POST') throw fail(405,'Method not allowed.');
+            if (!available) throw fail(503,'Kapi is unavailable.');
+            const input = await body(req, 9000);
+            const controller = new AbortController();
+            const abort = () => controller.abort();
+            res.once?.('close', abort);
+            try {
+              const page = await kapi.turn(learner.id,input,
+                () => store.loginAllowed(hashToken('kapi-generation:'+learner.id)),controller.signal);
+              return json(200,page);
+            } finally { res.off?.('close',abort); }
+          }
           if (path === '/api/learn/speech') {
             // Authorize the pilot only against the server-side learner session.
             // Client parameters never identify the account.
