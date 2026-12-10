@@ -1,4 +1,4 @@
-import {fail} from './security.js';
+import {fail,hashToken} from './security.js';
 
 export function speechLab(env = process.env, request = fetch) {
   const {SPEECH_MODAL_URL:url, SPEECH_MODAL_KEY:key, SPEECH_MODAL_SECRET:secret, SPEECH_ELEVEN_KEY:scribe} = env;
@@ -35,6 +35,10 @@ export function speechLab(env = process.env, request = fetch) {
     }
   }
   // Studio can validate a new model before enabling learner uploads.
-  return {available,run,learnerEnabled:env.SPEECH_LEARNERS_ENABLED === 'true',
-    callsEnabled:env.SPEECH_LEARNERS_ENABLED === 'calls'};
+  const pilot = env.SPEECH_CALL_PILOT_SHA256;
+  function pilotAllowed(email) {
+    return typeof email === 'string' && email.trim().length > 0 &&
+      /^[a-f0-9]{64}$/.test(pilot || '') && hashToken('kapi-call:' + email.trim().toLowerCase()) === pilot;
+  }
+  return {available,run,learnerEnabled:env.SPEECH_LEARNERS_ENABLED === 'true',pilotAllowed};
 }

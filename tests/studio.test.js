@@ -597,7 +597,7 @@ test('Call Kapi scopes Meta availability, limits all signed-in turns, and keeps 
   let uploads=0;
   const {speechLab}=await import('../server/speech.js');
   const lab=speechLab({SPEECH_MODAL_URL:'https://test--lab.us-east.modal.run',SPEECH_MODAL_KEY:'dummy',
-    SPEECH_MODAL_SECRET:'dummy',SPEECH_LEARNERS_ENABLED:'calls'},async (url,opts)=>{
+    SPEECH_MODAL_SECRET:'dummy',SPEECH_CALL_PILOT_SHA256:hashToken('kapi-call:caller@example.com')},async (url,opts)=>{
     assert.equal(url,'https://test--lab.us-east.modal.run');
     assert.deepEqual(opts.body,pcm);
     uploads++;
@@ -606,6 +606,17 @@ test('Call Kapi scopes Meta availability, limits all signed-in turns, and keeps 
   const app=createApp(store,{origin,speech:lab});
   const send=(opts={})=>invoke(app,{url:endpoint,method:'POST',headers,raw:pcm,...opts});
   assert.equal((await invoke(app,{url:endpoint})).status,401);
+  assert.equal(lab.pilotAllowed(' Caller@Example.com '),true);
+  assert.equal(speechLab({}).pilotAllowed('caller@example.com'),false);
+  assert.equal(speechLab({SPEECH_CALL_PILOT_SHA256:'invalid'}).pilotAllowed('caller@example.com'),false);
+  const other='a'.repeat(64);
+  store.learnersMap.set('other',{id:'other',email:'other@example.com',name:'Other'});
+  store.learnerSessions.set(hashToken(other),'other');
+  const stranger={...headers,cookie:'loba_learner='+other};
+  const spoofed=endpoint+'&email=caller@example.com';
+  assert.deepEqual((await invoke(app,{url:spoofed,headers:stranger})).data,{available:false});
+  assert.equal((await send({url:spoofed,headers:stranger})).status,503);
+  assert.equal(uploads,0);
   assert.equal((await send({headers:{...headers,origin:'https://bad.example'}})).status,403);
   assert.deepEqual((await invoke(app,{url,headers})).data,{available:false});
   assert.deepEqual((await invoke(app,{url:endpoint,headers})).data,{available:true});
