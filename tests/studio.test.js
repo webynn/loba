@@ -571,6 +571,11 @@ test('Speech practice restricts recordings to authenticated learners and the Lin
   const send=(opts={})=>invoke(app,{url,method:'POST',headers,raw:Buffer.alloc(32000,10),...opts});
   assert.equal((await send({headers:{...headers,cookie:''}})).status,401);
   assert.equal((await send({headers:{...headers,origin:'https://fake.example'}})).status,403);
+  assert.deepEqual((await invoke(app,{url,headers})).data,{available:false});
+  assert.equal((await send()).status,503);
+  assert.deepEqual(calls,[]);
+  speech.learnerEnabled=true;
+  assert.deepEqual((await invoke(app,{url,headers})).data,{available:true});
   assert.equal((await send({raw:Buffer.alloc(256002)})).status,413);
   assert.equal((await send({raw:Buffer.alloc(32001)})).status,400);
   assert.deepEqual((await send({raw:Buffer.alloc(32000)})).data,{text:''});

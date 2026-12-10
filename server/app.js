@@ -9,7 +9,7 @@ async function body(req, max = 200_000) {
   for await (const chunk of req) { size += Buffer.byteLength(chunk); if (size > max) throw fail(413, 'Request too large.'); chunks.push(Buffer.from(chunk)); }
   try { return JSON.parse(Buffer.concat(chunks).toString()); } catch { throw fail(400, 'Invalid JSON request.'); }
 }
-const LEARN_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.mapbox.com; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
+const LEARN_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.mapbox.com; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
 const LEARN_MIME = {js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json; charset=utf-8',woff2:'font/woff2',woff:'font/woff',jpg:'image/jpeg',webp:'image/webp',png:'image/png',svg:'image/svg+xml',webmanifest:'application/manifest+json; charset=utf-8'};
 
 // The learner app (learn/) is a built single-page app. Only hashed files in its assets
@@ -308,9 +308,10 @@ export function createApp(store, {origin, production = false, speech = speechLab
           if (path === '/api/learn/me' && method === 'GET') return json(200, learner ? {learner:publicLearner(learner), progress:await store.progress(learner.id)} : {learner:null});
           if (!learner) throw fail(401, 'Sign in to continue.');
           if (path === '/api/learn/speech') {
-            if (method === 'GET') return json(200,{available:speech.available.meta});
+            const available = speech.available.meta && speech.learnerEnabled === true;
+            if (method === 'GET') return json(200,{available});
             if (method !== 'POST') throw fail(405,'Method not allowed.');
-            if (!speech.available.meta) throw fail(503,'Speaking practice is unavailable.');
+            if (!available) throw fail(503,'Speaking practice is unavailable.');
             if (req.headers['content-type'] !== 'application/octet-stream') throw fail(415,'Expected PCM audio.');
             // 8 seconds of signed little-endian mono audio at 16 kHz. Never persist a learner clip.
             const pcm = await bytes(req,256000);

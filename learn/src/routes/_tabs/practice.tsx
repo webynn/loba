@@ -1,3 +1,4 @@
+import { KapiSpeak } from "../../components/KapiSpeak"
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useSelector } from '@tanstack/react-store'
 import { Art } from '../../components/Art'
@@ -27,6 +28,7 @@ function PracticePage() {
           <p>{t('practiceIntro')}</p>
         </header>
         <div className="stack">
+          {s.lang === "ln" && <KapiSpeak words={pool} />}
           <Link to="/session" search={{ mode: 'review' }} className="tile-card" disabled={!seen}>
             <span className="icon-tile" style={{ '--tint': 'var(--green-tint)' } as React.CSSProperties}><Art name="cards" /></span>
             <span className="body">

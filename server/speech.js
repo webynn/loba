@@ -34,5 +34,6 @@ export function speechLab(env = process.env, request = fetch) {
       throw fail(502,'Transcription failed. Check the provider connection. (' + detail + ')');
     }
   }
-  return {available,run};
+  // Studio can validate a new model before enabling learner uploads.
+  return {available,run,learnerEnabled:env.SPEECH_LEARNERS_ENABLED === 'true'};
 }
