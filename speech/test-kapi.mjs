@@ -19,7 +19,10 @@ try {
   for (let i=0;i<2;i++) {
     let page;
     try { page = await service.turn('local-test',input,async()=>true); }
-    catch { console.error('Check ' + stage + ', available credits, model access and the selected voice.'); throw Error(); }
+    catch (e) {
+      console.error('Kapi stopped on turn ' + (i+1) + ' during ' + (e.stage || stage) + '.');
+      throw Error();
+    }
     console.log('Kapi •',page.lines.join(' '),'\n',page.translation);
     const file=join(dir,'preview.mp3');
     await writeFile(file,Buffer.from(page.audio,'base64'),{mode:0o600});

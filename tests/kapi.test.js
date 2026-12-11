@@ -4,7 +4,7 @@ import { kapiService } from '../server/kapi.js';
 const config = {KAPI_OPENAI_KEY:'text-only',KAPI_ELEVEN_KEY:'voice-only',KAPI_VOICE_ID:'example-voice'};
 const start = {consent:true, mode:'story',ui:'fr',level:'starter',topic:'kinshasa',idea:'zando'};
 const audio = Buffer.concat([Buffer.from('ID3'),Buffer.alloc(160)]).toString('base64');
-function rig({flag=0, invalid=false, malformed=false, unauthorized=false}={}) {
+function rig({flag=0, invalid=false, malformed=false, unauthorized=false, change=()=>({})}={}) {
   const prompts=[], voiced=[], checks=[];
   async function fetcher(url,options) {
     const data=JSON.parse(options.body);
@@ -26,10 +26,13 @@ function rig({flag=0, invalid=false, malformed=false, unauthorized=false}={}) {
     assert.equal(data.store,false);
     assert.equal(data.text.format.strict,true);
     const input=JSON.parse(data.input);
-    prompts.push({input,rules:data.instructions});
+    const schema=data.text.format.schema;
+    prompts.push({input,rules:data.instructions,schema});
     if (unauthorized) return new Response('sensitive provider response',{status:401});
-    const value={lines:input.reply?.includes('mbongo')?['Mbongo ezali wapi?']:['Tokómi na zando.','Osombi nini?'],
-      translation:'Au marché.',hint:'Pondu',tip:'',word:'zando',meaning:'marché',memory:'At the market'};
+    const forgot=input.reply?.includes('mbongo');
+    const value={lines:forgot?['Tokoki kofuta te.']:['Tokómi na zando.'],
+      ...(schema.properties.question?{question:forgot?'Tokosala nini?':'Osombi nini?',hint:'Pondu'}:{}),
+      translation:'Au marché.',tip:'',word:'zando',meaning:'marché',memory:'At the market',...change(input)};
     return Response.json({status:'completed',output:[{type:'message',role:'assistant',content:[
       {type:'output_text',text:malformed?'{}':JSON.stringify(value)}]}]});
   }
@@ -48,10 +51,41 @@ test('interactive turn carries learner choice and prior scene into generation, i
   assert.equal(r.prompts[1].input.previous,first.lines.join(' '));
   assert.equal(r.prompts[1].input.topic,'kinshasa');
   assert.match(r.prompts[0].rules,/French/);
-  assert.deepEqual(r.voiced,[first.lines.join(' '),'Mbongo ezali wapi?']);
+  assert.deepEqual(r.voiced,[first.lines.join(' '),'Tokoki kofuta te. Tokosala nini?']);
+  assert.match(r.checks[3],/Tokoki kofuta te\. Tokosala nini\?/);
   assert.equal(next.step,2);
   assert.equal(r.checks.length,4);
   assert.ok(!JSON.stringify(next).includes(reply));
+});
+test('generation reserves the last caption for a question only when a reply is expected',async()=>{
+  for (const [mode,level,limit] of [['chat','starter',2],['story','starter',3],['story','everyday',4],['listen','starter',3]]) {
+    const r=rig();
+    const page=await r.turn({...start,mode,level});
+    const {required,properties}=r.prompts[0].schema;
+    const interactive=mode!=='listen';
+    assert.equal(properties.lines.minItems,1);
+    assert.equal(properties.lines.maxItems,limit-Number(interactive));
+    assert.equal(required.includes('question'),interactive);
+    assert.equal(required.includes('hint'),interactive);
+    assert.equal(page.lines.at(-1).endsWith('?'),interactive);
+    assert.equal(page.starts.length,page.lines.length);
+    assert.ok(!new RegExp(properties.lines.items.pattern).test('a'.repeat(91)));
+    assert.ok(!new RegExp(properties.translation.pattern).test('a'.repeat(431)));
+    if (interactive) {
+      const question=new RegExp(properties.question.pattern);
+      assert.ok(question.test('Tokosala nini?'));
+      assert.ok(!question.test('Tokosala nini.'));
+    }
+  }
+});
+test('invalid follow-ups never reach speech or cause a paid retry',async()=>{
+  for (const invalid of [{lines:['a','b','c','d']},{question:'No question.'},{question:'Nini? Nini?'},{question:'https://example.com?'},{question:'<tag>?'},{lines:['a'.repeat(91)]}]) {
+    const r=rig({change:input=>input.step===2?invalid:{}});
+    const {cursor}=await r.turn(start);
+    await assert.rejects(r.turn({consent:true,cursor,reply:'Mbongo'}),{status:503});
+    assert.equal(r.prompts.length,2);
+    assert.equal(r.voiced.length,1);
+  }
 });
 test('listen-only stories and free conversations finish at their bounds',async()=>{
   for(const [mode,total] of [['listen',5],['chat',7],['story',5]]){
@@ -63,6 +97,8 @@ test('listen-only stories and free conversations finish at their bounds',async()
       page=await r.turn({consent:true,cursor:page.cursor,reply:mode==='listen'?'':'pondu'});
     }
     assert.equal(page.cursor,null);assert.equal(page.hint,'');
+    assert.ok(!r.prompts.at(-1).schema.required.includes('question'));
+    assert.ok(!page.lines.at(-1).endsWith('?'));
     assert.match(r.prompts.at(-1).rules,/Finish naturally/);
     assert.equal(r.voiced.length,total);
   }
@@ -89,6 +125,24 @@ test('unsafe material and invalid or refused output never reach narration',async
     assert.equal(r.voiced.length,0);
   }
   await assert.rejects(rig({invalid:true}).turn(start),{status:503});
+});
+test('the offline checker can identify a rejection without logging the text or provider response',async()=>{
+  for (const [options,stage] of [
+    [{unauthorized:true},'generation'],
+    [{malformed:true},'spoken lines'],
+    [{change:()=>({question:''})},'question'],
+    [{change:()=>({translation:''})},'translation and learning notes'],
+    [{change:()=>({memory:''})},'story memory'],
+    [{invalid:true},'audio validation']
+  ]) {
+    await assert.rejects(rig(options).turn(start),e=>{
+      assert.equal(e.status,503);
+      assert.equal(e.stage,stage);
+      assert.equal(e.message,'Kapi is unavailable. Try again later.');
+      assert.deepEqual(Object.keys(e).sort(),['stage','status']);
+      return true;
+    });
+  }
 });
 test('overlapping generation is rejected and releases the account lock on failure',async()=>{
   const r=rig();let finish;
