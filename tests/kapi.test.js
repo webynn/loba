@@ -16,7 +16,7 @@ function rig({flag=0, invalid=false, malformed=false, unauthorized=false, change
       speech.push({voice:match[1],data});
       assert.equal(data.model_id,'eleven_v4');
       assert.equal(new Headers(options.headers).get('xi-api-key'),config.KAPI_ELEVEN_KEY);
-      assert.match(data.text,/^\[[^\]]*Kinshasa[^\]]*\] /);
+      assert.ok(data.text.startsWith('[Kinshasa accent] '));
       const spoken=data.text.slice(data.text.indexOf('] ')+2);
       voiced.push(spoken);
       const characters=[...(alignDirection?data.text:spoken)];

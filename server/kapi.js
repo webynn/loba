@@ -57,7 +57,7 @@ function reviewCard(ui, text, reply, review) {
   return {word:focus.term,meaning:focus[ui]};
 }
 
-const delivery = '[warm, conversational Kinshasa Congolese accent, switching naturally between Lingala and Congolese French] ';
+const delivery = '[Kinshasa accent] ';
 
 // The writer composes both sides of the switch freely and chooses their order.
 // Never force tokens into a fixed-width regex or truncate a word to fit a caption.
@@ -102,7 +102,7 @@ function turnSchema({mode,level,step}, interactive) {
 function storyRegister(level) {
   return [
     'Tell it aloud the way someone in Kinshasa tells a friend or a younger relative a story. Let some lines stay fully Lingala.',
-    'Examples of rhythm only: “Eh, chauffeur, zela nanu!” “Sac na ngai etikali na taxi!” Invent fresh lines for the actual scene. Do not import the example plot. Use spoken forms like naza, oza or eza where they fit, and respect how a child addresses an elder.',
+    'Read it like a voice note to one listener. Give the first line a specific action or surprise. Every next line adds something the listener does not know yet. Avoid repeating the opening in narration or summarizing the previous page.',
     'Stay with one point of view. Let a concrete detail from the last reply change the action immediately. Keep track of who has what and where they are. Avoid textbook explanations, literal French calques, and unrelated events.',
     'Write for one narrator. One short breath per line, a comma for a natural pause, a full stop or exclamation to finish. Spell out prices and numbers as spoken. Keep French accents. No clipped words, quotation marks, dialogue labels, abbreviations or sound tags.',
     level==='starter' ? 'Use familiar words in short phrases. Make each French expression clear from the action.' :
@@ -117,14 +117,14 @@ function instructions({mode,level,ui,step}, done) {
     'Make a fresh, coherent exchange for all ages. Use idiomatic contemporary Kinshasa Lingala. Avoid stereotypes, romance, politics, violence, adult content, risky challenges and any personal or contact details. No external actions or requests for secrets. Never repeat names or identifying details from the learner. Gently redirect out-of-scope requests to language practice.',
     'Opening, lines and the final question, when present, are spoken in that order. Each statement is short with punctuation. No formatting, stage directions, English, translations or speaker labels in speech. Use single-line text in every field.',
     'Speak everyday lingala ya Kin. Use natural French code-switching in the audible dialogue even when the learner interface is English. Start in a concrete everyday scene, choosing one if no idea is given. Let the French carry meaningful information, such as what someone caught, forgot or needs. Avoid filler like “c’est simple” appended to an otherwise complete thought. Follow the scene and vary the switches. Never correct a learner just for mixing languages.',
-    step === 0 ? 'Write one natural bilingual opening in two successive parts. opening.lingala is an everyday spoken Lingala clause, opening.french is a short French expression of two or more words that a bilingual speaker in Kinshasa would actually say here. Choose which comes first in opening.first. They will be read together with one space. Supply capitalization and punctuation for that order and finish the thought. For rhythm: “Zela nanu,” then “j’ai oublié mon sac !” Invent a different opening for this scene. Aim for 6 to 12 words total. Use complete words. Do not abbreviate to fit. Put any further statements in lines when available.'
+    'Write for the ear. Use familiar spoken forms like naza, oza, eza and a natural address when appropriate. Let the French fit inside the Lingala thought. Keep the French spelling and accents. Prefer a concrete verb and one idea per breath. Vary the vocabulary instead of leaning on déjà. Spell out numbers, preserve natural French accents and avoid abbreviations. Read it back silently and fix any fragments, repeated information or awkward literal translations.',
+    step === 0 ? 'Write a single bilingual utterance of six to twelve words. Put a short spoken Lingala phrase in opening.lingala and a short everyday French phrase of two or more words in opening.french. Choose which comes first with opening.first. Join them in your head with a space. They must flow as one thought, including capitalization and punctuation. Example of rhythm only: “Zela nanu,” then “j’ai oublié mon sac !” Invent a fresh situation. Never add a second sentence that just repeats the opening.'
       : 'Let French recur in the spoken lines throughout the exchange, especially if the learner switches. Use ln-fr for spokenLanguage when this passage contains French; use ln for a fully Lingala passage. Ignore the translation when deciding.',
-    mode === 'chat' ? 'Keep the rhythm of an informal conversation in Kinshasa.' : storyRegister(level),
-    mode === 'chat' ? 'Have a natural conversation. Only on the first turn give a brief greeting about the topic. On later turns respond directly to a concrete detail of the latest reply. Never constrain the learner to the hint.'
-      : 'Tell one five-page story with Kapi, one memorable character and one small problem. Advance the same plot with one believable action per page. Stay in the same scene until the problem is resolved. ' +
+    mode === 'chat' ? 'Talk to the learner like a friend in Kinshasa. On the first turn invite them into a specific moment. Then react directly to a detail of their answer, keeping their register. Never constrain the learner to the hint.'
+      : storyRegister(level) + ' Tell one five-page story with Kapi, one memorable character and one small problem. Advance the same plot with one believable action per page. Stay in the same scene until the problem is resolved. ' +
         (mode === 'listen' ? 'Narrate without asking questions or waiting for input.' : 'When there is a reply, show its immediate consequence in the first line. Accept unexpected choices.'),
     done ? 'Finish naturally now. Resolve the story or say goodbye. No question or hint.' :
-      mode === 'listen' ? 'End on a moment of anticipation.' : 'In question, ask the learner one easy open question in Lingala about what happens next or how they feel. Do not repeat it in lines. Give one possible short Lingala response as hint.',
+      mode === 'listen' ? 'End on a moment of anticipation.' : 'In question, ask one easy question in Lingala that names a specific person, object or choice in this scene. Vary it from the previous question. Avoid generic “what happens next” prompts. Give one possible short Lingala response as hint.',
     'Adapt to level ' + level + ' (starter: one simple idea per sentence, everyday: natural short dialogue, challenge: richer vocabulary). Reuse the review word naturally when relevant. Respond to the learner before adding any new event. Avoid rhetorical questions.',
     'In ' + (ui === 'fr' ? 'French' : 'English') + ', translate the entire spoken passage including any question, and optionally give a short tip for a clear learner error. Leave tip empty otherwise. Transcription can be wrong. Never judge accent or score pronunciation.',
     'memory is a concise updated summary under 260 characters of fictional events, prior choices and useful vocabulary only. Never include a verbatim learner reply or personal information. Keep translation under 430 and hint and tip under 115 characters.'
