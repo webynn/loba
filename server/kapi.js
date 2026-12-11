@@ -1,5 +1,6 @@
 import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from 'node:crypto';
 import { fail } from './security.js';
+import lessons from '../data/lessons.json' with {type:'json'};
 
 const topics = ['adventure', 'kinshasa', 'folktale', 'friendship', 'bedtime', 'culture'];
 const modes = { chat: 7, story: 5, listen: 5 };
@@ -38,6 +39,24 @@ function bookmarks(secret) {
   };
 }
 
+// Mobile clients require a nonempty review card. Keep the spelling and both
+// translations together in the course, even when the dialogue is generated.
+const tokens = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
+  .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const vocabulary = lessons.filter(l=>l.language==='ln').flatMap(l=>l.words)
+  .filter(w=>w.en && w.fr)
+  .map(w=>({...w,key:tokens(w.term)}))
+  .sort((a,b)=>b.key.length-a.key.length);
+const repeat = vocabulary.find(w=>w.key==='loba lisusu');
+function reviewCard(ui, text, reply, review) {
+  const spoken = ' '+tokens(text)+' ', learner = ' '+tokens(reply)+' ', requested = tokens(review);
+  const matches = vocabulary.filter(w=>w.key.length>2 && spoken.includes(' '+w.key+' '));
+  const focus = matches.find(w=>w.key===requested)
+    || matches.find(w=>learner.includes(' '+w.key+' '))
+    || matches[0] || repeat;
+  return {word:focus.term,meaning:focus[ui]};
+}
+
 // Reserve room for Kapi's question inside the mobile caption limit.
 // Bound the response at generation time as well as validating it locally.
 function turnSchema({mode,level}, interactive) {
@@ -47,7 +66,7 @@ function turnSchema({mode,level}, interactive) {
     lines:{type:'array',minItems:1,maxItems:limit-Number(interactive),items:sentence(90)},
     ...(interactive ? {question:{type:'string',pattern:'^[^?\\r\\n]{1,89}\\?$'}} : {}),
     translation:sentence(430), ...(interactive ? {hint:sentence(115)} : {}),
-    tip:sentence(115,0),word:sentence(45),meaning:sentence(70),memory:sentence(260)
+    tip:sentence(115,0),memory:sentence(260)
   };
   return {type:'object',additionalProperties:false,required:Object.keys(properties),properties};
 }
@@ -62,9 +81,9 @@ function instructions({mode,level,ui}, done) {
         (mode === 'listen' ? 'Narrate without asking questions or waiting for input.' : 'When there is a reply, show its immediate consequence in the first line. Accept unexpected choices.'),
     done ? 'Finish naturally now. Resolve the story or say goodbye. No question or hint.' :
       mode === 'listen' ? 'End on a moment of anticipation.' : 'In question, ask the learner one easy open question in Lingala about what happens next or how they feel. Do not repeat it in lines. Give one possible short Lingala response as hint.',
-    'Adapt to level ' + level + ' (starter: very simple familiar phrases, everyday: natural short dialogue, challenge: richer vocabulary). Reuse the review word naturally when relevant.',
-    'In ' + (ui === 'fr' ? 'French' : 'English') + ', translate the entire spoken passage including any question, explain the Lingala focus word in meaning, and optionally give a short tip for a clear learner error. Leave tip empty otherwise. Transcription can be wrong. Never judge accent or score pronunciation.',
-    'memory is a concise updated summary under 260 characters of fictional events, prior choices and useful vocabulary only. Never include a verbatim learner reply or personal information. Keep translation under 430, word under 45, meaning under 70 and hint and tip under 115 characters.'
+    'Adapt to level ' + level + ' (starter: one simple idea per sentence, everyday: natural short dialogue, challenge: richer vocabulary). Reuse the review word naturally when relevant. Respond to the learner before adding any new event. Avoid rhetorical questions.',
+    'In ' + (ui === 'fr' ? 'French' : 'English') + ', translate the entire spoken passage including any question, and optionally give a short tip for a clear learner error. Leave tip empty otherwise. Transcription can be wrong. Never judge accent or score pronunciation.',
+    'memory is a concise updated summary under 260 characters of fictional events, prior choices and useful vocabulary only. Never include a verbatim learner reply or personal information. Keep translation under 430 and hint and tip under 115 characters.'
   ].join(' ');
 }
 
@@ -161,7 +180,7 @@ export function kapiService(env = process.env, request = fetch, speak) {
       stage = 'translation and learning notes';
       const page = {lines,translation:trim(d.translation,520,true),tip:trim(d.tip,160),
         hint:interactive ? trim(d.hint,150,true) : '',
-        word:trim(d.word,50,true),meaning:trim(d.meaning,100,true)};
+        ...reviewCard(state.ui,text,reply,review)};
       stage = 'story memory';
       const memory = trim(d.memory,380,true);
       stage = 'output moderation';

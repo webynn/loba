@@ -32,7 +32,7 @@ function rig({flag=0, invalid=false, malformed=false, unauthorized=false, change
     const forgot=input.reply?.includes('mbongo');
     const value={lines:forgot?['Tokoki kofuta te.']:['Tokómi na zando.'],
       ...(schema.properties.question?{question:forgot?'Tokosala nini?':'Osombi nini?',hint:'Pondu'}:{}),
-      translation:'Au marché.',tip:'',word:'zando',meaning:'marché',memory:'At the market',...change(input)};
+      translation:'Au marché.',tip:'',memory:'At the market',...change(input)};
     return Response.json({status:'completed',output:[{type:'message',role:'assistant',content:[
       {type:'output_text',text:malformed?'{}':JSON.stringify(value)}]}]});
   }
@@ -56,6 +56,33 @@ test('interactive turn carries learner choice and prior scene into generation, i
   assert.equal(next.step,2);
   assert.equal(r.checks.length,4);
   assert.ok(!JSON.stringify(next).includes(reply));
+});
+test('review cards use the course definition of a shared spoken word, never a generated gloss',async()=>{
+  for (const [ui,meaning] of [['fr','Argent'],['en','Money']]) {
+    const r=rig({change:({step})=>step===2?{
+      lines:['Tozali naino awa na zando.'],question:'Soki mbongo ezali te, okosala nini?',
+      word:'koboma',meaning:'to forget'
+    }:{}});
+    const {cursor}=await r.turn({...start,ui});
+    const next=await r.turn({consent:true,cursor,reply:'Nabosani mbóngó na ndako.'});
+    assert.equal(next.word,'Mbongo');
+    assert.equal(next.meaning,meaning);
+    assert.ok(!JSON.stringify(next).includes('koboma'));
+    assert.ok(!r.prompts[1].schema.properties.word && !r.prompts[1].schema.properties.meaning);
+    assert.equal(r.voiced.length,2);
+  }
+});
+test('review cards match whole phrases, respect review requests and have a safe practice fallback',async()=>{
+  for (const [line,review,word,meaning] of [
+    ['Mbote, nazali malamu.','','Nazali malamu',"I'm fine"],
+    ['Mbote, nazali malamu.','Mbote','Mbote','Hello'],
+    ['Maman azali te.','Mama','Loba lisusu','Repeat']
+  ]) {
+    const r=rig({change:()=>({lines:[line],question:'Bongo yo?'})});
+    const page=await r.turn({...start,ui:'en',review});
+    assert.equal(page.word,word);
+    assert.equal(page.meaning,meaning);
+  }
 });
 test('generation reserves the last caption for a question only when a reply is expected',async()=>{
   for (const [mode,level,limit] of [['chat','starter',2],['story','starter',3],['story','everyday',4],['listen','starter',3]]) {
