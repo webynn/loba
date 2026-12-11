@@ -18,7 +18,7 @@ To shut down, stop congolingo-speech in Modal, revoke the dedicated proxy token,
 
 ## Kapi Live private pilot
 
-The interactive and listen-only modes generate spoken Kinshasa Lingala with everyday French code-switching. New story pages give ElevenLabs the previous narrated page as unspoken context. The server takes that page from the authenticated bookmark. The learner's transcript, the translation and the hint stay out of the voice request. Replaying saved pages uses their original audio.
+Chat, co-created stories and listen-only stories open with a spoken Kinshasa Lingala sentence containing a short French expression. Later turns can switch languages as the conversation develops. Kapi gives the narrator a Kinshasa delivery cue and lets it switch languages on mixed passages. Fully Lingala passages use the Lingala language setting. New story pages give ElevenLabs the previous narrated page from the authenticated bookmark as context. The learner's transcript, translation and hint stay out of the voice request. Replaying saved pages uses their original audio.
 
 To audition a separate ElevenLabs narrator, set `KAPI_STORY_VOICE_ID` on the server to a voice licensed for this use. Both story modes default to `KAPI_VOICE_ID` when the override is empty. Chat always uses `KAPI_VOICE_ID`. Start a fresh story when comparing voices. Ask a Kinshasa speaker to check the rhythm, vowels, switches into French, and the transition to the second page. A passing API test alone cannot assess the accent.
 

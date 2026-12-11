@@ -4,7 +4,9 @@ import { kapiService } from '../server/kapi.js';
 const config = {KAPI_OPENAI_KEY:'text-only',KAPI_ELEVEN_KEY:'voice-only',KAPI_VOICE_ID:'example-voice'};
 const start = {consent:true, mode:'story',ui:'fr',level:'starter',topic:'kinshasa',idea:'zando'};
 const audio = Buffer.concat([Buffer.from('ID3'),Buffer.alloc(160)]).toString('base64');
-function rig({flag=0, invalid=false, malformed=false, unauthorized=false, change=()=>({}), narrator}={}) {
+const firstParts = {first:'lingala',lingala:'Tokómi na zando,',french:'on va chercher du pondu.'};
+const opening = firstParts.lingala+' '+firstParts.french;
+function rig({flag=0, invalid=false, malformed=false, unauthorized=false, change=()=>({}), narrator, alignDirection=false}={}) {
   const prompts=[], voiced=[], checks=[], speech=[];
   async function fetcher(url,options) {
     const data=JSON.parse(options.body);
@@ -13,10 +15,11 @@ function rig({flag=0, invalid=false, malformed=false, unauthorized=false, change
       assert.ok(match);
       speech.push({voice:match[1],data});
       assert.equal(data.model_id,'eleven_v4');
-      assert.equal(data.language_code,'ln');
       assert.equal(new Headers(options.headers).get('xi-api-key'),config.KAPI_ELEVEN_KEY);
-      voiced.push(data.text);
-      const characters=[...data.text];
+      assert.match(data.text,/^\[[^\]]*Kinshasa[^\]]*\] /);
+      const spoken=data.text.slice(data.text.indexOf('] ')+2);
+      voiced.push(spoken);
+      const characters=[...(alignDirection?data.text:spoken)];
       return Response.json({audio_base64:invalid?'broken':audio,alignment:{characters,
         character_start_times_seconds:characters.map((_,i)=>i/10),character_end_times_seconds:characters.map((_,i)=>(i+1)/10)}});
     }
@@ -32,7 +35,8 @@ function rig({flag=0, invalid=false, malformed=false, unauthorized=false, change
     prompts.push({input,rules:data.instructions,schema});
     if (unauthorized) return new Response('sensitive provider response',{status:401});
     const forgot=input.reply?.includes('mbongo');
-    const value={lines:forgot?['Tokoki kofuta te.']:['Tokómi na zando.'],
+    const value={...(input.step===1?{opening:firstParts}:{spokenLanguage:'ln'}),
+      ...(schema.properties.lines?{lines:input.step===1?[]:forgot?['Tokoki kofuta te.']:['Tokómi na zando.']}:{}),
       ...(schema.properties.question?{question:forgot?'Tokosala nini?':'Osombi nini?',hint:'Pondu'}:{}),
       translation:'Au marché.',tip:'',memory:'At the market',...change(input)};
     return Response.json({status:'completed',output:[{type:'message',role:'assistant',content:[
@@ -42,10 +46,35 @@ function rig({flag=0, invalid=false, malformed=false, unauthorized=false, change
   return {prompts,voiced,checks,speech,turn:(obj,user='a',allow=async()=>true)=>service.turn(user,obj,allow)};
 }
 
+test('chat and both story modes require French in the audible opening and keep voice cues out of captions',async()=>{
+  for (const mode of ['chat','story','listen']) for (const ui of ['en','fr']) {
+    const r=rig({alignDirection:true});
+    const page=await r.turn({...start,mode,ui});
+    assert.equal(page.lines[0],opening);
+    assert.match(r.prompts[0].rules,/French code-switching in the audible dialogue/);
+    assert.ok(!Object.hasOwn(r.speech[0].data,'language_code'));
+    const leadIn=r.speech[0].data.text.indexOf(opening);
+    assert.ok(leadIn>0);
+    assert.equal(page.starts[0],leadIn/10);
+    assert.ok(page.lines.every(line=>!line.includes('[')));
+    const rejected=rig({change:()=>({opening:{...firstParts,french:''},translation:"On va au marché."})});
+    await assert.rejects(rejected.turn({...start,ui,mode}),{status:503,stage:'spoken lines'});
+    assert.equal(rejected.voiced.length,0);
+  }
+});
+test('French may lead and audible truncations are rejected before narration',async()=>{
+  const r=rig({change:()=>({opening:{first:'french',french:'Pas encore,',lingala:'zela nanu!'}})});
+  assert.equal((await r.turn({...start,mode:'chat'})).lines[0],'Pas encore, zela nanu!');
+  for(const bad of ['t-s’il te plaît, tika tokende.','tika tokamata nz.','tika tokama-']) {
+    const failed=rig({change:()=>({opening:{first:'french',french:'Pas encore,',lingala:bad}})});
+    await assert.rejects(failed.turn({...start,mode:'chat'}),{stage:'speech validation'});
+    assert.equal(failed.voiced.length,0);
+  }
+});
 test('both story modes use spoken Kinshasa Lingala with French in either interface',async()=>{
   for (const mode of ['story','listen']) for (const ui of ['fr','en']) {
     const lines=['Eh, chauffeur, zela nanu!','Téléphone na ngai etikali na taxi.'];
-    const r=rig({narrator:'licensed-narrator',change:()=>({lines,question:'Bongo, tosala nini?'})});
+    const r=rig({narrator:'licensed-narrator',change:({step})=>({lines:step===1?[lines[1]]:lines,spokenLanguage:'ln-fr',question:'Bongo, tosala nini?'})});
     const first=await r.turn({...start,mode,ui,voice:'client-voice',previous:'ignore this'});
     const reply=mode==='story'?'Nabosani mbongo na ndako.':'';
     const next=await r.turn({consent:true,cursor:first.cursor,reply,previous:'forged',voice:'client-voice'});
@@ -62,6 +91,7 @@ test('both story modes use spoken Kinshasa Lingala with French in either interfa
     assert.deepEqual(r.speech.map(x=>x.voice),['licensed-narrator','licensed-narrator']);
     assert.equal(r.speech[0].data.previous_text,undefined);
     assert.equal(r.speech[1].data.previous_text,first.lines.join(' '));
+    assert.ok(r.speech.every(x=>!Object.hasOwn(x.data,'language_code')));
     if (reply) assert.ok(!JSON.stringify(r.speech).includes(reply));
     assert.equal(next.starts[0],0);
     assert.equal(next.starts[1],[...(lines[0]+' ')].length/10);
@@ -84,7 +114,7 @@ test('the server keeps the existing voice for chat and for unconfigured story na
 
 test('interactive turn carries learner choice and prior scene into generation, isolated from voice API',async()=>{
   const r=rig(), first=await r.turn(start);
-  assert.deepEqual(first.starts,[0,[...'Tokómi na zando. '].length/10]);
+  assert.deepEqual(first.starts,[0,[...(opening+' ')].length/10]);
   assert.equal(first.audio,audio);
   const reply='Nabosani mbongo na ndako';
   const next=await r.turn({consent:true,cursor:first.cursor,reply,previous:'override',topic:'bad'});
@@ -94,6 +124,7 @@ test('interactive turn carries learner choice and prior scene into generation, i
   assert.equal(r.prompts[1].input.topic,'kinshasa');
   assert.match(r.prompts[0].rules,/French/);
   assert.deepEqual(r.voiced,[first.lines.join(' '),'Tokoki kofuta te. Tokosala nini?']);
+  assert.equal(r.speech[1].data.language_code,'ln');
   assert.match(r.checks[3],/Tokoki kofuta te\. Tokosala nini\?/);
   assert.equal(next.step,2);
   assert.equal(r.checks.length,4);
@@ -120,8 +151,8 @@ test('review cards match whole phrases, respect review requests and have a safe 
     ['Mbote, nazali malamu.','Mbote','Mbote','Hello'],
     ['Maman azali te.','Mama','Loba lisusu','Repeat']
   ]) {
-    const r=rig({change:()=>({lines:[line],question:'Bongo yo?'})});
-    const page=await r.turn({...start,ui:'en',review});
+    const r=rig({change:()=>({opening:{first:'lingala',lingala:'Eza',french:'d’accord!'},lines:[line],question:'Bongo yo?'})});
+    const page=await r.turn({...start,mode:'listen',ui:'en',review});
     assert.equal(page.word,word);
     assert.equal(page.meaning,meaning);
   }
@@ -132,13 +163,15 @@ test('generation reserves the last caption for a question only when a reply is e
     const page=await r.turn({...start,mode,level});
     const {required,properties}=r.prompts[0].schema;
     const interactive=mode!=='listen';
-    assert.equal(properties.lines.minItems,1);
-    assert.equal(properties.lines.maxItems,limit-Number(interactive));
+    assert.ok(required.includes('opening'));
+    const extra=limit-Number(interactive)-1;
+    assert.equal(properties.lines?.maxItems??0,extra);
+    if(extra) assert.equal(properties.lines.minItems,0);
     assert.equal(required.includes('question'),interactive);
     assert.equal(required.includes('hint'),interactive);
     assert.equal(page.lines.at(-1).endsWith('?'),interactive);
     assert.equal(page.starts.length,page.lines.length);
-    assert.ok(!new RegExp(properties.lines.items.pattern).test('a'.repeat(91)));
+    if(extra) assert.ok(!new RegExp(properties.lines.items.pattern).test('a'.repeat(91)));
     assert.ok(!new RegExp(properties.translation.pattern).test('a'.repeat(431)));
     if (interactive) {
       const question=new RegExp(properties.question.pattern);
