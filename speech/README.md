@@ -18,6 +18,10 @@ To shut down, stop congolingo-speech in Modal, revoke the dedicated proxy token,
 
 ## Kapi Live private pilot
 
+The interactive and listen-only modes generate spoken Kinshasa Lingala with everyday French code-switching. New story pages give ElevenLabs the previous narrated page as unspoken context. The server takes that page from the authenticated bookmark. The learner's transcript, the translation and the hint stay out of the voice request. Replaying saved pages uses their original audio.
+
+To audition a separate ElevenLabs narrator, set `KAPI_STORY_VOICE_ID` on the server to a voice licensed for this use. Both story modes default to `KAPI_VOICE_ID` when the override is empty. Chat always uses `KAPI_VOICE_ID`. Start a fresh story when comparing voices. Ask a Kinshasa speaker to check the rhythm, vowels, switches into French, and the transition to the second page. A passing API test alone cannot assess the accent.
+
 The signed-in learner must match the existing call pilot hash. Keep broad transcription disabled. Set KAPI_OPENAI_KEY (Responses with gpt-5.4-mini and Moderations), KAPI_ELEVEN_KEY (Eleven v4 text-to-speech), and KAPI_VOICE_ID (a voice you are licensed to use). Use dedicated project credentials with spending limits. The general learner switch never enables generation. Removing the pilot hash disables both private endpoints.
 
 On the Mac, run Connect-Kapi.command from a checkout with Node dependencies and a signed-in Railway CLI. It confirms the selected account without displaying the hash, checks a two-turn narrated story and requests explicit activation before setting production variables. It can list voices if the key allows that. The test uses paid credits. Verify that the second page responds to the learner forgetting their money. Ask a fluent speaker to review pronunciation and wording. Never paste keys into chat or commit them.

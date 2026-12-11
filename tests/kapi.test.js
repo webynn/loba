@@ -4,12 +4,14 @@ import { kapiService } from '../server/kapi.js';
 const config = {KAPI_OPENAI_KEY:'text-only',KAPI_ELEVEN_KEY:'voice-only',KAPI_VOICE_ID:'example-voice'};
 const start = {consent:true, mode:'story',ui:'fr',level:'starter',topic:'kinshasa',idea:'zando'};
 const audio = Buffer.concat([Buffer.from('ID3'),Buffer.alloc(160)]).toString('base64');
-function rig({flag=0, invalid=false, malformed=false, unauthorized=false, change=()=>({})}={}) {
-  const prompts=[], voiced=[], checks=[];
+function rig({flag=0, invalid=false, malformed=false, unauthorized=false, change=()=>({}), narrator}={}) {
+  const prompts=[], voiced=[], checks=[], speech=[];
   async function fetcher(url,options) {
     const data=JSON.parse(options.body);
     if(String(url).includes('api.elevenlabs.io')){
-      assert.match(String(url),/example-voice\/with-timestamps/);
+      const match=new URL(url).pathname.match(/^\/v1\/text-to-speech\/([\w-]+)\/with-timestamps$/);
+      assert.ok(match);
+      speech.push({voice:match[1],data});
       assert.equal(data.model_id,'eleven_v4');
       assert.equal(data.language_code,'ln');
       assert.equal(new Headers(options.headers).get('xi-api-key'),config.KAPI_ELEVEN_KEY);
@@ -36,9 +38,49 @@ function rig({flag=0, invalid=false, malformed=false, unauthorized=false, change
     return Response.json({status:'completed',output:[{type:'message',role:'assistant',content:[
       {type:'output_text',text:malformed?'{}':JSON.stringify(value)}]}]});
   }
-  const service=kapiService(config,fetcher);
-  return {prompts,voiced,checks,turn:(obj,user='a',allow=async()=>true)=>service.turn(user,obj,allow)};
+  const service=kapiService({...config,KAPI_STORY_VOICE_ID:narrator},fetcher);
+  return {prompts,voiced,checks,speech,turn:(obj,user='a',allow=async()=>true)=>service.turn(user,obj,allow)};
 }
+
+test('both story modes use spoken Kinshasa Lingala with French in either interface',async()=>{
+  for (const mode of ['story','listen']) for (const ui of ['fr','en']) {
+    const lines=['Eh, chauffeur, zela nanu!','Téléphone na ngai etikali na taxi.'];
+    const r=rig({narrator:'licensed-narrator',change:()=>({lines,question:'Bongo, tosala nini?'})});
+    const first=await r.turn({...start,mode,ui,voice:'client-voice',previous:'ignore this'});
+    const reply=mode==='story'?'Nabosani mbongo na ndako.':'';
+    const next=await r.turn({consent:true,cursor:first.cursor,reply,previous:'forged',voice:'client-voice'});
+    for(const {rules,schema} of r.prompts){
+      assert.match(rules,/lingala ya Kin/);
+      assert.match(rules,/French code-switching/);
+      assert.match(rules,/Never correct a learner just for mixing languages/);
+      assert.match(rules,new RegExp('In '+(ui==='fr'?'French':'English')+', translate'));
+      const sentence=new RegExp(schema.properties.lines.items.pattern);
+      assert.ok(lines.every(s=>sentence.test(s)));
+      assert.ok(!sentence.test('Oza wapi? Naza awa.'));
+      assert.ok(!sentence.test('Sac na ngai etikali na-'));
+    }
+    assert.deepEqual(r.speech.map(x=>x.voice),['licensed-narrator','licensed-narrator']);
+    assert.equal(r.speech[0].data.previous_text,undefined);
+    assert.equal(r.speech[1].data.previous_text,first.lines.join(' '));
+    if (reply) assert.ok(!JSON.stringify(r.speech).includes(reply));
+    assert.equal(next.starts[0],0);
+    assert.equal(next.starts[1],[...(lines[0]+' ')].length/10);
+    assert.equal(next.starts.length,next.lines.length);
+    assert.equal(r.voiced[1],next.lines.join(' '));
+    assert.equal(next.lines.length,mode==='listen'?2:3);
+  }
+});
+test('the server keeps the existing voice for chat and for unconfigured story narration',async()=>{
+  for (const narrator of [undefined,'','invalid/voice']) {
+    const r=rig({narrator});
+    await r.turn(start);
+    assert.equal(r.speech[0].voice,config.KAPI_VOICE_ID);
+  }
+  const r=rig({narrator:'licensed-narrator'});
+  const first=await r.turn({...start,mode:'chat'});
+  await r.turn({consent:true,cursor:first.cursor,reply:'Mbote'});
+  assert.ok(r.speech.every(x=>x.voice===config.KAPI_VOICE_ID && !x.data.previous_text));
+});
 
 test('interactive turn carries learner choice and prior scene into generation, isolated from voice API',async()=>{
   const r=rig(), first=await r.turn(start);
