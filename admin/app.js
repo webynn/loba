@@ -87,7 +87,7 @@ function navigate(view) {
   if(view==='feedback') loadFeedback(1);
   if(view==='testers') loadTesters();
   if(view==='accounts') refreshAccounts();
-  if(view==='learners') { loadDownloads(); loadLearners(); }
+  if(view==='learners') { loadDownloads(); loadLearners(); loadRelease(); }
   if(view==='activity') loadActivity(1);
   for(const section of document.querySelectorAll('.view')) section.hidden=section.id!==view+'-view';
   document.querySelectorAll('.nav-item').forEach(b=>{ const on=b.dataset.view===view; b.classList.toggle('active',on); if(on)b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
@@ -507,7 +507,7 @@ $('lesson-form').onchange=e=>{ if(e.target.type==='radio') { state.dirty=true; u
 $('learner-search').oninput=e=>{ state.learnerSearch=e.target.value; renderLearners(); };
 $('learner-language').onchange=e=>{ state.learnerLanguage=e.target.value; renderLearners(); };
 $('learner-provider').onchange=e=>{state.learnerProvider=e.target.value;renderLearners();};
-$('refresh-learners').onclick=()=>{ loadDownloads(); loadLearners(); };
+$('refresh-learners').onclick=()=>{ loadDownloads(); loadLearners(); loadRelease(); };
 $('refresh-activity').onclick=()=>loadActivity(1);
 $('activity-prev').onclick=()=>loadActivity(state.activityPage-1);
 $('activity-next').onclick=()=>loadActivity(state.activityPage+1);
@@ -759,3 +759,42 @@ $('download-import').onchange = async event => {
     input.value = ''; input.disabled = false; await loadDownloads();
   }
 };
+
+async function loadRelease(message='') {
+  const panel=$('ios-updates');
+  const tr=(en,fr)=>StudioI18n.locale==='fr'?fr:en;
+  const title=tr('iPhone update alerts','Alertes de mise à jour iPhone');
+  const path='/api/admin/ios-updates';
+  panel.textContent=title+'…';
+  try {
+    const {rows,version,owner,configured}=await api(path);
+    const eligible=rows.reduce((n,r)=>n+r.eligible,0);
+    const count=Math.min(eligible,50);
+    const label=tr('Notify up to '+count+' devices','Alerter jusqu’à '+count+' appareils');
+    const reason=!configured?tr('Apple push signing needs setup.','La signature Apple reste à configurer.'):
+      !owner?tr('Only the Studio owner can send alerts.','Seul le propriétaire peut envoyer des alertes.'):
+      !eligible?tr('No eligible devices right now.','Aucun appareil admissible pour le moment.'):'';
+    panel.innerHTML=`<header class="panel-head"><h2>${title}</h2>
+      <button class="btn primary" type="button" ${reason?'disabled':''}>${label}</button></header>
+      <p><strong>App Store · ${esc(version)}</strong> &nbsp; ${eligible} ${tr('eligible','admissibles')}</p>
+      <p>${tr('Only opted-in devices on older versions. One alert per release.','Uniquement les anciennes versions avec autorisation. Une alerte par version.')}</p>
+      ${rows.length?`<details><summary>${tr('Registered devices by version','Appareils inscrits par version')}</summary>
+      <table><thead><tr><th>Version</th><th>${tr('Devices','Appareils')}</th><th>${tr('Eligible','Admissibles')}</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr><td>${esc(r.version)} (${esc(r.build)}) ${r.environment==='sandbox'?'· Test':''}</td><td>${r.devices}</td><td>${r.eligible}</td></tr>`).join('')}</tbody></table></details>`:''}
+      <p role="status">${esc(message||reason)}</p>`;
+    const button=panel.querySelector('button');
+    button.onclick=async()=>{
+      if(reason || !window.confirm(tr(
+        `Send a Congolingo ${version} App Store update alert to up to ${count} older iPhones? This cannot be undone.`,
+        `Envoyer une alerte de mise à jour Congolingo ${version} à un maximum de ${count} iPhone ? Cet envoi est définitif.`)))return;
+      button.disabled=true;
+      try {
+        const r=await api(path,{method:'POST',body:JSON.stringify({version,confirm:true})});
+        await loadRelease(`${tr('Accepted by Apple','Acceptées par Apple')} · ${r.accepted} / ${tr('Failed','Échecs')} · ${r.failed} / ${tr('Expired','Expirés')} · ${r.expired}`);
+      } catch(error) { await loadRelease(error.message); }
+    };
+  } catch {
+    panel.textContent=title+' · '+tr('App Store check unavailable. Refresh to retry.','App Store indisponible. Actualisez pour réessayer.');
+    if(message)panel.append(document.createTextNode(' '+message));
+  }
+}

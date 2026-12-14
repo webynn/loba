@@ -159,3 +159,11 @@ CREATE TABLE IF NOT EXISTS league_week (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS league_invite ON league_week(ticket) WHERE ticket IS NOT NULL AND ticket <> 'random';
 CREATE INDEX IF NOT EXISTS league_rank ON league_week(week,lang,points DESC,words DESC) WHERE visible;
+
+CREATE TABLE IF NOT EXISTS ios_update_devices (
+  installation text PRIMARY KEY, token text UNIQUE NOT NULL,
+  version text NOT NULL, build text NOT NULL, locale text NOT NULL,
+  environment text NOT NULL, seen timestamptz NOT NULL DEFAULT now(),
+  notified text, sending_until timestamptz
+);
+CREATE INDEX IF NOT EXISTS ios_update_seen ON ios_update_devices(seen);

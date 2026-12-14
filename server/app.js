@@ -1,3 +1,4 @@
+import {release,register,overview,broadcast} from './updates.js';
 import { league } from './league.js';
 import {speechLab} from './speech.js';
 import {kapiService} from './kapi.js';
@@ -167,6 +168,12 @@ export function createApp(store, {origin, production = false, speech = speechLab
         if (!['GET','HEAD'].includes(method)) {
           if (!allowedOrigins.has(req.headers.origin)) throw fail(403, 'Request origin is not allowed.');
           if (path !== '/api/learn/speech' && path !== '/api/admin/speech' && path !== '/api/admin/ios-downloads' && path !== '/api/admin/audio' && path !== '/api/admin/music/upload' && !(req.headers['content-type'] || '').startsWith('application/json')) throw fail(415, 'Use application/json.');
+        }
+        if(path==='/api/ios/release' && method==='GET')return json(200,{version:await release()});
+        if(path==='/api/ios/device' && method==='POST'){
+          const input=await body(req,2048);
+          if(input?.token!=='' && !await store.loginAllowed(hashToken('push:'+clientAddress(req))))throw fail(429,'Try later.');
+          return json(200,await register(store.pool,input));
         }
         if (path.startsWith('/api/learn/')) {
           if (path === '/api/learn/auth-options' && method === 'GET') return json(200, {google:!!google, googleOrigin:google?.origin || null, app:!!google, appProtocol:google ? 2 : null});
@@ -414,6 +421,13 @@ export function createApp(store, {origin, production = false, speech = speechLab
         if (!user) throw fail(401, 'Sign in to continue.');
         if (path === '/api/auth/me' && method === 'GET') return json(200,{user});
         if (path === '/api/auth/logout' && method === 'POST') { await store.logout(tokenHash); res.setHeader('Set-Cookie',cookie('',0)); return json(200,{ok:true}); }
+        if(path==='/api/admin/ios-updates'){
+          const owner=!!user.email && user.email.toLowerCase()===process.env.ADMIN_EMAIL?.trim().toLowerCase();
+          if(method==='GET')return json(200,await overview(store.pool,await release(),owner));
+          if(!owner)throw fail(403,'Only the Studio owner can send update alerts.');
+          if(method!=='POST')throw fail(405,'Method not allowed.');
+          return json(200,await broadcast(store.pool,await release(),await body(req,512)));
+        }
         if (path === '/api/admin/speech') {
           if (method === 'GET') return json(200,speech.available);
           if (method !== 'POST') throw fail(405,'Method not allowed.');
