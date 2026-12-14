@@ -145,3 +145,17 @@ CREATE TABLE IF NOT EXISTS studio_ios_download_days (
   day date PRIMARY KEY,
   countries jsonb NOT NULL
 );
+
+-- Weekly leagues use UTC Monday boundaries. No profile names on the board.
+CREATE TABLE IF NOT EXISTS league_week (
+  week date NOT NULL, lang text NOT NULL CHECK(lang IN ('ln','sw')),
+  player uuid NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+  alias text NOT NULL, visible boolean NOT NULL DEFAULT true,
+  points int NOT NULL DEFAULT 0, words int NOT NULL DEFAULT 0, games int NOT NULL DEFAULT 0,
+  lessons int NOT NULL DEFAULT 0, days int NOT NULL DEFAULT 0, ledger jsonb NOT NULL DEFAULT '{}',
+  ticket text, rival uuid REFERENCES learners(id) ON DELETE SET NULL,
+  base int NOT NULL DEFAULT 0, winner uuid REFERENCES learners(id) ON DELETE SET NULL,
+  PRIMARY KEY(week,lang,player), UNIQUE(week,lang,alias)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS league_invite ON league_week(ticket) WHERE ticket IS NOT NULL AND ticket <> 'random';
+CREATE INDEX IF NOT EXISTS league_rank ON league_week(week,lang,points DESC,words DESC) WHERE visible;

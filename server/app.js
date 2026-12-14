@@ -1,3 +1,4 @@
+import { league } from './league.js';
 import {speechLab} from './speech.js';
 import {kapiService} from './kapi.js';
 import { dailyDownloads } from './apple-downloads.js';
@@ -308,6 +309,13 @@ export function createApp(store, {origin, production = false, speech = speechLab
           const learner = token ? await store.learnerSession(hashToken(token)) : null;
           if (path === '/api/learn/me' && method === 'GET') return json(200, learner ? {learner:publicLearner(learner), progress:await store.progress(learner.id)} : {learner:null});
           if (!learner) throw fail(401, 'Sign in to continue.');
+          if (path === '/api/learn/league' && method === 'POST') {
+            const request = await body(req,160000);
+            if (request?.action === 'accept' && !(await store.loginAllowed(hashToken('league-code:' + learner.id)))) {
+              throw fail(429,'Too many invite attempts. Please try again later.');
+            }
+            return json(200,await league(store.pool,learner,request));
+          }
           if (path === '/api/learn/kapi') {
             // The general transcription switch does not grant paid AI access.
             const available = kapi.available && speech.available.meta && speech.pilotAllowed?.(learner.email) === true;
