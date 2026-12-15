@@ -20,6 +20,7 @@ import reader from '../landing/family/print-1.webp'
 import app from '../landing/family/kapi-2.webp'
 import teacher from '../landing/family/kapi-1.webp'
 import { CROCODILE_AND_HEN } from '../story/tale'
+import { StoreGallery } from '../landing/StoreGallery'
 import { Flyers } from '../landing/Flyers'
 import { Photo } from '../shop/Photo'
 import catalog from '../../../data/shop.json'
@@ -335,6 +336,7 @@ function Home() {
             <img className="fc-kapi" src={teacher} width="627" alt="Kapi" loading="lazy" />
           </div>
         </section>
+        <StoreGallery fr={ui === 'fr'} />
         <section className="fc-about" id="about">
           <div className="fc-wrap fc-pair">
             <img className="app-kapi" width="627" height="627" loading="lazy" src={app} alt="" />
