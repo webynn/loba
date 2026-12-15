@@ -1,0 +1,789 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; media-src data:; img-src data:">
+<style>
+@font-face{font-family:Fredoka;src:url(data:font/ttf;base64,__FONT__)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#fff6e6;color:#173f39;font:500 17px/1.3 Fredoka,system-ui;-webkit-user-select:none;user-select:none;--ink:#10483f;--gold:#ffce62;--clay:#b43c20}
+main{height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain;padding:0 16px 36px;max-width:620px;margin:auto}
+header,.row{display:flex;align-items:center;gap:9px;justify-content:space-between}
+header{height:64px;position:sticky;top:0;background:#fff6e6;z-index:5;font-size:23px}
+button,input{font:inherit;color:inherit;border:0;border-radius:17px;padding:11px 14px;min-width:44px;min-height:46px;background:#fffdf7}
+button{font-weight:600;cursor:pointer;box-shadow:0 3px 0 #dfd2b9;touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:none}
+button:disabled{opacity:.45}
+input{width:100%;margin:8px 0;border:2px solid #dfd2b9;font-size:20px;user-select:text;-webkit-user-select:text}
+:focus-visible{outline:3px solid #df773b}
+.primary{width:100%;background:#10765c;color:white;box-shadow:0 4px #094938;font-size:20px;margin:9px 0}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 20%,#227467,transparent 65%),#103e37;border-radius:28px;color:#fff7df;text-align:center;padding:22px 14px 24px;box-shadow:0 5px #092f28}
+.hero:after,.hero:before{content:"";position:absolute;inset:0 0 auto;height:8px;background:repeating-linear-gradient(45deg,#e58c55 0 6px,#14463e 6px 11px,#ffce62 11px 17px,#14463e 17px 22px)}
+.hero:after{top:auto;bottom:0;transform:scaleY(-1)}
+.hero img{width:32%;max-height:124px;object-fit:contain;align-self:end}
+.gold,.hero svg{color:var(--gold)}
+small{font-size:14px;letter-spacing:1.6px;font-weight:600;text-transform:uppercase}
+h1,h2,p{margin:6px 0}
+h1{font-size:clamp(26px,7vw,37px);line-height:1.08;overflow-wrap:anywhere}
+h2{font-size:22px;margin:20px 0 9px}
+p{font-size:16px}
+#sample{display:flex;flex-wrap:wrap;justify-content:center;margin:10px auto}
+#sample svg{width:min(20vw,86px)}
+#sample span{display:flex;flex-direction:column;align-items:center}
+#sample i{align-self:center;width:12px}
+.tabs{display:flex;gap:6px;margin:6px 0 17px;background:#ecdfc6;border-radius:20px;padding:5px}
+.tabs button{flex:1;background:none;box-shadow:none;padding:7px}
+.tabs .on,.on{background:var(--ink);color:white}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:14px}
+.grid button{padding:6px 2px;font-size:16px}
+.grid svg{display:block;width:100%}
+.done{background:#ccefdc}
+svg{overflow:visible}
+path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:.17}
+.center{text-align:center}
+#pad{position:relative;width:min(100%,49vh,440px);margin:12px auto;background:radial-gradient(#e2dac7 1px,transparent 1.6px) center/18px 18px,#fffefa;border-radius:28px;box-shadow:0 4px #e4d7bd;border:2px solid #efe2c9;touch-action:none}
+#pad svg{display:block;width:100%;touch-action:none}
+#pad path{stroke-width:.135}
+#guide path{stroke:#ddd9ce;stroke-width:.21}
+#guide .active{stroke:#9bcec0}
+#dot{fill:#da4d2b;stroke:white;stroke-width:.055}
+#tip{min-height:42px;display:grid;place-items:center}
+#progress{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:9px auto}
+#progress span{padding:5px 10px;background:#eee1c8;border-radius:11px}
+#progress .here{background:var(--gold)}
+#progress .past{background:#10765c;color:white}
+.row button{flex:1}
+.muted{color:#586658;font-size:15px}
+#warning{color:#973521}
+.finish #sample path{stroke-dasharray:1;animation:write 1.25s ease-in-out both;animation-delay:var(--delay)}
+@keyframes write{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#pad.memory #guide{opacity:0}
+#pad.memory #dot{animation:none}
+#palette{display:flex;gap:9px;justify-content:center;margin:16px 0}
+#palette button{border-radius:50%;border:4px solid #fff6e6;box-shadow:none;padding:0}
+#palette button[aria-pressed=true]{outline:2px solid #163f39}
+.finish{margin:5vh auto 24px;padding:38px 13px}
+.finish #sample svg{width:min(24vw,108px)}
+@media(prefers-reduced-motion:no-preference){
+.pop{animation:pop .38s both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+#dot{animation:pulse 1.4s infinite}
+@keyframes pulse{50%{stroke-width:.115}}
+}
+.still *{animation:none!important}
+header{font-size:19px}
+.hero h1{font-size:30px}
+.board{padding:16px;border-radius:24px;background:#fffdf7;box-shadow:0 3px #e5d6bc;margin:14px 0}
+.route{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.route button,.chapter{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;line-height:1.1}
+.route button{flex-direction:column;align-items:flex-start;background:#f7d79d}
+.route button:nth-child(2),.route button:nth-child(5){background:#bce2d6}
+.route button:nth-child(3),.route button:nth-child(6){background:#dcd9fa}
+.route button:nth-child(4){background:#f9c5ac}
+.route svg,.chapter svg{width:37px;height:37px}
+.chapter{margin:10px 0;width:100%;font-size:18px}
+.chapter b{background:#f8e7c9;border-radius:17px;display:grid;place-items:center;width:48px;height:48px;flex:none}
+.chapter em{font:500 14px Fredoka;display:block;margin-top:4px;color:#496259}
+.chapter strong{margin-left:auto}
+.chapter.current,.chapter.current em{background:#126354;color:white}
+.chapter.current b{color:#124738;background:var(--gold)}
+.track{display:flex;gap:4px;margin:15px 0 8px}
+.track i{flex:1;height:8px;border-radius:6px;background:#ffffff45}
+.track i.ok{background:var(--gold)}
+.hero button{color:#163e34;background:var(--gold);box-shadow:0 3px #d79735;width:100%;margin-top:10px}
+.script,.tray{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;overflow-wrap:anywhere}
+.script svg{width:clamp(31px,10vw,54px);height:auto}
+.script span{display:inline-flex;align-items:center;max-width:100%;flex-wrap:wrap}
+.script .sep{margin-top:20px}
+.script .punct{width:21px}
+.big svg{width:95px}
+.tray{gap:9px;padding:12px 0}
+.tray button{padding:9px;min-width:58px;border:2px solid #ece4d4;touch-action:none}
+.tray svg{width:clamp(27px,8vw,40px)}
+.drop{border:2px dashed #b39872;min-height:92px;background:#f4e8d4;border-radius:20px;margin-top:16px}
+.drop:empty:after{content:attr(data-hint);color:#71614f}
+.ghost{position:fixed;opacity:.9;z-index:20;pointer-events:none;transform:translate(-50%,-65%) rotate(-5deg);background:#ffe59a;border-radius:14px;padding:10px}
+.ghost svg{width:38px}
+#feedback{font-size:18px;font-weight:600;padding:9px;min-height:43px;color:#953516}
+#feedback.good{color:#146243}
+.choice{display:block;width:100%;margin:11px 0}
+.choice svg{width:68px}
+.cover{width:100%;max-height:34vh;object-fit:cover;border-radius:22px;margin:12px 0 4px}
+details{padding:12px;background:#fffcf4;border-radius:16px;margin:12px 0}
+summary{cursor:pointer;min-height:36px;padding-top:6px;font-weight:600}
+canvas{width:100%;display:block;border-radius:22px;margin:12px 0}
+#paper{touch-action:none;background:white}
+#keys{height:35vh;overflow-y:auto;padding:6px}
+#keys button{min-height:60px}
+#message{width:100%;font:inherit;border:2px solid #ddcbaa;background:#fffdf7;border-radius:16px;padding:12px;user-select:text;-webkit-user-select:text;resize:vertical}
+#card{max-height:34vh;object-fit:contain}
+#alert{color:#963619}
+#score{font-size:48px;color:#ffda79}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:370px){.route button,.row button{font-size:15px;padding:9px}.chapter{font-size:16px}}
+
+#founder{display:flex;align-items:center;width:100%;gap:12px;text-align:left;margin:14px 0;background:#ffdfaa;line-height:1.2}
+#founder span{flex:1;min-width:0}
+#founder small{display:block;letter-spacing:.6px;font-size:13px;color:#78412c;margin-bottom:4px}
+.masonry{display:block;overflow:hidden;border-radius:14px;width:100%}
+#founder .masonry{width:24%;border-radius:7px}
+.origin{padding:12px 2px}
+.origin>small{color:#97421d}
+.origin>p{font-size:18px;line-height:1.44;margin:14px 0}
+.origin .script{margin:15px 0}
+#reveal{display:block;width:100%;padding:9px;background:#124738;color:#fff1b9;box-shadow:0 4px #082f29}
+#reveal span{display:block;padding:10px 0 4px}
+.soundPair{display:flex;justify-content:space-around;padding:13px;background:#fffdf7;border-radius:20px;text-align:center}
+.soundPair svg{width:clamp(39px,12vw,68px);display:block}
+.historyChoice,.returnHome{width:100%;margin:7px 0}
+.historyChoice{min-height:58px}
+.returnHome{background:transparent;box-shadow:none}
+</style></head><body><main></main>
+<script>
+'use strict'
+// Omniglot Mandombe chart, basic forms. L2/15-297 §3.
+// Coordinates relative to the join, in units of one small square.
+// Stroke divisions are a tracing aid. No coda, tone or glide inference.
+const groups=[['n','v','s','t'],['b','d','f','g'],['k','m','l','p'],['w','r','z','y'],['sh','dj','tsh','j']]
+const stem=[[-1,2],[0,2],[0,1],[-1,1],[-1,0],[0,0]]
+const roots=[
+ [stem],
+ [[[-1,1],[0,1],[0,-1],[-1,-1],[-1,0],[0,0]]],
+ [[...stem.map(([x,y])=>[x,y-.35]),[0,0]]],
+ [[...stem.map(([x,y])=>[x,y+.5]),[0,0]]],
+ [[[-1,-1],[0,-1],[0,1],[-1,1],[-1,0],[0,0]]]
+]
+const head=[[0,0],[1,0],[1,-1],[0,-1],[0,-2],[2,-2]]
+const vowels={
+ a:[[...head,[1,-1],[2,-1],[2,0],[3,0]]],
+ e:[[...head,[2,0],[3,0]],[[2,-1],[3,-1]]],
+ i:[[...head,[2,0]]],
+ o:[[...head,[2,0],[1,-1],[3,-1]]],
+ u:[[...head,[3,-2],[3,0]],[[2,-2],[2,0]]]
+}
+const nasal=['mb','nd','ng']
+const alphabet=['',...groups.flat(),...nasal].flatMap(c=>Object.keys(vowels).map(v=>c+v))
+function glyph(key){
+ const pre=nasal.includes(key.slice(0,-1))
+ const c=key.slice(pre?1:0,-1),v=key.slice(-1),row=groups.findIndex(g=>g.includes(c))
+ const family=row<0?0:groups[row].indexOf(c)
+ const sx=[1,-1,-1,1][family],sy=[1,-1,1,-1][family]
+ // The prenasal sign joins the free end of the consonant, before reflection.
+ const prefix=pre?[[[-2,-1],[-1,-1],[-1,0],[-2,0],[-2,1],[-1,1]]]:[]
+ return [...prefix,...(roots[row]||[]),...vowels[v]].map(line=>line.map(([x,y])=>[sx*x,sy*y]))
+}
+function parseName(value,allowPunctuation=true){
+ const words=value.trim().toLowerCase().split(/\s+/),out=[]
+ for(const word of words){
+   if(out.length)out.push('·')
+   for(const part of word.split(/[-·]/)){
+     if(!part)return null
+     let rest=part
+     while(rest){
+       if(allowPunctuation&&Object.prototype.hasOwnProperty.call(punct,rest)&&out.length&&out.at(-1)!=='·'){
+        out.push(rest);break
+       }
+       const key=alphabet.find(k=>rest.startsWith(k))
+       if(!key)return null
+       out.push(key)
+       rest=rest.slice(key.length)
+     }
+   }
+ }
+ return out
+}
+function samples(path){
+ const pts=[path[0]]
+ for(let i=1;i<path.length;i++){
+  const [x,y]=path[i-1],dx=path[i][0]-x,dy=path[i][1]-y,n=Math.ceil(Math.hypot(dx,dy)*24)
+  for(let j=1;j<=n;j++)pts.push([x+dx*j/n,y+dy*j/n])
+ }
+ return pts
+}
+function advance(points,index,x,y){
+ let best=index,dist=.38
+ for(let j=index;j<Math.min(index+14,points.length);j++){
+   const d=Math.hypot(x-points[j][0],y-points[j][1])
+   if(d<dist){best=j;dist=d}
+ }
+ return best
+}
+// UI
+const fr=__FR__,still=__STILL__,t=(en,f)=>fr?f:en
+const $=id=>document.getElementById(id),main=document.querySelector('main')
+const cue=event=>(window.webkit?.messageHandlers?.wires||window.WiresAudio)?.postMessage(event)
+document.documentElement.lang=fr?'fr':'en'
+document.body.classList.toggle('still',still)
+let nameText='',soundText='',lesson=[],position=0,memory=false,library=false,frame=0,ink='#0d7159'
+const learned=new Set()
+function box(lines){
+ const pts=lines.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
+ const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y,size=Math.max(w,h)+1.25
+ return [x+(w-size)/2,y+(h-size)/2,size,size].join(' ')
+}
+const d=line=>'M'+line.map(p=>p.join(',')).join('L')
+const paths=lines=>lines.map(line=>'<path pathLength="1" d="'+d(line)+'"/>').join('')
+function sign(k){
+ const lines=glyph(k)
+ return '<svg aria-hidden="true" viewBox="'+box(lines)+'">'+paths(lines)+'</svg>'
+}
+function sample(keys){
+ return keys.map((k,i)=>k==='·'?'<i>•</i>':'<span style="--delay:'+Math.min(i*.34,3)+'s">'+sign(k)+k+'</span>').join('')
+}
+function screen(content,back){
+ main.querySelectorAll('.ghost').forEach(g=>g.remove())
+ stopClip()
+ cancelAnimationFrame(frame)
+ main.innerHTML='<header><button id="exit" aria-label="'+t('Back','Retour')+'">'+(back?'←':'×')+'</button>Mandombe<div style="width:46px"></div></header>'+content
+ $('exit').onclick=back||(()=>cue('close'))
+ main.scrollTop=0
+}
+function home(){
+ screen('<div class="tabs"><button id="names">'+t('My name','Mon prénom')+'</button><button id="letters">'+t('Characters','Caractères')+'</button></div><section class="pop" id="panel"></section>',academy)
+ $('names').onclick=()=>{library=false;home()}
+ $('letters').onclick=()=>{library=true;home()}
+ $(library?'letters':'names').className='on'
+ if(library){
+  $('panel').innerHTML='<div class="hero"><small class="gold">'+t('DR Congo','RD Congo')+' · 1978</small><h2>David Wabeladio Payi</h2><p>'+t('He created Mandombe from patterns he saw in a brick wall. Look for the same shapes turned or flipped.','Il a créé le mandombe en observant un mur de briques. Repère les formes tournées ou inversées.')+'</p></div><h2>'+t('Signs traced','Signes tracés')+' · '+learned.size+' / '+alphabet.length+'</h2>'
+  for(const c of ['',...groups.flat(),...nasal]){
+   const keys=Object.keys(vowels).map(v=>c+v)
+   $('panel').insertAdjacentHTML('beforeend','<div class="grid">'+keys.map(k=>'<button data-key="'+k+'" class="'+(learned.has(k)?'done':'')+'">'+sign(k)+k+'</button>').join('')+'</div>')
+  }
+  main.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>start([b.dataset.key]))
+  return
+ }
+ $('panel').innerHTML='<div class="hero"><div class="row"><div><small class="gold">'+t('Writing studio','Atelier d’écriture')+'</small><h1 id="title"></h1></div><img alt="" src="data:image/png;base64,__ACTOR__"></div><div id="sample"></div></div>'+
+ '<h2><label for="name">'+t('What’s your name?','Comment tu t’appelles ?')+'</label></h2><input id="name" maxlength="40" placeholder="Kapi" autocomplete="off" spellcheck="false">'+
+ '<div class="row"><button>Kapi</button><button>Minoko</button><button>Zola</button></div><h2><label for="sounds">'+t('Check the syllables','Vérifie les syllabes')+'</label></h2>'+
+ '<p class="muted">'+t('Use a, e, i, o, u alone or after a consonant. Separate vowel sounds with a dash.','Utilise a, e, i, o, u seuls ou après une consonne. Sépare les voyelles prononcées séparément par un tiret.')+'</p>'+
+ '<input id="sounds" maxlength="80" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="ka-pi"><p id="warning" role="status"></p><button class="primary" id="go"></button>'
+ const update=()=>{
+  const keys=parseName(soundText||nameText||'Kapi',false)
+  $('sample').innerHTML=keys?sample(keys):''
+  $('title').textContent=nameText||soundText||'Kapi'
+  $('warning').textContent=keys?(/[aeiou][aeiou]/i.test(nameText)?t('Shown as separate vowels. Check your pronunciation before tracing.','Voyelles séparées. Vérifie ta prononciation avant le tracé.'):''):t('This spelling needs more signs. Try a pronunciation using the Characters tab as a guide.','Cette orthographe demande d’autres signes. Essaie une prononciation avec les sons de l’onglet Caractères.')
+  $('go').disabled=!keys
+  $('go').textContent=t('Start tracing','Commencer le tracé')+'  →'
+  $('go').onclick=()=>start(keys)
+ }
+ $('name').value=nameText
+ $('sounds').value=soundText
+ $('name').oninput=()=>{
+  nameText=$('name').value.trim()
+  soundText=(parseName(nameText,false)||[]).join('-').replaceAll('-·-',' ')
+  $('sounds').value=soundText
+  update()
+ }
+ $('sounds').oninput=()=>{soundText=$('sounds').value.trim();update()}
+ main.querySelectorAll('#panel button:not(.primary)').forEach(b=>b.onclick=()=>{$('name').value=b.textContent;$('name').oninput()})
+ update()
+}
+const founderGreeting=['mbo','te']
+function start(keys,recall=false){
+ memory=recall
+ lesson=keys
+ position=0
+ cue('next')
+ trace()
+}
+function trace(){
+ const key=lesson[position],lines=glyph(key),tracks=lines.map(samples)
+ screen('<section class="center pop"><div id="progress">'+lesson.map((k,i)=>'<span class="'+(i===position?'here':i<position?'past':'')+'">'+k+'</span>').join('')+'</div>'+
+ '<h1>'+key.toUpperCase()+'</h1><p id="count"></p><div id="pad"><svg id="sheet" viewBox="'+box(lines)+'"><g id="guide">'+paths(lines)+'</g><g id="ink" color="'+ink+'"></g><circle r=".156" id="dot"/></svg></div>'+
+ '<p id="tip" aria-live="polite"></p><div class="row"><button id="watch">▷ '+t('Show me','Modèle')+'</button><button id="redo">↺ '+t('Restart','Reprendre')+'</button></div>'+
+ '<button class="primary" id="next" disabled>'+t('Continue','Continuer')+' →</button></section>',round||lesson===founderGreeting?academy:home)
+ const sheet=$('sheet'),tip=$('tip'),next=$('next')
+ const example=words.concat(sentences).find(([s])=>media[audioKey(s)]&&parseName(s).includes(key))
+ if(example&&!quiet){
+  next.insertAdjacentHTML('afterend','<button class="choice" id="hearExample">▷ '+example[0]+' · '+translate(example)+'</button>')
+  $('hearExample').onclick=()=>listen(example[0])
+ }
+ let stroke=0,index=0,drag=null,demo=false
+ const hint=memory?t('From memory. Follow the dot or tap Show me.','De mémoire. Suis le point ou touche Modèle.'):t('Start at the orange dot and follow the green line.','Pars du point orange et suis le trait vert.')
+ function paint(){
+  const done=stroke===lines.length
+  $('count').textContent=done?t('Beautiful!','Bravo !'):t('Stroke ','Trait ')+(stroke+1)+' / '+lines.length
+  Array.from($('guide').children).forEach((p,i)=>p.classList.toggle('active',i===stroke))
+  $('ink').innerHTML=paths(lines.slice(0,stroke))+(done?'':paths([tracks[stroke].slice(0,index+1)]))
+  $('dot').style.display=done?'none':''
+  if(!done){
+   const [x,y]=tracks[stroke][index]
+   $('dot').setAttribute('cx',x)
+   $('dot').setAttribute('cy',y)
+  }
+  next.disabled=!done||demo
+ }
+ function reset(){
+  cancelAnimationFrame(frame)
+  drag=null;demo=false;stroke=index=0
+  $('pad').classList.toggle('memory',memory)
+  tip.textContent=hint
+  paint()
+ }
+ $('redo').onclick=reset
+ $('watch').onclick=()=>{
+  reset()
+  demo=true
+  $('pad').classList.toggle('memory',false)
+  tip.textContent=t('Watch the ink. Then it’s your turn.','Regarde le tracé. Ensuite, à toi !')
+  let startTime=performance.now()
+  function animate(now){
+   index=Math.min(tracks[stroke].length-1,Math.max(0,Math.floor((now-startTime)/16)))
+   paint()
+   if(now-startTime>tracks[stroke].length*16+450){
+    if(++stroke===tracks.length){reset();return}
+    index=0;startTime=now
+   }
+   frame=requestAnimationFrame(animate)
+  }
+  frame=requestAnimationFrame(animate)
+ }
+ function point(e){
+  return new DOMPoint(e.clientX,e.clientY).matrixTransform(sheet.getScreenCTM().inverse())
+ }
+ sheet.onpointerdown=e=>{
+  if(demo||drag!==null||stroke===tracks.length)return
+  const {x,y}=point(e),[a,b]=tracks[stroke][index]
+  if(Math.hypot(x-a,y-b)>.43){tip.textContent=t('Touch the orange dot to begin.','Pose ton doigt sur le point orange.');return}
+  drag=e.pointerId
+  sheet.setPointerCapture(drag)
+  tip.textContent=memory?hint:t('Follow the line','Suis le trait')
+ }
+ sheet.onpointermove=e=>{
+  if(drag!==e.pointerId)return
+  const {x,y}=point(e),pts=tracks[stroke]
+  const j=advance(pts,index,x,y)
+  if(j===index&&Math.hypot(x-pts[index][0],y-pts[index][1])>.65){
+   drag=null
+   $('pad').classList.toggle('memory',false)
+   tip.textContent=t('Pick up again at the dot.','Repars du point orange.')
+   return
+  }
+  index=j
+  if(index>=pts.length-3 && Math.hypot(x-pts.at(-1)[0],y-pts.at(-1)[1])<.24){
+   drag=null;index=0;stroke++
+   if(stroke===tracks.length){
+    learned.add(key);save()
+    cue('win')
+    tip.textContent=t('You traced ','Tu as tracé ')+key+' !'
+    next.textContent=position===lesson.length-1?t('See my work','Voir mon tracé'):t('Next','Suite')+'  ·  '+lesson[position+(lesson[position+1]==='·'?2:1)]
+   }else{
+    cue('next')
+    $('pad').classList.toggle('memory',memory)
+    tip.textContent=t('Lift your finger. Start again at the dot.','Lève le doigt et repars du point.')
+   }
+  }
+  paint()
+ }
+ sheet.onpointerup=sheet.onpointercancel=sheet.onlostpointercapture=e=>{
+  if(drag===e.pointerId){drag=null;tip.textContent=t('Resume at the dot.','Reprends au point orange.')}
+ }
+ next.onclick=()=>{
+  if(next.disabled)return
+  position++
+  if(lesson[position]==='·')position++
+  if(position===lesson.length){if(round)advanceRound();else finish()}
+  else trace()
+ }
+ reset()
+}
+function finish(){
+ const greeting=lesson===founderGreeting
+ cue('end')
+ screen('<section class="center pop"><div class="hero finish"><small class="gold">✦ Congolingo · Mandombe ✦</small><div id="sample">'+sample(lesson)+'</div><h1 id="signature"></h1></div><h2>'+t('You did it!','Tu as réussi !')+'</h2><div id="palette"></div><button id="makeCard">'+shareTitle+'</button><button class="primary" id="recall">'+t('Try from memory','Essayer de mémoire')+'</button><div class="row"><button id="again">'+t('Trace again','Retracer')+'</button><button id="more">'+(greeting?t('Back to Academy','Retour à l’académie'):t('Back to the studio','Retour à l’atelier'))+'</button></div></section>',greeting?academy:home)
+ $('signature').textContent=greeting?'Mbote':library?lesson[0]:nameText||soundText||'Kapi'
+ const colors=[['#0d7159',t('Jade','Jade')],['#2853a3',t('Indigo','Indigo')],['#ab3823',t('Clay','Argile')],['#803976',t('Plum','Prune')]]
+ for(const [color,label] of colors){
+  const swatch=document.createElement('button')
+  swatch.style.background=color
+  swatch.setAttribute('aria-label',label)
+  swatch.setAttribute('aria-pressed',String(ink===color))
+  swatch.onclick=()=>{
+   ink=color
+   document.querySelector('.finish').style.background=color
+   for(const b of $('palette').children)b.setAttribute('aria-pressed',String(b===swatch))
+   cue('next')
+  }
+  $('palette').appendChild(swatch)
+ }
+ document.querySelector('.finish').style.background=ink
+ $('recall').onclick=()=>start(lesson,true)
+ $('again').onclick=()=>start(lesson)
+ $('more').onclick=greeting?academy:home
+ $('makeCard').onclick=()=>compose(lesson.join('-').replaceAll('-·-',' '))
+}
+// Academy activities use only the local catalog and bundled Lingala recordings.
+const media=__MEDIA__,quiet=__QUIET__
+let saved={}
+try{saved=JSON.parse(atob('__PROGRESS__'))}catch{}
+const marks=Array.from({length:7},(_,i)=>Math.min(3,Math.max(0,Number(saved.stars?.[i])||0)))
+for(const k of saved.signs||[])if(alphabet.includes(k))learned.add(k)
+function save(){cue('academy'+JSON.stringify({stars:marks,signs:[...learned]}))}
+const words=[
+ ['mbote','Hello','Bonjour'],['matondo','Thank you','Merci'],['mbisi','Fish','Poisson'],
+ ['moninga','Friend','Ami'],['lobi','Tomorrow','Demain'],['awa','Here','Ici'],['kuna','Over there','Là-bas'],
+ ['zomi','Ten','Dix'],['wapi','Where','Où'],['nalembi','I’m tired','Je suis fatigué(e)'],
+ ['nasepeli','I’m happy','Je suis content(e)'],['te','No','Non'],
+ ['libota','Family','Famille'],['bolingo','Love','Amour'],['motema','Heart','Cœur'],['kimia','Peace','Paix']
+]
+const sentences=[
+ ['nazali malamu','I’m fine','Je vais bien'],['ozali malamu','Are you well?','Tu vas bien ?'],
+ ['loba lisusu','Say it again','Répète'],['loba malembe','Speak slowly','Parle doucement'],
+ ['nayoki te','I don’t understand','Je ne comprends pas'],['nakoya lobi','I’ll come tomorrow','Je viendrai demain'],
+ ['tikala malamu','Goodbye to someone staying','Au revoir à la personne qui reste'],
+ ['kende malamu','Goodbye to someone leaving','Au revoir à la personne qui part'],
+ ['nalembi lelo','I’m tired today','Je suis fatigué(e) aujourd’hui'],
+ ['nalingi kosomba mbisi','I want to buy fish','Je veux acheter du poisson'],
+ ['tokende kobina','Let’s go dancing','Allons danser'],['nalingi yo','I love you','Je t’aime']
+]
+const labels=[
+ t('First strokes','Premiers traits'),t('Syllable explorer','Les syllabes'),t('Word builder','Former des mots'),
+ t('Sentence builder','Former des phrases'),t('Mandombe reader','Lecture'),t('Mandombe writer','Dictée'),t('Master of Mandombe','Maîtrise du mandombe')
+]
+const advice=[
+ t('Trace three signs','Trace trois signes'),t('Spot the mirrored forms','Repère les formes inversées'),
+ t('Arrange syllables','Assemble les syllabes'),t('Put the words in order','Ordonne les mots'),
+ t('Decode hidden messages','Déchiffre les messages'),t('Listen and spell','Écoute et écris'),
+ t('Take the mixed challenge','Relève le défi final')
+]
+const translate=entry=>entry[fr?2:1]
+const audioKey=s=>'kc_'+s.replaceAll(' ','_')
+let player=null
+function stopClip(){if(player){player.pause();player=null}}
+function listen(s){
+ stopClip()
+ if(quiet){$('feedback').textContent=t('Sound is off. Enable it in Congolingo or use a hint.','Son coupé. Active le son dans Congolingo ou utilise un indice.');return}
+ if(!media[audioKey(s)])return
+ player=new Audio('data:audio/wav;base64,'+media[audioKey(s)])
+ player.play().catch(()=>{const notice=$('feedback')||$('tip');if(notice)notice.textContent=t('Audio unavailable.','Audio indisponible.')})
+}
+const soundButton=s=>media[audioKey(s)]?'<button id="listen">▷ '+t('Listen','Écouter')+'</button>':''
+const punct={'.':[[[0,1],[.45,.35],[.9,1]]],',':[[[0,0],[0,1]]],'?':[[[.6,-1],[.6,0],[0,1]],[[.6,0],[1.2,1]]],'!':[[[1,-1],[0,1]],[[.5,0],[1,1]]]}
+function script(s){
+ const keys=parseName(s)
+ if(!keys)return ''
+ return '<div class="script">'+keys.map(k=>k==='·'?'<i class="sep">•</i>':punct[k]?'<svg class="punct" viewBox="-.3 -1.3 2 3">'+paths(punct[k])+'</svg>':sign(k)).join('')+'</div>'
+}
+function shuffle(items){
+ const a=items.slice()
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+const primary=(id,text)=>'<button class="primary" id="'+id+'">'+text+'</button>'
+const nextText=t('Continue','Continuer')+' →'
+const starLine=n=>'★'.repeat(n)+'☆'.repeat(3-n)
+function academy(){
+ round=null
+ const tasks=[t('My name','Mon prénom'),t('Characters','Caractères'),t('Message cards','Messages'),t('Notebook','Cahier'),t('Stories','Histoires'),t('Reading rules','Règles de lecture')]
+ const current=marks.indexOf(0),total=marks.reduce((x,y)=>x+y,0)
+ screen('<section class="pop"><div class="hero"><div class="row"><div style="text-align:left"><small class="gold">Lingala · '+total+' / 21 ★</small><h1>'+t('Mandombe Academy','Académie Mandombe')+'</h1><p>'+learned.size+' '+t('signs traced','signes tracés')+'</p></div><img alt="Kapi" src="data:image/png;base64,__ACTOR__"></div><div class="track">'+marks.map(n=>'<i class="'+(n?'ok':'')+'"></i>').join('')+'</div><button id="resume">'+(current<0?t('Play again','Rejouer'):labels[current])+' →</button></div>'+
+ '<button id="founder">'+brickArt()+'<span><small>Mbanza-Ngungu · 1978</small>'+t('Who invented Mandombe?','Qui a inventé le mandombe ?')+'<br>David Wabeladio Payi</span>→</button>'+
+ '<div class="route">'+tasks.map((v,i)=>'<button id="tool'+i+'">'+sign(['ma','nde','bo','ki','li','za'][i])+v+'</button>').join('')+'</div><h2>'+t('Seven lessons','Sept leçons')+'</h2>'+
+ labels.map((v,i)=>'<button class="chapter '+(i===current?'current':'')+'" id="level'+i+'"><b>'+(i+1)+'</b><span>'+v+'<em>'+advice[i]+'</em></span><strong>'+starLine(marks[i])+'</strong></button>').join('')+'</section>')
+ $('founder').onclick=()=>founderStory()
+ $('resume').onclick=()=>begin(current<0?6:current)
+ const actions=[()=>{library=false;home()},()=>{library=true;home()},()=>compose(),()=>notebook(),()=>story(0,0),culture]
+ actions.forEach((fn,i)=>$('tool'+i).onclick=fn)
+ labels.forEach((_,i)=>$('level'+i).onclick=()=>begin(i))
+}
+let round=null
+function begin(level){
+ const voice=shuffle(words.concat(sentences).filter(([s])=>media[audioKey(s)]&&s.length>2&&s.length<=12))
+ const pick=shuffle(words.filter(([s])=>s.length>2)),phrases=shuffle(sentences)
+ const tasks=[
+ ['ma','bo','mbe'].map(k=>['trace',k]),
+ shuffle(alphabet.filter(k=>k.length>1)).slice(0,6).map(k=>['recognize',k]),
+ pick.slice(0,5).map(w=>['word',w]),phrases.slice(0,5).map(w=>['sentence',w]),
+ phrases.slice(0,5).map(w=>['decode',w]),voice.slice(0,5).map(w=>['dictate',w]),
+ [['recognize','ndo'],['word',pick[0]],['sentence',phrases[0]],['decode',phrases[1]],['dictate',voice[0]],['trace','ngi']]
+ ][level]
+ if(!tasks.length||tasks.some(a=>!a[1])){screen('<h2>'+t('Recordings unavailable','Enregistrements indisponibles')+'</h2>',academy);return}
+ round={level,tasks,i:0,mistakes:0}
+ question()
+}
+function advanceRound(){
+ if(++round.i<round.tasks.length){question();return}
+ const stars=Math.max(1,3-round.mistakes),level=round.level
+ marks[level]=Math.max(marks[level],stars)
+ save();cue('end')
+ screen('<section class="hero finish pop"><small>'+labels[level]+'</small><div id="score">'+starLine(stars)+'</div><h1>'+t('Lesson complete','Leçon terminée')+'</h1><p>'+round.tasks.length+' / '+round.tasks.length+'</p></section>'+primary('more',level===6?t('Academy','Académie'):labels[level+1]+' →')+primary('retry',t('Try again','Rejouer')),academy)
+ $('retry').onclick=()=>begin(level)
+ $('more').onclick=level===6?academy:()=>begin(level+1)
+}
+function question(){
+ const {level,tasks,i}=round,[mode,target]=tasks[i]
+ if(mode==='trace'){start([target],level===6);return}
+ const recognition=mode==='recognize',decode=mode==='decode',dictate=mode==='dictate'
+ const text=recognition?target:target[0]
+ const prompt=recognition?t('Which sign is ','Quel signe représente ')+text+' ?':decode?t('What does this say?','Que dit ce message ?'):dictate?t('Listen and build what you hear','Écoute et recompose le message'):translate(target)
+ let solved=false
+ screen('<section class="center pop"><div class="hero"><small class="gold">'+labels[level]+' · '+(i+1)+' / '+tasks.length+'</small><h2>'+prompt+'</h2>'+(decode?script(text):'')+'</div><div id="puzzle"></div><p id="feedback" role="status"></p><div class="row">'+(recognition?'':soundButton(text))+'<button id="hint">'+t('Hint','Indice')+'</button></div><div id="answer"></div></section>',academy)
+ if($('listen'))$('listen').onclick=()=>listen(text)
+ if(dictate){
+  $('answer').innerHTML=primary('handwrite',t('Write by hand','Écrire à la main'))
+  $('handwrite').onclick=()=>notebook(text)
+ }
+ $('hint').onclick=()=>{
+  round.mistakes++
+  $('feedback').innerHTML=recognition?sign(text):text
+  if(recognition)$('feedback').style.maxWidth='90px'
+ }
+ function check(ok){
+  if(solved)return
+  $('feedback').style.maxWidth=''
+  if(!ok){
+   round.mistakes++;cue('miss')
+   $('feedback').textContent=t('Try again. Check the order and direction.','Réessaie. Vérifie l’ordre et le sens.')
+   return
+  }
+  solved=true;cue('win')
+  $('puzzle').innerHTML='<div class="board pop">'+script(text)+'<h2>'+text+'</h2><p>'+ (recognition?'':translate(target))+'</p></div>'
+  $('feedback').className='good'
+  $('feedback').textContent=t('Well done!','Bravo !')
+  $('hint').hidden=true
+  $('answer').innerHTML=primary('continue',nextText)
+  $('continue').onclick=advanceRound
+ }
+ if(recognition||decode){
+  const pool=recognition?alphabet.filter(k=>k!==text&&k.endsWith(text.slice(-1))):sentences.filter(w=>w!==target)
+  const opts=shuffle([target,...shuffle(pool).slice(0,2)])
+  $('puzzle').innerHTML=opts.map((w,j)=>'<button class="choice" id="opt'+j+'" aria-label="'+(recognition?t('Choice ','Choix ')+(j+1):translate(w))+'">'+(recognition?sign(w):translate(w))+'</button>').join('')
+  opts.forEach((w,j)=>$('opt'+j).onclick=()=>check(w===target))
+  return
+ }
+ const units=mode==='sentence'?text.split(' '):parseName(text)
+ const bank=shuffle(units.map((_,j)=>j))
+ if(bank.every((j,k)=>units[j]===units[k]))bank.push(bank.shift())
+ const selected=[]
+ let latin=false
+ function render(){
+  const tile=j=>'<button id="piece'+j+'" aria-label="'+units[j]+'">'+(units[j]==='·'?'•':script(units[j])+(latin?units[j]:''))+'</button>'
+  $('puzzle').innerHTML='<p class="muted">'+t('Tap or drag tiles into the box. Tap to undo.','Touche ou glisse les pièces dans le cadre. Retouche pour retirer.')+'</p><div id="drop" class="tray drop" data-hint="'+t('Start here','Commence ici')+'">'+selected.map(tile).join('')+'</div><div class="tray">'+bank.filter(j=>!selected.includes(j)).map(tile).join('')+'</div><div class="row"><button id="latin">'+(latin?'Mandombe':'+ Latin')+'</button><button id="undo">↶ '+t('Undo','Annuler')+'</button></div>'+primary('check',t('Check','Vérifier'))
+  $('latin').onclick=()=>{latin=!latin;render()}
+  $('undo').onclick=()=>{selected.pop();render()}
+  $('check').disabled=selected.length!==units.length
+  $('check').onclick=()=>check(selected.every((j,k)=>units[j]===units[k]))
+  bank.forEach(j=>{
+   const b=$('piece'+j)
+   function toggle(){if(selected.includes(j))selected.splice(selected.indexOf(j),1);else selected.push(j);cue('next');$('feedback').textContent='';render()}
+   b.onclick=toggle
+   if(selected.includes(j))return
+   let ghost=null
+   b.onpointerdown=e=>{if(!e.isPrimary)return;b.setPointerCapture(e.pointerId)}
+   b.onpointermove=e=>{
+    if(!b.hasPointerCapture(e.pointerId))return
+    if(!ghost){ghost=document.createElement('div');ghost.className='ghost';ghost.innerHTML=b.innerHTML;main.appendChild(ghost)}
+    ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'
+   }
+   b.onpointercancel=b.onlostpointercapture=()=>{ghost?.remove();ghost=null}
+   b.onpointerup=e=>{
+    if(!ghost)return
+    ghost.remove();ghost=null
+    if($('drop').contains(document.elementFromPoint(e.clientX,e.clientY))){b.onclick=null;toggle()}
+   }
+  })
+ }
+ render()
+}
+// Stylised mortar paths illustrate the inspiration, not individual Mandombe letters.
+function brickArt(lit=true){
+ let blocks=''
+ const clay=['#ad5036','#cc7144','#da8750','#ae573b','#ba5936','#ce693e','#e09156']
+ for(let row=0;row<6;row++){
+  for(let col=-1;col<5;col++){
+   const x=col*80+(row%2?40:0),y=row*30
+   blocks+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="76" height="26" rx="4" fill="'+clay[(row*3+col+2)%7]+'"/>'
+  }
+ }
+ return '<svg aria-hidden="true" viewBox="0 0 320 120" class="masonry"><rect width="320" height="120" fill="#673b33"/>'+blocks+
+ (lit?'<g style="color:#fff3ae"><path style="stroke-width:8" d="M40 30H120V60H80V90H136"/><path style="stroke-width:8" d="M280 30H200V60H240V90H184"/></g>':'')+'</svg>'
+}
+function founderStory(page=0){
+ const back=()=>page?founderStory(page-1):academy()
+ const title=[t('Who invented Mandombe?','Qui a inventé le mandombe ?'),t('What do you see in the wall?','Que vois-tu dans ce mur ?'),t('From Kinshasa to the world','De Kinshasa au monde')][page]
+ const intro=[
+  t('In 1978, in Mbanza-Ngungu, a town in what is now the Democratic Republic of the Congo, a young Congolese inventor began creating a new way to write.',
+    'En 1978, à Mbanza-Ngungu, une ville de l’actuelle République démocratique du Congo, un jeune inventeur congolais a commencé à créer une nouvelle façon d’écrire.'),
+  t('In his room, David noticed the lines between exposed bricks. Follow the gaps with your finger. Can you find shapes like a 2 and a 5?',
+    'Dans sa chambre, David a remarqué les lignes entre les briques apparentes. Suis les joints du doigt. Vois-tu des formes qui ressemblent à un 2 et à un 5 ?'),
+  t('David belonged to the Kimbanguist Church. He taught Mandombe at the Kimbanguist University in Kinshasa. Some of his students became teachers in places like Kisangani and Brazzaville.',
+    'David était membre de l’Église kimbanguiste. Il enseignait le mandombe à l’Université kimbanguiste de Kinshasa. Des élèves ont à leur tour enseigné cette écriture à Kisangani et à Brazzaville.')
+ ][page]
+ const extra=[
+  '<div class="hero"><small class="gold">1957 – 2013</small><h1>David Wabeladio Payi</h1>'+script('mandombe')+'<p>Mandombe</p></div><p>'+t('He first designed Mandombe for Kikongo and Lingala. Both languages can be spoken aloud. Mandombe is a way to put their sounds on paper.',
+   'Il a d’abord conçu le mandombe pour le kikongo et le lingala. Ces deux langues se parlent. Le mandombe permet d’écrire leurs sons sur le papier.')+'</p>',
+  '<button id="reveal" aria-pressed="false">'+brickArt(false)+'<span>'+t('Show me the shapes','Voir les formes')+'</span></button><p>'+t('David used these two shapes as a starting point. Turn a shape or flip it like a reflection in a mirror and you can change the sound it represents.',
+   'Ces deux formes ont servi de point de départ à David. Tourne une forme ou inverse-la comme dans un miroir et tu peux changer le son qu’elle représente.')+'</p><div class="soundPair">'+['be','de','fe','ge'].map(k=>'<span>'+sign(k)+k+'</span>').join('')+'</div>',
+  '<div class="hero"><small class="gold">Kinshasa · 2011</small><p>'+t('The University of Kinshasa awarded him an honorary doctorate for his work.','L’Université de Kinshasa lui a décerné un doctorat honoris causa pour son travail.')+'</p></div><p>'+t('People have learned Mandombe in Paris and Brussels too. Imagine sending someone in your family a greeting in Mandombe. Here’s “Mbote”, or “Hello”, in Lingala.',
+   'On a aussi enseigné le mandombe à Paris et à Bruxelles. Imagine que tu envoies un petit mot en mandombe à ta famille. Voici « Mbote », qui veut dire « Bonjour » en lingala.')+'</p>'+script('mbote')+
+   '<details><summary>'+t('Where this story comes from','Sources de cette histoire')+'</summary><p>Radio Okapi · Le Grand Témoin · David Wabeladio Payi · 23/01/2012</p><p>Rovenchak, Pasch, Riley &amp; Wazi · Proposal to encode the Mandombe script · L2/16-077R · 2016 · § 1</p></details>'
+ ][page]
+ screen('<article class="origin pop"><small>'+t('Our history','Notre histoire')+' · '+(page+1)+' / 3</small><h1>'+title+'</h1><p>'+intro+'</p>'+extra+'</article>'+primary('readOn',page===2?t('Try the quiz','Faire le quiz'):nextText)+'<button class="returnHome" id="toAcademy">'+t('Back to Academy','Retour à l’académie')+'</button>',back)
+ if(page===1){
+  let lit=false
+  $('reveal').onclick=()=>{
+   lit=!lit
+   $('reveal').setAttribute('aria-pressed',String(lit))
+   $('reveal').innerHTML=brickArt(lit)+'<span>'+(lit?t('2 and 5 · Hide shapes','2 et 5 · Masquer les formes'):t('Show me the shapes','Voir les formes'))+'</span>'
+   cue('next')
+  }
+ }
+ $('readOn').onclick=()=>page===2?founderQuiz():founderStory(page+1)
+ $('toAcademy').onclick=academy
+}
+function founderQuiz(index=0){
+ const questions=[
+  [t('Who created Mandombe?','Qui a créé le mandombe ?'),'David Wabeladio Payi','Patrice Lumumba','Joseph Kasa-Vubu',t('Think of the teacher at the Kimbanguist University.','Pense au professeur de l’Université kimbanguiste.')],
+  [t('Where did his work begin in 1978?','Où son travail a-t-il commencé en 1978 ?'),'Mbanza-Ngungu','Paris','Bruxelles',t('Look for the town in the DRC.','Cherche la ville située en RDC.')],
+  [t('What gave David the idea for the shapes?','Qu’est-ce qui a inspiré les formes de David ?'),t('Lines between bricks','Les joints entre les briques'),t('A bend in the river','Un coude du fleuve'),t('A tree branch','Une branche d’arbre'),t('Remember the 2 and the 5 in his room.','Souviens-toi du 2 et du 5 dans sa chambre.')]
+ ]
+ const [q,answer,b,c,hint]=questions[index], options=shuffle([answer,b,c])
+ screen('<article class="origin pop"><small>Quiz · '+(index+1)+' / 3</small><h1>'+q+'</h1>'+options.map((v,i)=>'<button class="historyChoice" id="history'+i+'">'+v+'</button>').join('')+'<p role="status" id="historyFeedback"></p></article>'+primary('quizNext',index===2?t('Trace Mbote','Tracer Mbote'):nextText)+'<button class="returnHome" id="toAcademy">'+t('Back to Academy','Retour à l’académie')+'</button>',()=>founderStory(2))
+ $('toAcademy').onclick=academy
+ $('quizNext').hidden=true
+ options.forEach((v,i)=>{
+  const button=$('history'+i)
+  button.disabled=false
+  button.onclick=()=>{
+   if(v!==answer){button.disabled=true;$('historyFeedback').textContent=t('Try again. ','Essaie encore. ')+hint;return}
+   options.forEach((_,j)=>$('history'+j).disabled=j!==i)
+   button.className='historyChoice done'
+   $('historyFeedback').textContent='✓ '+answer+(index===2?t(' · Now write a greeting!',' · Écris maintenant une salutation !'):'')
+   $('quizNext').hidden=false
+   cue('next')
+  }
+ })
+ $('quizNext').onclick=()=>index===2?start(founderGreeting):founderQuiz(index+1)
+}
+
+function culture(){
+ screen('<div class="hero"><small>1978 · '+t('DR Congo','RD Congo')+'</small><h1>David Wabeladio Payi</h1>'+script('mandombe')+'</div><div class="board"><h2>'+t('A wall becomes writing','Un mur devient écriture')+'</h2><p>'+t('The pattern of exposed bricks inspired a new script for Kikongo and Lingala. Its geometry echoes the shapes of 2 and 5. Today, artists also use it to make intricate designs.','Des briques apparentes ont inspiré une écriture pour le kikongo et le lingala. Ses formes rappellent le 2 et le 5. Elles inspirent aussi des œuvres graphiques.')+'</p></div><h2>'+t('Turn a syllable','Transforme une syllabe')+'</h2><div class="hero big" id="mirror"></div>'+primary('flip',t('Change orientation','Changer le sens'))+'<details open><summary>'+t('Reading rules','Règles de lecture')+'</summary><p>'+t('Read from left to right. A vowel joins its consonant at a specific point. A low dot separates words. Compare ba with mba. The extra shape marks the nasal sound.','Lis de gauche à droite. La voyelle rejoint la consonne à un point précis. Un point bas sépare les mots. Compare ba et mba. Le signe ajouté indique la prénasalisation.')+'</p>'+script('ba mba')+'<p>'+t('These lessons use five vowels and selected nasal combinations. Diphthongs, tones and final nasal marks need separate rules. The animated stroke order is a practice suggestion.','Ces leçons utilisent cinq voyelles et certaines prénasales. Les diphtongues, les tons et la nasalisation finale ont leurs propres règles. L’ordre du tracé est une suggestion pédagogique.')+'</p></details><p class="muted">CENA · L2/11-053 · § D · Rovenchak et al. · L2/15-297 · § 3, 6–7 · Omniglot</p>',academy)
+ let i=0
+ function show(){const key=['be','de','fe','ge'][i];$('mirror').innerHTML='<div class="pop">'+sign(key)+'<h1>'+key+'</h1></div>'}
+ $('flip').onclick=()=>{i=(i+1)%4;cue('next');show()};show()
+}
+const stories=[
+ [['sapatu_01','Nani azali awa.','Nani is here.','Nani est ici.'],['sapatu_03','Sapatu ezali wapi?','Where is the shoe?','Où est la chaussure ?'],['sapatu_05','Koko, pesa sapatu!','Koko, give back the shoe!','Koko, rends la chaussure !'],['sapatu_06','Nani alati sapatu.','Nani puts on shoes.','Nani met ses chaussures.']],
+ [['mbula_01','Tino na Yaya.','Tino and Yaya.','Tino et Yaya.'],['mbula_02','Mbula ezali kobeta.','It’s raining.','Il pleut.'],['mbula_03','Tino azali kobeta kopo.','Tino is tapping a cup.','Tino tape sur un gobelet.'],['mbula_06','Mama azali kobeta maboko.','Mama is clapping.','Maman applaudit.']]
+]
+function story(book,page){
+ const [art,line,en,f]=stories[book][page]
+ screen('<div class="tabs"><button id="shoe">Sapatu</button><button id="rain">Mbula</button></div><div class="center pop"><small>'+(page+1)+' / 4</small><img class="cover" alt="'+t(en,f)+'" src="data:image/jpeg;base64,'+media['book_'+art]+'"><div class="board">'+script(line)+'<h2 id="caption"></h2></div><div class="row"><button id="original">Mandombe</button><button id="roman">Latin</button><button id="meaning">'+t('English','Français')+'</button></div><br><div class="row"><button id="prev">←</button>'+primary('forward',page===3?t('Finish','Fin'):nextText)+'</div></div>',academy)
+ $(book?'rain':'shoe').className='on'
+ $('shoe').onclick=()=>story(0,0);$('rain').onclick=()=>story(1,0)
+ $('original').onclick=()=>{$('caption').textContent=''}
+ $('roman').onclick=()=>{$('caption').textContent=line}
+ $('meaning').onclick=()=>{$('caption').textContent=t(en,f)}
+ $('prev').disabled=!page
+ $('prev').onclick=()=>story(book,page-1)
+ $('forward').onclick=()=>page<3?story(book,page+1):academy()
+}
+const shareTitle=t('Share image','Partager l’image')
+function share(canvas){cue('card:'+canvas.toDataURL('image/png').split(',')[1])}
+function notebook(dictation=null){
+ screen('<h1>'+t('My notebook','Mon cahier')+'</h1><p>'+t('Draw freely with a finger or Pencil. Share before leaving to keep a copy.','Dessine au doigt ou au stylet. Partage avant de quitter pour garder une copie.')+'</p><div class="row"><button id="model">'+t('Model','Modèle')+'</button><button id="pen">'+t('Ink','Encre')+'</button><button id="backstroke">↶</button></div><canvas id="paper" width="1000" height="1200"></canvas><div class="row"><button id="clear">'+t('Clear','Effacer')+'</button>'+primary('send',shareTitle)+'</div>',academy)
+ if(dictation){
+  $('exit').onclick=()=>question()
+  $('model').textContent=t('Reveal','Révéler')
+  $('paper').insertAdjacentHTML('beforebegin','<div id="modelAnswer" class="center"></div>'+primary('listen',t('Listen again','Réécouter'))+'<p id="feedback"></p>')
+  $('listen').onclick=()=>listen(dictation)
+  listen(dictation)
+ }
+ const canvas=$('paper'),ctx=canvas.getContext('2d'),strokes=[]
+ let pointer=null,color=0,model=-1
+ function paint(){
+  ctx.fillStyle='#fffdf7';ctx.fillRect(0,0,1000,1200)
+  ctx.fillStyle='#d7ccb9'
+  for(let y=40;y<1200;y+=50)for(let x=50;x<1000;x+=50)ctx.fillRect(x,y,5,5)
+  if(model>=0)drawSign(ctx,['ma','ndo','mbe','ki','bo'][model],500,560,790,'#d0e2da')
+  for(const line of strokes){
+   ctx.lineJoin=ctx.lineCap='round';ctx.strokeStyle=line.color;ctx.lineWidth=12;ctx.beginPath()
+   for(const p of line.pts)ctx.lineTo(...p)
+   ctx.stroke()
+  }
+ }
+ function add(e){
+  if(e.pointerId!==pointer)return
+  const rect=canvas.getBoundingClientRect()
+  strokes.at(-1).pts.push([(e.clientX-rect.left)*1000/rect.width,(e.clientY-rect.top)*1200/rect.height])
+  paint()
+ }
+ canvas.onpointerdown=e=>{if(pointer!==null)return;pointer=e.pointerId;canvas.setPointerCapture(pointer);strokes.push({color:['#12473c','#cb532c','#304b9a'][color],pts:[]});add(e)}
+ canvas.onpointermove=add
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(pointer===e.pointerId)pointer=null}
+ $('model').onclick=()=>{
+  if(dictation){
+   if(!$('modelAnswer').innerHTML)round.mistakes++
+   $('modelAnswer').innerHTML=$('modelAnswer').innerHTML?'':script(dictation)+'<b>'+dictation+'</b>'
+   return
+  }
+  model=model===4?-1:model+1;paint()}
+ $('pen').onclick=()=>{color=(color+1)%3;$('pen').style.color=['#12473c','#cb532c','#304b9a'][color]}
+ $('backstroke').onclick=()=>{if(pointer===null){strokes.pop();paint()}}
+ $('clear').onclick=()=>{if(pointer===null){strokes.length=0;paint()}}
+ $('send').onclick=()=>share(canvas)
+ paint()
+}
+function drawSign(ctx,key,x,y,size,color){
+ const lines=punct[key]||glyph(key)
+ const [a,b,w]=box(lines).split(' ').map(Number)
+ ctx.save();ctx.translate(x-size/2,y-size/2);ctx.scale(size/w,size/w);ctx.translate(-a,-b)
+ ctx.strokeStyle=color;ctx.lineWidth=.16;ctx.lineJoin=ctx.lineCap='round'
+ for(const line of lines){ctx.beginPath();for(const p of line)ctx.lineTo(...p);ctx.stroke()}
+ ctx.restore()
+}
+function makeCard(canvas,keys,theme,latin){
+ const ctx=canvas.getContext('2d'),bg=['#10483f','#233264','#7b283d'][theme]
+ const rows=[[]]
+ for(const key of keys){
+  if(rows.at(-1).length===8)rows.push([])
+  rows.at(-1).push(key)
+ }
+ canvas.width=1200;canvas.height=Math.max(860,rows.length*145+410)
+ const h=canvas.height
+ ctx.fillStyle=bg;ctx.fillRect(0,0,1200,h)
+ for(const y of [50,h-50])for(let i=0;i<15;i++){
+  ctx.save();ctx.translate(40+i*80,y);ctx.rotate(Math.PI/4)
+  ctx.fillStyle=i%2?'#ff9672':'#fdd06e';ctx.fillRect(-26,-26,52,52)
+  ctx.fillStyle=bg;ctx.fillRect(-13,-13,26,26);ctx.restore()
+ }
+ ctx.fillStyle='#fff2d2';ctx.textAlign='center';ctx.font='600 36px Fredoka, sans-serif'
+ ctx.fillText('M A N D O M B E',600,163)
+ rows.forEach((row,r)=>{
+  const spacing=Math.min(208,1080/row.length),y=(h-70)/2+(r-(rows.length-1)/2)*145
+  row.forEach((key,i)=>{
+   const x=600+(i-(row.length-1)/2)*spacing
+   if(key==='·'){ctx.fillStyle='#ffce62';ctx.beginPath();ctx.arc(x,y+45,9,0,2*Math.PI);ctx.fill()}
+   else drawSign(ctx,key,x,y,Math.min(spacing,rows.length>1?146:208),'#ffda86')
+  })
+ })
+ ctx.fillStyle='#fff2d2';ctx.font='600 48px Fredoka, sans-serif';ctx.fillText(latin,600,h-185,1060)
+ ctx.font='500 30px Fredoka, sans-serif';ctx.fillText('✦   Congolingo   ✦',600,h-116)
+}
+function compose(initial='Nalingi yo'){
+ screen('<div class="row"><h2>'+t('Message studio','Atelier de messages')+'</h2><button id="theme">'+t('Colour','Couleur')+'</button></div><canvas id="card"></canvas><textarea id="message" aria-label="Lingala" maxlength="64" autocapitalize="none" spellcheck="false"></textarea><p id="alert" role="status"></p><div class="row"><button id="erase">'+t('Clear','Effacer')+'</button><button id="hide">± Latin</button><button id="send">'+shareTitle+'</button></div><h2>'+t('Syllable keyboard','Clavier syllabique')+'</h2><div class="row"><button id="space">'+t('Space','Espace')+'</button><button id="period">.</button><button id="ask">?</button><button id="bang">!</button><button id="delete">⌫</button></div><div class="grid" id="keys">'+alphabet.map((k,i)=>'<button id="k'+i+'">'+sign(k)+k+'</button>').join('')+'</div><p class="muted">'+t('Use Lingala sounds. Separate distinct vowels with a dash. Tone and glide marks are outside this keyboard.','Utilise les sons du lingala. Sépare les voyelles distinctes par un tiret. Ce clavier ne traite pas les tons ni les semi-voyelles.')+'</p>',academy)
+ const input=$('message')
+ input.value=initial
+ let theme=0,latin=true
+ function refresh(){
+  const keys=/[aeiou][aeiou]/i.test(input.value)?null:parseName(input.value)
+  $('card').hidden=!keys
+  $('card').style.display=keys?'block':'none'
+  $('send').disabled=!keys
+  $('alert').textContent=keys||!input.value?'':t('Unsupported spelling. Try the syllable keys below.','Orthographe non prise en charge. Essaie les syllabes ci-dessous.')
+  if(keys)makeCard($('card'),keys,theme,latin?input.value:'')
+ }
+ function append(s){if(input.value.length+s.length<=64){input.value+=s;refresh()}}
+ alphabet.forEach((k,i)=>$('k'+i).onclick=()=>append((k.length===1&&/[aeiou]$/i.test(input.value)?'-':'')+k))
+ $('space').onclick=()=>append(' ');$('period').onclick=()=>append('.');$('ask').onclick=()=>append('?');$('bang').onclick=()=>append('!')
+ $('delete').onclick=()=>{input.value=input.value.slice(0,-1);refresh()}
+ $('erase').onclick=()=>{input.value='';refresh()}
+ $('theme').onclick=()=>{theme=(theme+1)%3;refresh()}
+ $('hide').onclick=()=>{latin=!latin;refresh()}
+ $('send').onclick=()=>share($('card'))
+ input.oninput=refresh
+ refresh()
+}
+academy()
+cue('ready')
+
+</script></body></html>

@@ -664,3 +664,16 @@ test('Kapi Live is isolated from general speech access and trusts only the pilot
   kapi.available=false;
   assert.equal((await send()).status,503);
 });
+
+test('Practice games are isolated and served with their mobile assets', async () => {
+  const app=createApp(fakeStore(),{origin,production:true});
+  for (const id of ['gems','runner','river','wires','academy','market','heritage']) {
+    const result=await invoke(app,{url:'/learn/arcade/'+id});
+    assert.equal(result.status,200,id);
+    assert.match(result.headers['content-security-policy'],/sandbox allow-scripts; frame-ancestors 'self'/);
+    assert.ok(result.raw.includes("tell('init')"),id);
+    assert.ok(result.raw.includes('application/x-game'),id);
+    assert.ok(!/__(FONT|ART|ACTOR|MEDIA|MAP)__/.test(result.raw),id);
+  }
+  assert.equal((await invoke(app,{url:'/learn/arcade/constructor'})).status,404);
+});

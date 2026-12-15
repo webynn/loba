@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [tanstackRouter({ target: 'react', autoCodeSplitting: true }), react()],
   server: {
     port: 5173,
-    proxy: { '/api': 'http://localhost:3000' },
+    proxy: { '/learn/arcade': 'http://localhost:3000', '/api': 'http://localhost:3000' },
     fs: { allow: [fileURLToPath(new URL('..', import.meta.url))] },
   },
   build: { outDir: 'dist', emptyOutDir: true, assetsInlineLimit: 0 },

@@ -1,0 +1,260 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+@font-face{font-family:F;src:url(data:font/ttf;base64,__FONT__)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#fff7e6;color:#173e38;margin:0;font:17px/1.38 F,system-ui;--leaf:#105447;--gold:#ffcb56;--line:#e3d7bd;--red:#a13d25}
+main{max-width:680px;margin:auto;padding:0 16px 42px;overflow-wrap:anywhere}
+header,.row,nav{display:flex;gap:10px;align-items:center;justify-content:space-between}
+header{position:sticky;top:0;background:#fff7e6;z-index:4;padding:9px 0;font-weight:600}
+button{color:#173e38;background:#fffef7;border:1.5px solid var(--line);box-shadow:0 3px var(--line);border-radius:18px;font:600 17px/1.25 F,system-ui;min-height:48px;padding:12px 15px;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:none}
+button:focus-visible{outline:3px solid #026bd6}
+header button{min-width:46px;padding:7px;font-size:23px}
+h1,h2,p{margin:10px 0}h1{font-size:clamp(28px,8vw,42px);line-height:1.05;letter-spacing:-.6px}h2{font-size:23px;line-height:1.14}
+small,.cap{font-size:14px;line-height:1.3}.cap{text-transform:uppercase;letter-spacing:1.4px;font-weight:600}
+.paper,.hero{border-radius:25px;overflow:hidden;margin:10px 0 16px;background:white;box-shadow:0 4px #e9d9bd}
+.pad{padding:17px}.art{background-size:200% 200%;background-color:#e9c480;aspect-ratio:1.5}
+.hero{background:var(--leaf);color:white;position:relative}
+.hero .art{margin-bottom:-44px;mask-image:linear-gradient(#000 62%,transparent 98%);-webkit-mask-image:linear-gradient(#000 62%,transparent 98%)}
+.hero .pad{position:relative;padding-top:0}.hero .cap{color:#ffda84}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+.tile{padding:0;display:flex;align-items:center;text-align:left;overflow:hidden;gap:13px}
+.tile .art{width:32%;flex:none;align-self:stretch;background-size:200% 200%}
+.tile div:last-child{padding:12px 9px 12px 0;flex:1}.tile small{display:block;color:#526c62;font-weight:450;margin:3px 0}
+.bar{display:block;height:8px;border-radius:8px;overflow:hidden;background:#e8e5d9;margin:7px 0 2px}
+.bar i{display:block;height:100%;background:#179474;border-radius:8px}
+.hero .bar{background:#44776f}.hero .bar i{background:var(--gold)}
+nav{margin:14px 0}nav button{flex:1}
+.main{background:var(--leaf);border-color:#133831;color:white;box-shadow:0 4px #092f29}
+.sun{background:var(--gold);border-color:#ecad39;color:#293d2e;box-shadow:0 4px #cf8c25}
+.full{width:100%;margin:6px 0}.story{font:18px/1.53 system-ui}.story b,mark{color:#075444;background:#fff0b6;border-radius:5px;padding:0 2px}
+.note{background:#f5e6c9;padding:14px;border-radius:15px;margin:14px 0}.note b{display:block}
+.good,.bad{padding:12px 15px;border-radius:16px;font-weight:600}.good{background:#d1f0d1}.bad{background:#ffe0cf;color:#842916}
+svg{display:block;width:100%;max-height:33vh;margin:auto}svg text{font:600 30px F;fill:#fff}
+.cut{height:10px;background:conic-gradient(from 45deg,#e39648 25%,#fff0bf 0 50%,#138370 0 75%,#fff0bf 0) 0 0/20px 20px}
+.list{text-align:left}.muted{color:#53675e}.stamp{border:3px double currentColor;border-radius:50%;padding:12px;display:inline-block;transform:rotate(-8deg);font-size:26px;margin:13px auto;color:var(--gold)}
+@media(min-width:580px){.levels{grid-template-columns:1fr 1fr}.hero{display:grid;grid-template-columns:45% 1fr;align-items:center}.hero .art{margin:0;mask-image:none;-webkit-mask-image:none}.hero .pad{padding:17px}.paper>.art{max-width:420px;margin:auto}}
+@keyframes turn{from{opacity:.3;transform:translateY(6px)}}body.motion section{animation:turn .22s ease-out}
+</style></head><body><main id="app"></main><script>
+const cue = event => (window.webkit?.messageHandlers?.wires || window.WiresAudio)?.postMessage(event)
+const decode = x=>new TextDecoder().decode(Uint8Array.from(atob(x),c=>c.charCodeAt(0)))
+const fr=__FR__, still=__STILL__, L=(en,frText)=>fr?frText:en, lang=L('en','fr')
+document.documentElement.lang=lang
+if(!still) document.body.className='motion'
+const artData='__ART__'.split(',')
+const atlas=JSON.parse(decode('__MAP__')).provinces
+const state={read:[],seen:[],right:[],recent:[],modes:[],...JSON.parse(decode('__SAVE__'))}
+const save=()=>cue('heritage'+JSON.stringify(state))
+const sources={
+ river:'RDC · National Adaptation Plan 2022–2026',atlas:L('Congolingo · DRC atlas','Congolingo · Atlas de la RDC'),
+ sal:'UNESCO · Salonga #280',oka:'UNESCO · Okapi #718',vir:'UNESCO · Virunga #63',kah:'UNESCO · Kahuzi-Biega #137',gar:'UNESCO · Garamba #136',
+ kongo:'AfricaMuseum · The Kongo kingdom',luba:'The Met · Lukasa, 690570',kuba:'The Met · Prestige Panel, 768379',
+ museum:'AfricaMuseum · Indépendance !',ind:'Office of the Historian · The Congo, 1960–1965',un:'UN · Member States, DRC & historical names',
+ mjp:'Digithèque MJP · Congo, 1965',music:'UNESCO · Rumba #01711',courier:'UNESCO Courier · New life for Congolese rumba'
+}
+const names=L(['River to rainforest','Before today’s borders','Colonial rule & resistance','The road to independence','Culture at home','Your rights & the Republic','The 26 provinces','Across the DRC'],
+ ['Du fleuve à la forêt','Avant les frontières','Colonisation et résistances','Vers l’indépendance','La culture chez toi','Tes droits et la République','Les 26 provinces','À travers la RDC'])
+const prompts=L(['Which landscape would you show a visitor first?','What object tells a story about your family?','Whose voice might be missing from an old document?','Which name for the country do older relatives remember?','Teach someone a rhythm or name a favourite dish together.','Which right would you explain to a younger child?','Point to a place someone you know has visited.','What will you tell someone about the DRC today?'],
+ ['Quel paysage montrerais-tu en premier ?','Quel objet raconte une histoire de ta famille ?','Quelle voix peut manquer dans un document ancien ?','Quel nom du pays tes proches plus âgés ont-ils connu ?','Partage un rythme ou le nom d’un plat préféré.','Quel droit expliquerais-tu à un enfant plus jeune ?','Montre un lieu où un proche est allé.','Que raconteras-tu sur la RDC aujourd’hui ?'])
+const covers=[2,5,11,12,6,26,29,1]
+const cards=decode('__DATA__').trim().split(/\r?\n/).map((row,id)=>{
+ const [picture,ref,year,enTitle,frTitle,en,fn]=row.split('|')
+ const source=ref.startsWith('law')?'RDC · Constitution 2006 (2011) '+(ref.length>3?'art. '+ref.slice(3):''):sources[ref]
+ return {id,level:Math.floor(id/10),picture:+picture,year:+year,title:L(enTitle,frTitle),text:L(en,fn),source}
+})
+atlas.forEach((place,index)=>cards.push({id:cards.length,level:6,index,place,title:place.name,text:place.fact[lang],source:'Congolingo · © OpenStreetMap'}))
+function copy(c,blank=-1){
+ let i=0
+ return c.text.replace(/\[([^/]+)\/([^\]]+)\]/g,(_,a)=>i++===blank?'<mark>  ?  </mark>':'<b>'+a+'</b>')
+}
+const shuffle=list=>{
+ const a=list.slice()
+ for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+const pool=n=>cards.filter(c=>n===7||c.level===n)
+const deck=cards.flatMap(c=>(c.place?['map','city','reverse']:['gap','second','title',...(c.year?['time']:[])]).map(mode=>({c,mode,key:c.id+'-'+mode})))
+const track=(a,key)=>{const i=a.indexOf(key);if(i>=0)a.splice(i,1);a.push(key)}
+function plan(n){
+ const options=deck.filter(q=>n===7||q.c.level===n),result=[]
+ const remaining=new Map()
+ for(const {c,key} of options){
+  if(!state.seen.includes(key)) remaining.set(c,(remaining.get(c)||0)+1)
+ }
+ let last=state.modes.at(-1),levels=new Set()
+ for(let i=0;i<5;i++){
+  const available=options.filter(q=>!result.includes(q))
+  const different=available.filter(q=>!result.some(x=>x.c===q.c))
+  // An interrupted run can leave several unseen tasks for just one story.
+  const candidates=shuffle(different.some(q=>!state.seen.includes(q.key)) ? different :
+    available.some(q=>!state.seen.includes(q.key)) ? available : different)
+  function rank(q){
+   const age=state.seen.indexOf(q.key)
+   return (age<0?-(remaining.get(q.c)||0)*(remaining.size<21?400:8):10000+age*2)+(last===q.mode?180:0)+(state.recent.includes(q.c.id)?80:0)+(n===7&&levels.has(q.c.level)?300:0)+(state.read.includes(q.c.id)?10:0)
+  }
+  const q=candidates.sort((a,b)=>rank(a)-rank(b))[0]
+  result.push(q);last=q.mode;levels.add(q.c.level)
+ }
+ return result
+}
+function challenge({c,mode}){
+ let question,answer,choices,figure='',order
+ const others=shuffle(pool(c.level).filter(x=>x!==c))
+ if(mode==='gap'||mode==='second'){
+  const i=mode==='gap'?0:1
+  const parts=[...c.text.matchAll(/\[([^/]+)\/([^\]]+)\]/g)][i]
+  answer=parts[1];choices=[answer,parts[2]]
+  question=copy(c,i)
+  if(i===1){
+   // Choose the accurate ending by rebuilding it from letter tiles.
+   const letters=Array.from(answer)
+   if(letters.length<=10 && new Set(letters).size>1 && !answer.includes(' ')){
+    choices=letters;order=letters
+   }
+  }
+ }else if(mode==='title'){
+  question=L('Which heading fits this passage?','Quel titre va avec ce passage ?')+'<p class="story">'+copy(c)+'</p>'
+  answer=c.title;choices=[answer,...others.slice(0,2).map(x=>x.title)]
+ }else if(mode==='time'){
+  const trio=[c]
+  for(const other of shuffle(cards.filter(x=>x.year))){
+   if(!trio.some(x=>x.year===other.year))trio.push(other)
+   if(trio.length===3)break
+  }
+  trio.sort((a,b)=>a.year-b.year)
+  question=L('Tap from earliest to latest','Touche du plus ancien au plus récent')
+  order=choices=trio.map(x=>x.title)
+  answer=trio.map(x=>x.year+' · '+x.title).join('<br>')
+ }else{
+  const group=[c]
+  for(const x of others){
+   if(group.every(y=>Math.hypot(x.place.c[0]-y.place.c[0],x.place.c[1]-y.place.c[1])>75))group.push(x)
+   if(group.length===3)break
+  }
+  const set=shuffle(group)
+  if(mode==='map'){
+   figure=mapView(c,set)
+   question=L('Which marker shows ','Quel repère indique ')+c.title+' ?'
+   choices=['A','B','C'];answer=choices[set.indexOf(c)]
+  }else if(mode==='city'){
+   question=L('Choose the provincial capital','Trouve le chef-lieu')+' · '+c.title
+   choices=set.map(x=>x.place.capital);answer=c.place.capital
+  }else{
+   question=c.place.capital+L(' is the capital of…',' est le chef-lieu de…')
+   choices=set.map(x=>x.title);answer=c.title
+  }
+ }
+ if(mode!=='map')choices=shuffle(choices)
+ if(order&&choices.join()===order.join())choices.push(choices.shift())
+ return {question,answer,choices,figure,order}
+}
+const app=document.getElementById('app')
+let actions=[],level=0,round=[],step=0,results=[],task,selected=[],locked=false
+function action(fn){actions.push(fn);return 'data-action="'+(actions.length-1)+'"'}
+app.addEventListener('click',event=>{
+ const item=event.target.closest('[data-action]')
+ if(item&&app.contains(item))actions[+item.dataset.action]()
+})
+function button(text,fn,style=''){return '<button class="'+style+'" '+action(fn)+'>'+text+'</button>'}
+function art(i){
+ return '<div class="art a'+Math.floor(i/4)+'" style="background-position:'+(i%2*100)+'% '+(Math.floor(i%4/2)*100)+'%"></div>'
+}
+const css=document.createElement('style')
+css.textContent=artData.map((data,i)=>'.a'+i+'{background-image:url(data:image/jpeg;base64,'+data+')}').join('')
+document.head.appendChild(css)
+function mapView(c,set){
+ let markers=set||[c]
+ return '<svg role="img" aria-label="'+L('DRC provinces','Provinces de la RDC')+'" viewBox="0 0 640 640">'+atlas.map(p=>
+  '<path fill="'+(markers.some(x=>x.place===p)?'#f3ac45':'#91ccab')+'" stroke="#fff9e8" stroke-width="3" d="'+p.d+'"/>').join('')+
+  markers.map(({place:p},i)=>'<g transform="translate('+p.c.join(' ')+')" '+(set?action(()=>pick(i)):'')+'><circle r="20" fill="#11473f" stroke="white" stroke-width="3"/><text text-anchor="middle" y="10">'+(set?'ABC'[i]:'★')+'</text></g>').join('')+'</svg>'
+}
+function page(title,back,render,keep=false){
+ actions=[]
+ const y=window.scrollY
+ app.innerHTML='<header><button aria-label="'+L('Back','Retour')+'" '+action(back)+'>‹</button><span>'+title+'</span><button aria-label="'+L('Close','Fermer')+'" '+action(()=>cue('close'))+'>×</button></header><section tabindex="-1">'+render()+'</section>'
+ if(!keep)app.querySelector('section').focus({preventScroll:true})
+ window.scrollTo(0,keep?y:0)
+}
+function bar(a,b){return '<span class="bar"><i style="width:'+100*a/b+'%"></i></span>'}
+const readCount=n=>pool(n).filter(c=>state.read.includes(c.id)).length
+const label=n=>L('Level ','Niveau ')+(n+1)
+const count=n=>readCount(n)+' / '+pool(n).length+' '+L('explored','explorés')
+function hero(i,content){return '<div class="hero">'+art(i)+'<div class="pad">'+content+'</div><div class="cut" style="grid-column:1/-1"></div></div>'}
+function home(){
+ page(L('History & culture','Histoire et cultures'),()=>cue('close'),()=>
+ hero(2,'<div class="cap">Congolingo · '+L('Explorer passport','Passeport découverte')+'</div><h1>'+L('Across the DRC','À travers la RDC')+'</h1>'+count(7)+bar(readCount(7),cards.length)+
+ '<nav>'+button(L('Surprise story','Récit surprise'),()=>discover(7))+button(L('Mix & play','Défi mixte'),()=>start(7),'sun')+'</nav>')+
+ '<div class="row"><h2>'+L('Choose a journey','Choisis un voyage')+'</h2><small>★ '+state.right.length+' / '+deck.length+'</small></div><div class="grid levels">'+
+ names.slice(0,7).map((name,n)=>button(art(covers[n])+'<div><small>'+label(n)+'</small>'+name+'<small>'+count(n)+'</small>'+bar(readCount(n),pool(n).length)+'</div>',()=>shelf(n),'tile')).join('')+'</div>')
+}
+function shelf(n){
+ level=n
+ const qs=deck.filter(q=>q.c.level===n),won=qs.filter(q=>state.right.includes(q.key)).length
+ page(label(n),home,()=>hero(covers[n],'<h1>'+names[n]+'</h1>'+count(n)+' · ★ '+won+' / '+qs.length+
+ '<nav>'+button(L('Read','Lire'),()=>discover(n))+button(L('Play 5','Jouer × 5'),()=>start(n),'sun')+'</nav>')+
+ '<h2>'+L('Field notes','Carnet de voyage')+'</h2><div class="grid">'+pool(n).map(c=>button((state.read.includes(c.id)?'✓ ':'')+c.title,()=>read(c),'list')).join('')+'</div>')
+}
+function discover(n){
+ level=n
+ const ordered=shuffle(pool(n)).sort((a,b)=>state.read.indexOf(a.id)-state.read.indexOf(b.id))
+ read(ordered[0])
+}
+function back(){level===7?home():shelf(level)}
+function note(c){
+ return '<article class="paper">'+(c.place?mapView(c):art(c.picture))+'<div class="cut"></div><div class="pad"><div class="cap">'+names[c.level]+'</div><h2>'+c.title+'</h2>'+
+ (c.place?'<b>'+L('Capital','Chef-lieu')+' · '+c.place.capital+'</b>':'')+'<p class="story">'+copy(c)+'</p><small class="muted">'+c.source+'</small></div></article>'
+}
+function family(n){return '<div class="note"><b>'+L('Talk about it together','À raconter en famille')+'</b>'+prompts[n]+'</div>'}
+function read(c){
+ track(state.read,c.id);save()
+ page(count(level),back,()=>note(c)+
+ '<nav>'+button(L('Test me','À moi de jouer'),()=>start(level,c))+button(L('Next story','Récit suivant'),()=>discover(level),'main')+'</nav>'+family(c.level))
+}
+function start(n,c){
+ level=n;round=plan(n)
+ if(c){
+  const first=shuffle(deck.filter(q=>q.c===c)).sort((a,b)=>state.seen.indexOf(a.key)-state.seen.indexOf(b.key))[0]
+  round=[first,...round.filter(q=>q.c!==c)].slice(0,5)
+ }
+ results=[];step=0;begin()
+}
+function begin(){
+ const q=round[step]
+ task=challenge(q);selected=[];locked=false
+ track(state.seen,q.key);track(state.recent,q.c.id);state.recent=state.recent.slice(-5)
+ state.modes=[q.mode];save();show()
+}
+function show(keep=false){
+ const q=round[step],t=task
+ const spelling=t.order&&q.mode!=='time'
+ const heading=spelling?L('Build the missing word','Recompose le mot'):q.mode==='time'?L('Timeline','Frise chronologique'):q.mode==='title'?L('Story detective','Détective des récits'):q.mode==='map'?L('Map hunt','Sur la carte'):q.c.place?L('City guide','Guide des villes'):L('Missing piece','Mot manquant')
+ page((step+1)+' / 5 · '+heading,back,()=>bar(step+1,5)+
+ '<div class="paper"><div class="cut"></div><div class="pad"><div class="cap">'+names[q.c.level]+'</div><p class="story">'+t.question+'</p>'+t.figure+'</div></div>'+
+ (t.order?'<div class="row"><b aria-live="polite">'+(selected.map(i=>t.choices[i]).join(spelling?'':' → ')||'…')+'</b>'+button(L('Undo','Annuler'),()=>{selected.pop();show(true)})+'</div>':'')+
+ '<div class="grid" '+(spelling?'style="grid-template-columns:repeat(auto-fit,minmax(50px,1fr))"':'')+'>'+t.choices.map((x,i)=>selected.includes(i)?'<button disabled>✓</button>':button(x,()=>pick(i))).join('')+'</div>'+
+ (q.mode==='map'?'<details><summary>'+L('Location clue','Indice géographique')+'</summary>'+q.c.place.hint[lang]+'</details>':''),keep)
+}
+function pick(i){
+ if(locked||selected.includes(i))return
+ const q=round[step],t=task
+ selected.push(i)
+ if(t.order&&selected.length<t.order.length){cue('next');show(true);return}
+ locked=true
+ const ok=t.order?selected.every((index,j)=>t.choices[index]===t.order[j]):t.choices[i]===t.answer
+ results.push(ok);track(state.read,q.c.id)
+ if(ok)track(state.right,q.key)
+ save();cue(ok?'win':'miss')
+ page((step+1)+' / 5',back,()=>'<div class="'+(ok?'good':'bad')+'">'+(ok?L('Exactly!','Bravo !'):L('Remember this','À retenir'))+'<br>'+t.answer+'</div>'+
+ note(q.c)+button(step===4?L('See my journey','Voir mon parcours'):L('Continue','Continuer'),()=>{if(++step===5)finish();else begin()},'main full'))
+}
+function finish(){
+ cue('end')
+ page(names[level],home,()=>hero(covers[level],'<div class="stamp">★ '+results.filter(Boolean).length+' / 5</div><h2>'+L('Journey complete','Voyage terminé')+'</h2>'+count(level))+
+ '<nav>'+button(L('All levels','Tous les niveaux'),home)+button(L('Play again','Rejouer'),()=>start(level),'sun')+'</nav>'+family(level)+
+ '<h2>'+L('Read it again','Relire')+'</h2><div class="grid">'+round.map(({c},i)=>button((results[i]?'★ ':'↻ ')+c.title,()=>read(c),'list')).join('')+'</div>')
+}
+home()
+cue('ready')
+</script></body></html>

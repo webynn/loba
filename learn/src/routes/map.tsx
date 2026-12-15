@@ -1,3 +1,4 @@
+import { activity } from '../practice/league'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { sfx } from '../audio/sfx'
@@ -320,6 +321,7 @@ function Puzzle({ level, s, ui, go }: { level: string; s: Strings; ui: Lang; go:
   useEffect(() => {
     if (!finished || xp !== null) return
     saveMap((p) => ({ ...p, stars: { ...p.stars, [level]: Math.max(p.stars[level] ?? 0, stars) } }))
+    activity('map')
     setXp(actions.completeSession({ kind: 'practice', mistakes: totalMisses, bestCombo: ids.length }).xp)
     sfx('complete')
     confetti()

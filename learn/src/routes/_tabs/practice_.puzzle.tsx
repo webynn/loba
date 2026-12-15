@@ -1,3 +1,4 @@
+import { activity } from '../../practice/league'
 import { useMemo, useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useUnits } from '../../hooks'
@@ -25,7 +26,7 @@ function Puzzle({unit,back,complete}:{unit:Unit;back:()=>void;complete:()=>void}
  const drag=useRef<number|null>(null), end=useRef<number|null>(null)
  const done=found.length===puzzle.placed.length && found.length>0
  function check(a:number,b:number){const cells=selection(a,b,puzzle.size);const index=puzzle.placed.findIndex(p=>matches(cells,p.cells));setPath([]);setStart(null)
- if(index>=0&&!found.includes(index)){const next=[...found,index];setFound(next);setReveal(puzzle.placed[index]!.word);setMessage(en?'Word found!':'Mot trouvé !');sfx(next.length===puzzle.placed.length?'complete':'correct');if(next.length===puzzle.placed.length)complete()}
+ if(index>=0&&!found.includes(index)){const next=[...found,index];setFound(next);setReveal(puzzle.placed[index]!.word);setMessage(en?'Word found!':'Mot trouvé !');sfx(next.length===puzzle.placed.length?'complete':'correct');if(next.length===puzzle.placed.length){activity('puzzle');complete()}}
  else {setMessage(en?'Try another line of letters.':'Essaie une autre ligne de lettres.');sfx('tap')}}
  function tap(i:number){if(done)return;if(start===null){setStart(i);setPath([i])}else check(start,i)}
  return <><button className="puzzle-control" onClick={back}>‹ {en?'All puzzles':'Toutes les grilles'}</button><div className="puzzle-heading"><h1>{unitTitle(unit)}</h1><span>{found.length} / {puzzle.placed.length} ✨</span></div>

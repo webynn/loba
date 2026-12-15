@@ -1,3 +1,4 @@
+import { activity } from '../practice/league'
 import { createStore } from '@tanstack/react-store'
 import type { LangCode, UiLang, Unit } from '../content/types'
 import { migrateLegacy, sanitize } from './migrate'
@@ -53,7 +54,10 @@ export const actions = {
     update((s) => ({ ...s, name: name.replace(/[\u0000-\u001f<>]/g, '').slice(0, 20), avatar })),
   toggle: (key: 'sound' | 'voice') => update((s) => ({ ...s, [key]: !s[key] })),
   loseHeart: () => update((s) => rules.loseHeart(s, now())),
-  recordWord: (lang: LangCode, term: string, correct: boolean) => update((s) => rules.recordWord(s, lang, term, correct, now())),
+  recordWord: (lang: LangCode, term: string, correct: boolean) => {
+    if (correct && game.get().lang === lang) activity('word', term)
+    update((s) => rules.recordWord(s, lang, term, correct, now()))
+  },
   completeSession: (r: rules.SessionResult) => {
     let reward: rules.Reward | undefined
     update((s) => {

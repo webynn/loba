@@ -1,0 +1,86 @@
+[
+  {
+    "id": "sapatu",
+    "title": "Sapatu na ngai ezali wapi?",
+    "pages": [
+      {
+        "ln": "Lelo, Nani alingi kobɛta bale. Alati sapatu moko. Mpe mosusu?",
+        "en": "Today Nani wants to play ball. She puts on one shoe. And the other one?",
+        "fr": "Aujourd’hui, Nani veut jouer au ballon. Elle enfile une chaussure. Et l’autre ?",
+        "art": "book_sapatu_01"
+      },
+      {
+        "ln": "« Mama, sapatu na ngai ezali wapi? » Mama alobi: « Talá na se ya mesa. »",
+        "en": "“Mama, where’s my shoe?” Mama says, “Look under the table.”",
+        "fr": "« Maman, où est ma chaussure ? » Maman dit : « Regarde sous la table. »",
+        "art": "book_sapatu_02"
+      },
+      {
+        "ln": "Nani agumbi motó. « Awa? Te! Awa ezali kaka bale na ngai! »",
+        "en": "Nani bends down. “Here? No! Only my ball is here!”",
+        "fr": "Nani se penche. « Ici ? Non ! Il n’y a que mon ballon ! »",
+        "art": "book_sapatu_03"
+      },
+      {
+        "ln": "Ayoki: « Waf! Waf! » Mbwa na ye, Koko, azali na porte. Nini ezali na monɔkɔ na ye?",
+        "en": "She hears “Woof! Woof!” Her dog Koko is at the door. What’s in his mouth?",
+        "fr": "Elle entend : « Ouaf ! Ouaf ! » Son chien Koko est à la porte. Qu’a-t-il dans la gueule ?",
+        "art": "book_sapatu_04"
+      },
+      {
+        "ln": "« Koko! Ezali sapatu na ngai! Pesá ngai yango! » Koko atiki sapatu. Nani azwi yango.",
+        "en": "“Koko! That’s my shoe! Give it to me!” Koko drops the shoe. Nani picks it up.",
+        "fr": "« Koko ! C’est ma chaussure ! Donne-la-moi ! » Koko lâche la chaussure. Nani la ramasse.",
+        "art": "book_sapatu_05"
+      },
+      {
+        "ln": "Sikoyo Nani alati sapatu nyonso mibale. « Yaká, Koko, tóbɛta bale! » Mbala oyo, Koko akimi na bale!",
+        "en": "Now Nani has both shoes on. “Come on, Koko, let’s play ball!” This time Koko runs off with the ball!",
+        "fr": "Maintenant, Nani a ses deux chaussures. « Viens, Koko, on joue au ballon ! » Cette fois, Koko file avec le ballon !",
+        "art": "book_sapatu_06"
+      }
+    ]
+  },
+  {
+    "id": "mbula",
+    "title": "Mbula ezali kobɛta!",
+    "pages": [
+      {
+        "ln": "Tino afandi na salon na Yaya. Tap! Tap! Tap! « Yaya, ozali koyoka? »",
+        "en": "Tino is sitting with his big sister. Tap! Tap! Tap! “Sis, do you hear that?”",
+        "fr": "Tino est au salon avec sa grande sœur. Tap ! Tap ! Tap ! « Tu entends ? »",
+        "art": "book_mbula_01"
+      },
+      {
+        "ln": "Bakei na fenêtre. « Talá! Mbula ezali kobɛta! » Tino azwi kopo ya plastique.",
+        "en": "They go to the window. “Look! It’s raining!” Tino picks up a plastic cup.",
+        "fr": "Ils vont à la fenêtre. « Regarde ! Il pleut ! » Tino prend un gobelet en plastique.",
+        "art": "book_mbula_02"
+      },
+      {
+        "ln": "Tino abaloli kopo. Abɛti yango na misapi. « Tok! Tok! Tok! » Yaya abandi kobina.",
+        "en": "Tino turns the cup upside down and taps it with his fingers. “Tok! Tok! Tok!” His sister starts to dance.",
+        "fr": "Tino retourne le gobelet et le tapote du bout des doigts. « Toc ! Toc ! Toc ! » Sa sœur se met à danser.",
+        "art": "book_mbula_03"
+      },
+      {
+        "ln": "Mama akɔti. « Nani azali kobɛta tam-tam awa? » Tino aseki. « Ngai na mbula! »",
+        "en": "Mama comes in. “Who’s playing the drum in here?” Tino laughs. “Me and the rain!”",
+        "fr": "Maman entre. « Qui joue du tam-tam ici ? » Tino rit. « Moi et la pluie ! »",
+        "art": "book_mbula_04"
+      },
+      {
+        "ln": "Mbula esili. Tino atiki kobɛta. Kasi nani azali kokoba? Tap! Tap! Tap!",
+        "en": "The rain stops. Tino stops tapping. But who’s still going? Tap! Tap! Tap!",
+        "fr": "La pluie s’arrête. Tino aussi. Mais qui continue ? Tap ! Tap ! Tap !",
+        "art": "book_mbula_05"
+      },
+      {
+        "ln": "Ezali Mama! Azali kobɛta mabɔkɔ. « Bókoba! Nalingi mpe kobina! »",
+        "en": "It’s Mama! She’s clapping her hands. “Keep going! I want to dance too!”",
+        "fr": "C’est maman ! Elle tape dans ses mains. « Continuez ! Moi aussi, je veux danser ! »",
+        "art": "book_mbula_06"
+      }
+    ]
+  }
+]

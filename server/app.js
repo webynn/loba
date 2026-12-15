@@ -1,3 +1,4 @@
+import {arcade} from './arcade.js';
 import * as phoneLib from 'libphonenumber-js/min';
 import {testerNumber} from '../testers/number.js';
 import {shopConfig,shopCheckout} from './shop.js';
@@ -16,11 +17,11 @@ async function body(req, max = 200_000) {
   try { return JSON.parse(Buffer.concat(chunks).toString()); } catch { throw fail(400, 'Invalid JSON request.'); }
 }
 const LEARN_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.mapbox.com; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
-const LEARN_MIME = {js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json; charset=utf-8',woff2:'font/woff2',woff:'font/woff',jpg:'image/jpeg',webp:'image/webp',png:'image/png',svg:'image/svg+xml',webmanifest:'application/manifest+json; charset=utf-8'};
+const LEARN_MIME = {mp3:'audio/mpeg',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json; charset=utf-8',woff2:'font/woff2',woff:'font/woff',jpg:'image/jpeg',webp:'image/webp',png:'image/png',svg:'image/svg+xml',webmanifest:'application/manifest+json; charset=utf-8'};
 
 // The learner app (learn/) is a built single-page app. Only hashed files in its assets
 // folder and its manifest are served; every other extension-less /learn path gets index.html.
-async function serveLearn(res, path, method, learnDir) {
+async function serveLearn(req, res, path, method, learnDir) {
   res.setHeader('Content-Security-Policy', LEARN_CSP);
   const asset = path.match(/^\/learn\/assets\/([A-Za-z0-9_-][A-Za-z0-9._-]{0,200})$/)?.[1];
   const ext = (asset || path).split('/').at(-1).includes('.') ? (asset || path).split('.').at(-1) : '';
@@ -36,6 +37,7 @@ async function serveLearn(res, path, method, learnDir) {
     throw file === 'index.html' ? fail(503, 'The learner app has not been built. Run npm run build:learn.') : fail(404, 'Page not found.');
   }
   // Hashed asset names change with their content, so they can be cached forever.
+  if (ext === 'mp3') return sendAudio(req,res,{mime:'audio/mpeg',data});
   if (asset) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
   res.writeHead(200, {'Content-Type': file === 'index.html' ? 'text/html; charset=utf-8' : LEARN_MIME[file.split('.').at(-1)]});
   res.end(method === 'HEAD' ? undefined : data);
@@ -545,7 +547,8 @@ export function createApp(store, {origin, production = false, speech = speechLab
         const studioHost = String(req.headers.host || '').toLowerCase() === 'studio.congolingo.com';
         res.writeHead(302, {Location: studioHost ? '/studio' : '/learn/'}); return res.end();
       }
-      if (path === '/learn' || path.startsWith('/learn/')) return await serveLearn(res, path, method, learnDir);
+      if (path.startsWith('/learn/arcade/')) return await arcade(req,res,path.slice('/learn/arcade/'.length));
+      if (path === '/learn' || path.startsWith('/learn/')) return await serveLearn(req, res, path, method, learnDir);
       const files = {
         '/testers/phone.js':'../node_modules/libphonenumber-js/bundle/libphonenumber-min.js',
         '/testers/number.js':'../testers/number.js',

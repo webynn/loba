@@ -35,7 +35,7 @@ export function KapiSpeak({words}:{words:Word[]}) {
   </>
 }
 
-async function toPCM(blob:Blob) {
+export async function toPCM(blob:Blob) {
   const data=await new OfflineAudioContext(1,1,16000).decodeAudioData(await blob.arrayBuffer())
   const channel=data.getChannelData(0).subarray(0,128000)
   const pcm=new DataView(new ArrayBuffer(channel.length*2))

@@ -1,0 +1,358 @@
+.practice-room {
+  min-width: 0;
+  align-self: start;
+  display: grid;
+  gap: 18px;
+  font-family: var(--font);
+}
+.practice-room > header,
+.practice-dialog > header,
+.practice-league,
+.phrase-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.practice-room h1 {
+  font: 720 clamp(1.8rem, 4vw, 2.25rem)/1.1 var(--display);
+}
+.practice-room button,
+.play-sheet summary {
+  cursor: pointer;
+}
+.practice-room button:disabled,
+.practice-room [aria-disabled='true'] {
+  opacity: 0.65;
+  cursor: default;
+}
+.practice-league,
+.practice-dialog > header button {
+  min-height: 44px;
+  font: 700 1rem var(--display);
+  color: #322254;
+  background: #fff2b8;
+  border: 0;
+  border-radius: 13px;
+  padding: 6px 12px;
+}
+.practice-league img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+.radio-banner {
+  background: #321662;
+  border: 0;
+  display: flex;
+  align-items: center;
+  position: relative;
+  text-align: left;
+  overflow: hidden;
+  min-height: 124px;
+  border-radius: 20px;
+  color: white;
+  padding: 20px;
+  justify-content: space-between;
+  isolation: isolate;
+}
+.radio-banner img,
+.radio-banner:before {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  top: 0;
+  z-index: -2;
+  width: 73%;
+  object-fit: cover;
+}
+.radio-banner:before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(90deg, #321662, transparent 78%);
+}
+.radio-banner span {
+  font: 700 1.95rem var(--display);
+}
+.radio-banner small {
+  display: block;
+  font: 800 1rem var(--font);
+  color: #ffdf82;
+}
+.radio-banner b {
+  display: grid;
+  place-items: center;
+  background: #ffcf56;
+  color: #322254;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.practice-tabs {
+  display: flex;
+  gap: 4px;
+  background: #f4eddf;
+  border-radius: 14px;
+  padding: 4px;
+}
+.practice-tabs button {
+  background: transparent;
+  flex: 1;
+  border: 0;
+  min-height: 44px;
+  color: #534765;
+  font: 700 clamp(0.85rem, 2vw, 1rem) var(--display);
+  border-radius: 11px;
+  padding: 4px;
+}
+.practice-tabs button[aria-pressed='true'] {
+  background: #342154;
+  color: white;
+}
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.practice-tile {
+  --tone: #dbf8ec;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  text-decoration: none;
+  min-width: 0;
+  color: #271a42;
+  font: 670 clamp(1.04rem, 2.5vw, 1.3rem)/1.12 var(--display);
+  padding: 10px 8px 15px;
+  background: var(--tone);
+  border: 1px solid color-mix(in srgb, var(--tone), #20113d 14%);
+  box-shadow: 0 4px color-mix(in srgb, var(--tone), #20113d 20%);
+  border-radius: 20px;
+}
+.practice-tile.gold {
+  --tone: #ffefb6;
+}
+.practice-tile.blue {
+  --tone: #dceeff;
+}
+.practice-tile.peach {
+  --tone: #ffdfcf;
+}
+.practice-tile.lilac {
+  --tone: #ecdeff;
+}
+.practice-tile img {
+  width: 100%;
+  height: clamp(94px, 21vw, 132px);
+  object-fit: contain;
+}
+.practice-tile small {
+  display: block;
+  font: 650 0.95rem/1.35 var(--font);
+  margin-top: 5px;
+}
+.practice-grid.detailed {
+  grid-template-columns: 1fr;
+}
+.detailed .practice-tile {
+  flex-direction: row;
+  text-align: left;
+  justify-content: start;
+  gap: 14px;
+}
+.detailed img {
+  width: 28%;
+  height: 90px;
+}
+.practice-tile:hover,
+.practice-room button:not(:disabled):hover {
+  filter: brightness(0.96);
+}
+.practice-tile:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+body:has(.practice-dialog[open]) {
+  overflow: hidden;
+}
+.practice-dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  margin: auto;
+  width: min(100%, 700px);
+  height: min(96dvh, 1020px);
+  max-width: none;
+  max-height: none;
+  background: #fff7e7;
+  color: #281740;
+  font-family: var(--font);
+}
+.practice-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.practice-dialog::backdrop {
+  background: #130932cf;
+}
+.practice-dialog > header {
+  padding: 8px 14px;
+  background: #fffaf1;
+  font: 660 1.1rem var(--display);
+  text-align: center;
+}
+.practice-dialog > header span {
+  white-space: nowrap;
+  color: #613ca0;
+  font-size: 0.9rem;
+}
+.arcade-host {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.arcade-host iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  min-height: 0;
+}
+.arcade-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  background: #fff6e6;
+  font: 650 1.35rem var(--display);
+}
+.play-sheet {
+  overflow: auto;
+  padding: clamp(16px, 4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  font-size: 1.07rem;
+  line-height: 1.5;
+}
+.play-sheet > * {
+  flex: none;
+}
+.play-sheet :is(button:not(.btn), input, select, textarea, summary) {
+  font: 650 1rem var(--font);
+  min-width: 44px;
+  min-height: 46px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #d3c7bb;
+  background: white;
+  color: inherit;
+  max-width: 100%;
+}
+.play-sheet button[aria-pressed='true'],
+.play-sheet .mine {
+  background: #ffdb74;
+}
+.play-sheet fieldset {
+  border: none;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.play-sheet table {
+  width: 100%;
+  font-size: clamp(0.78rem, 2vw, 1rem);
+  text-align: left;
+}
+.play-sheet audio {
+  max-width: 100%;
+}
+.phrase-line {
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px;
+  flex-wrap: wrap;
+}
+.phrase-line div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.book-page,
+.guess-game,
+.beat-room {
+  text-align: center;
+}
+.book-page img,
+.book-cover img {
+  width: 100%;
+  max-height: 44dvh;
+  display: block;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.book-page p,
+.guess-game h2,
+.beat-room h2 {
+  font: 620 clamp(1.4rem, 4vw, 2rem)/1.32 var(--display);
+}
+.guess-game {
+  justify-content: safe center;
+  background: #ede0ff;
+}
+.beat-pads {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, 1fr);
+}
+.play-sheet .beat-pads button {
+  min-height: 76px;
+  background: #dfd2ff;
+}
+.play-sheet .beat-pads button:nth-child(3n) {
+  background: #adede1;
+}
+.play-sheet .beat-pads button[aria-pressed='true'] {
+  background: #ffdb74;
+}
+@media (max-width: 700px) {
+  .practice-dialog {
+    height: 100dvh;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .practice-dialog > header {
+    font-size: 1rem;
+    gap: 6px;
+    padding: 5px 8px;
+  }
+  .practice-grid {
+    gap: 13px;
+  }
+  .practice-room {
+    gap: 14px;
+  }
+  .radio-banner {
+    min-height: 106px;
+  }
+}
+
+.arcade-host > .arcade-loading {
+  z-index: 1;
+}
+.arcade-host > .play-sheet.arcade-loading {
+  position: absolute;
+  display: grid;
+  text-align: center;
+}
+.practice-dialog:has(.arcade-host) {
+  overflow: hidden;
+}

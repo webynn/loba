@@ -1,0 +1,22 @@
+{
+  "note": "Numbers and colours for the Count and colour game. Wording to be checked by a native speaker before release. Spelling follows the lessons: no tone marks.",
+  "languages": {
+    "ln": {
+      "numbers": {
+        "units": ["", "moko", "mibale", "misato", "minei", "mitano", "motoba", "nsambo", "mwambe", "libwa"],
+        "ten": "zomi",
+        "tens": "ntuku",
+        "and": "na",
+        "hundred": "nkama"
+      },
+      "colors": [
+        { "id": "red", "term": "motane", "hex": "e23d3a", "fr": "rouge", "en": "red" },
+        { "id": "black", "term": "mwindo", "hex": "2b2320", "fr": "noir", "en": "black" },
+        { "id": "white", "term": "mpembe", "hex": "ffffff", "fr": "blanc", "en": "white" },
+        { "id": "green", "term": "mai ya pondu", "hex": "2f9e58", "fr": "vert", "en": "green" },
+        { "id": "blue", "term": "bule", "hex": "1c7fe0", "fr": "bleu", "en": "blue" },
+        { "id": "yellow", "term": "jaune", "hex": "ffc22e", "fr": "jaune", "en": "yellow" }
+      ]
+    }
+  }
+}
