@@ -206,6 +206,9 @@ export function Arcade({
         <div role="status" className="arcade-loading">
           <span className="spinner" />
           {fr ? 'Chargement…' : 'Loading…'}
+          <button className="btn" onClick={close}>
+            {fr ? 'Retour' : 'Back'}
+          </button>
         </div>
       )}
       {status === 'error' && (
@@ -219,6 +222,9 @@ export function Arcade({
             }}
           >
             {fr ? 'Réessayer' : 'Retry'}
+          </button>
+          <button className="btn" onClick={close}>
+            {fr ? 'Retour' : 'Back'}
           </button>
         </div>
       )}

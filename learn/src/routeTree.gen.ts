@@ -25,7 +25,8 @@ import { Route as TabsProfileRouteImport } from './routes/_tabs/profile'
 import { Route as TabsQuestsRouteImport } from './routes/_tabs/quests'
 import { Route as TabsShopRouteImport } from './routes/_tabs/shop'
 import { Route as LessonUnitIdRouteImport } from './routes/lesson.$unitId'
-import { Route as TabsPracticePuzzleRouteImport } from './routes/_tabs/practice_.puzzle'
+import { Route as PlayActivityRouteImport } from './routes/play.$activity'
+import { Route as PracticePuzzleRouteImport } from './routes/practice.puzzle'
 
 const TabsRoute = TabsRouteImport.update({
   id: '/_tabs',
@@ -106,10 +107,15 @@ const LessonUnitIdRoute = LessonUnitIdRouteImport.update({
   path: '/lesson/$unitId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TabsPracticePuzzleRoute = TabsPracticePuzzleRouteImport.update({
-  id: '/practice_/puzzle',
+const PlayActivityRoute = PlayActivityRouteImport.update({
+  id: '/play/$activity',
+  path: '/play/$activity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PracticePuzzleRoute = PracticePuzzleRouteImport.update({
+  id: '/practice/puzzle',
   path: '/practice/puzzle',
-  getParentRoute: () => TabsRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -128,7 +134,8 @@ export interface FileRoutesByFullPath {
   '/quests': typeof TabsQuestsRoute
   '/shop': typeof TabsShopRoute
   '/lesson/$unitId': typeof LessonUnitIdRoute
-  '/practice/puzzle': typeof TabsPracticePuzzleRoute
+  '/play/$activity': typeof PlayActivityRoute
+  '/practice/puzzle': typeof PracticePuzzleRoute
 }
 export interface FileRoutesByTo {
   '/account': typeof AccountRoute
@@ -145,8 +152,9 @@ export interface FileRoutesByTo {
   '/quests': typeof TabsQuestsRoute
   '/shop': typeof TabsShopRoute
   '/lesson/$unitId': typeof LessonUnitIdRoute
+  '/play/$activity': typeof PlayActivityRoute
+  '/practice/puzzle': typeof PracticePuzzleRoute
   '/': typeof TabsIndexRoute
-  '/practice/puzzle': typeof TabsPracticePuzzleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -165,8 +173,9 @@ export interface FileRoutesById {
   '/_tabs/quests': typeof TabsQuestsRoute
   '/_tabs/shop': typeof TabsShopRoute
   '/lesson/$unitId': typeof LessonUnitIdRoute
+  '/play/$activity': typeof PlayActivityRoute
+  '/practice/puzzle': typeof PracticePuzzleRoute
   '/_tabs/': typeof TabsIndexRoute
-  '/_tabs/practice_/puzzle': typeof TabsPracticePuzzleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -186,6 +195,7 @@ export interface FileRouteTypes {
     | '/quests'
     | '/shop'
     | '/lesson/$unitId'
+    | '/play/$activity'
     | '/practice/puzzle'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -203,8 +213,9 @@ export interface FileRouteTypes {
     | '/quests'
     | '/shop'
     | '/lesson/$unitId'
-    | '/'
+    | '/play/$activity'
     | '/practice/puzzle'
+    | '/'
   id:
     | '__root__'
     | '/_tabs'
@@ -222,8 +233,9 @@ export interface FileRouteTypes {
     | '/_tabs/quests'
     | '/_tabs/shop'
     | '/lesson/$unitId'
+    | '/play/$activity'
+    | '/practice/puzzle'
     | '/_tabs/'
-    | '/_tabs/practice_/puzzle'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -238,6 +250,8 @@ export interface RootRouteChildren {
   StoryRoute: typeof StoryRoute
   WelcomeRoute: typeof WelcomeRoute
   LessonUnitIdRoute: typeof LessonUnitIdRoute
+  PlayActivityRoute: typeof PlayActivityRoute
+  PracticePuzzleRoute: typeof PracticePuzzleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -354,12 +368,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LessonUnitIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_tabs/practice_/puzzle': {
-      id: '/_tabs/practice_/puzzle'
+    '/play/$activity': {
+      id: '/play/$activity'
+      path: '/play/$activity'
+      fullPath: '/play/$activity'
+      preLoaderRoute: typeof PlayActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice/puzzle': {
+      id: '/practice/puzzle'
       path: '/practice/puzzle'
       fullPath: '/practice/puzzle'
-      preLoaderRoute: typeof TabsPracticePuzzleRouteImport
-      parentRoute: typeof TabsRoute
+      preLoaderRoute: typeof PracticePuzzleRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -370,7 +391,6 @@ interface TabsRouteChildren {
   TabsQuestsRoute: typeof TabsQuestsRoute
   TabsShopRoute: typeof TabsShopRoute
   TabsIndexRoute: typeof TabsIndexRoute
-  TabsPracticePuzzleRoute: typeof TabsPracticePuzzleRoute
 }
 
 const TabsRouteChildren: TabsRouteChildren = {
@@ -379,7 +399,6 @@ const TabsRouteChildren: TabsRouteChildren = {
   TabsQuestsRoute: TabsQuestsRoute,
   TabsShopRoute: TabsShopRoute,
   TabsIndexRoute: TabsIndexRoute,
-  TabsPracticePuzzleRoute: TabsPracticePuzzleRoute,
 }
 
 const TabsRouteWithChildren = TabsRoute._addFileChildren(TabsRouteChildren)
@@ -396,6 +415,8 @@ const rootRouteChildren: RootRouteChildren = {
   StoryRoute: StoryRoute,
   WelcomeRoute: WelcomeRoute,
   LessonUnitIdRoute: LessonUnitIdRoute,
+  PlayActivityRoute: PlayActivityRoute,
+  PracticePuzzleRoute: PracticePuzzleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

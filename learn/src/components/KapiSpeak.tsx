@@ -4,7 +4,7 @@ import { useT } from '../i18n/useT'
 import { normalize } from '../game/grading'
 import { musicVoice } from '../audio/music'
 import kapi from '../kapi/kapi-speaks.png'
-import { Modal } from './Modal'
+import { Link } from '@tanstack/react-router'
 import './kapi-speak.css'
 
 function Wavelength() {
@@ -13,26 +13,24 @@ function Wavelength() {
 
 export function KapiSpeak({words}:{words:Word[]}) {
   const {ui}=useT()
-  const [round,setRound]=useState<Word[]>([])
+
   const title=ui==='en'?'Speak with Kapi':'Parle avec Kapi'
   const voiced=words.filter(w=>w.audio)
   if(!voiced.length) return null
-  function start() {
-    const pool=[...new Map(voiced.map(w=>[normalize(w.term),w])).values()]
-    const offset=Math.floor(Math.random()*pool.length)
-    setRound(pool.slice(offset).concat(pool.slice(0,offset)).slice(0,3))
-  }
-  return <>
-    <button className="ks-card" onClick={start}>
+  return <Link className="ks-card" to="/play/$activity" params={{activity:'speak'}} state={{fromPractice:true}}>
       <img alt="" src={kapi}/>
       <span><small>LINGALA <Wavelength/></small><strong>{title}</strong>
       {ui==='en'?'Listen, record and compare':'Écoute, enregistre et compare'}</span>
       <b aria-hidden>›</b>
-    </button>
-    <Modal open={!!round.length} onClose={()=>setRound([])} labelledBy="ks-heading">
-      <SpeakingRound words={round} title={title} close={()=>setRound([])}/>
-    </Modal>
-  </>
+    </Link>
+}
+export function SpeakingPage({words,title,close}:{words:Word[],title:string,close:()=>void}){
+  const [round]=useState(()=>{
+    const pool=[...new Map(words.filter(w=>w.audio).map(w=>[normalize(w.term),w])).values()]
+    const offset=Math.floor(Math.random()*pool.length)
+    return pool.slice(offset).concat(pool.slice(0,offset)).slice(0,3)
+  })
+  return <SpeakingRound words={round} title={title} close={close}/>
 }
 
 export async function toPCM(blob:Blob) {

@@ -1,14 +1,15 @@
-import { activity } from '../../practice/league'
+import {requireLearner} from '../account/guard'
+import { activity } from '../practice/league'
 import { useMemo, useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useUnits } from '../../hooks'
-import { useT } from '../../i18n/useT'
-import { Loba } from '../../components/Loba'
-import { sfx } from '../../audio/sfx'
-import { makePuzzle, matches, selection } from '../../game/puzzle'
-import type { Unit, Word } from '../../content/types'
-import '../../puzzle.css'
-export const Route = createFileRoute('/_tabs/practice_/puzzle')({component: PuzzleHub})
+import { useUnits } from '../hooks'
+import { useT } from '../i18n/useT'
+import { Loba } from '../components/Loba'
+import { sfx } from '../audio/sfx'
+import { makePuzzle, matches, selection } from '../game/puzzle'
+import type { Unit, Word } from '../content/types'
+import '../puzzle.css'
+export const Route = createFileRoute('/practice/puzzle')({beforeLoad: ({context})=>requireLearner(context.queryClient),component: PuzzleHub})
 function PuzzleHub() {
  const units=useUnits(), {ui,unitTitle}=useT(), en=ui==='en'
  const [unit,setUnit]=useState<Unit|null>(null)

@@ -6,7 +6,7 @@
   font-family: var(--font);
 }
 .practice-room > header,
-.practice-dialog > header,
+.practice-screen > header,
 .practice-league,
 .phrase-line {
   display: flex;
@@ -27,7 +27,7 @@
   cursor: default;
 }
 .practice-league,
-.practice-dialog > header button {
+.practice-screen > header button {
   min-height: 44px;
   font: 700 1rem var(--display);
   color: #322254;
@@ -175,36 +175,55 @@
   transform: translateY(3px);
   box-shadow: none;
 }
-body:has(.practice-dialog[open]) {
-  overflow: hidden;
+
+.practice-room a {
+  text-decoration: none;
 }
-.practice-dialog {
-  padding: 0;
-  border: 0;
-  border-radius: 22px;
-  margin: auto;
-  width: min(100%, 700px);
-  height: min(96dvh, 1020px);
-  max-width: none;
-  max-height: none;
+.practice-screen {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  box-sizing: border-box;
   background: #fff7e7;
   color: #281740;
   font-family: var(--font);
 }
-.practice-dialog[open] {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+.practice-screen.immersive {
+  grid-template-rows: minmax(0, 1fr);
 }
-.practice-dialog::backdrop {
-  background: #130932cf;
+.practice-screen > header h1 {
+  font: inherit;
+  margin: 0;
 }
-.practice-dialog > header {
+.practice-screen > .play-sheet {
+  padding-inline: max(16px, calc((100% - 760px) / 2));
+  overscroll-behavior: contain;
+}
+.practice-screen > .ks-panel {
+  overflow: auto;
+  padding-inline: max(0px, calc((100% - 680px) / 2));
+}
+.practice-screen button {
+  cursor: pointer;
+}
+.practice-screen .arcade-host {
+  overflow: hidden;
+}
+.puzzle-page {
+  padding-top: max(18px, env(safe-area-inset-top));
+}
+.practice-screen > header {
   padding: 8px 14px;
   background: #fffaf1;
   font: 660 1.1rem var(--display);
   text-align: center;
 }
-.practice-dialog > header span {
+.practice-screen > header span {
   white-space: nowrap;
   color: #613ca0;
   font-size: 0.9rem;
@@ -323,13 +342,7 @@ body:has(.practice-dialog[open]) {
   background: #ffdb74;
 }
 @media (max-width: 700px) {
-  .practice-dialog {
-    height: 100dvh;
-    border-radius: 0;
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-  .practice-dialog > header {
+  .practice-screen > header {
     font-size: 1rem;
     gap: 6px;
     padding: 5px 8px;
@@ -352,7 +365,4 @@ body:has(.practice-dialog[open]) {
   position: absolute;
   display: grid;
   text-align: center;
-}
-.practice-dialog:has(.arcade-host) {
-  overflow: hidden;
 }
