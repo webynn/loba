@@ -7,11 +7,12 @@ import { useLanguages } from '../../hooks'
 import { useSelector } from '@tanstack/react-store'
 import { useState, useSyncExternalStore } from 'react'
 import { musicEnabled, subscribeMusic, toggleMusic } from '../../audio/music'
-import { Art, type ArtName } from '../../components/Art'
+import { Badge, type BadgeName } from '../../rewards/Rewards'
+import { Week } from '../../components/Week'
 import { Modal } from '../../components/Modal'
 import { Loba } from '../../components/Loba'
-import { Rail } from '../../components/Rail'
-import { LangBadge } from '../../components/Stats'
+import { DailyGoalCard, QuestsPreview } from '../../components/Rail'
+import { Stats } from '../../components/Stats'
 import { AVATARS, dayKey, GOALS } from '../../game/state'
 import { visibleStreak, wordsLearned } from '../../game/rules'
 import { actions, game } from '../../game/store'
@@ -22,8 +23,8 @@ export const Route = createFileRoute('/_tabs/profile')({ component: ProfilePage 
 function Toggle({ on, label, onToggle }: { on: boolean; label: string; onToggle: () => void }) {
   return (
     <div className="setting">
-      <span id={`lbl-${label}`}>{label}</span>
-      <button className="switch" role="switch" aria-checked={on} aria-labelledby={`lbl-${label}`} onClick={onToggle} />
+      <span>{label}</span>
+      <button className="switch" role="switch" aria-checked={on} aria-label={label} onClick={onToggle} />
     </div>
   )
 }
@@ -33,6 +34,8 @@ function ProfilePage() {
   const { t, ui, langName } = useT()
   const navigate = useNavigate()
   const s = useSelector(game, (s) => s)
+  const [settings, showSettings] = useState(false)
+  const fr = ui === 'fr'
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState(s.name)
   const [avatar, setAvatar] = useState(s.avatar)
@@ -51,7 +54,11 @@ function ProfilePage() {
     navigate({ to: '/home' })
   }
   const signOut = async () => {
-    try { await logout() } catch { /* the cookie expires on its own */ }
+    try {
+      await logout()
+    } catch {
+      /* the cookie expires on its own */
+    }
     leave()
   }
   const removeAccount = async () => {
@@ -65,145 +72,306 @@ function ProfilePage() {
   }
 
   const stats = [
-    ['flame', visibleStreak(s, dayKey()), t('streak')],
-    ['medal', s.bestStreak, t('bestStreak')],
-    ['bolt', s.xp, t('totalXpLabel')],
-    ['book', s.lessonsDone, t('lessonsDone')],
-    ['word', wordsLearned(s, s.lang), t('wordsLearned')],
-    ['freeze', s.freezes, t('streakFreeze')],
-  ] satisfies [ArtName, number, string][]
+    ['flame', visibleStreak(s, dayKey()), fr ? 'Jours de série' : 'Day streak', 'peach'],
+    ['bolt', s.xp, 'XP', 'gold'],
+    ['word', wordsLearned(s, s.lang), t('wordsLearned'), 'mint'],
+    ['trophy', s.bestStreak, t('bestStreak'), 'lilac'],
+  ] satisfies [BadgeName, number, string, string][]
 
   return (
     <div className="page">
-      <div>
-        <section className="profile-hero">
-          <button className="avatar" onClick={() => setEditing(true)} aria-label={t('yourName')}>{s.avatar}</button>
-          <div style={{ display: 'grid', gap: 4 }}>
-            <h1>{s.name || t('learner')}</h1>
-            <a href="/feedback" target="_blank" rel="noopener noreferrer">{ui === 'fr' ? 'Un bug ou une idée ? Donne ton avis ↗' : 'A bug or an idea? Share feedback ↗'}</a>
-            <p className="muted" style={{ fontWeight: 700 }}>{t('joined', { lang: langName(s.lang) })}</p>
-            <button className="btn small outline" style={{ justifySelf: 'start', marginTop: 6 }} onClick={() => setEditing(true)}>✎ {t('profile')}</button>
-          </div>
-        </section>
-
-        <h2 style={{ marginBottom: 14 }}>{t('stats')}</h2>
-        <div className="stat-grid" style={{ marginBottom: 32 }}>
-          {stats.map(([art, value, label]) => (
-            <div className="stat-card" key={label}>
-              <Art name={art} />
-              <div><b>{value}</b><span>{label}</span></div>
-            </div>
-          ))}
-        </div>
-
-        <h2 style={{ marginBottom: 6 }}>{t('settings')}</h2>
-        <div className="settings">
-          <div className="setting">
-            <span>{t('learning')}</span>
-            <div className="lang-picker" role="group" aria-label={t('learning')}>
-              {languages.map(({ code: c }) => (
-                <button key={c} aria-pressed={s.lang === c} onClick={() => actions.setLang(c)}>
-                  <LangBadge lang={c} /> <span style={{ textTransform: 'capitalize' }}>{langName(c)}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="setting">
-            <span>{t('interfaceLang')}</span>
-            <div className="segmented" role="group" aria-label={t('interfaceLang')}>
-              {(['fr', 'en'] as const).map((c) => (
-                <button key={c} aria-pressed={ui === c} onClick={() => actions.setUi(c)}>{c === 'fr' ? 'Français' : 'English'}</button>
-              ))}
-            </div>
-          </div>
-          <div className="setting">
-            <span>{t('dailyGoalSetting')}</span>
-            <div className="segmented" role="group" aria-label={t('dailyGoalSetting')}>
-              {GOALS.map((g) => (
-                <button key={g} aria-pressed={s.goal === g} onClick={() => actions.setGoal(g)}>{g}</button>
-              ))}
-            </div>
-          </div>
-          <Toggle on={s.sound} label={t('sound')} onToggle={() => actions.toggle('sound')} />
-          <Toggle on={music} label={ui === 'fr' ? 'Musique de fond' : 'Background music'} onToggle={toggleMusic} />
-          <Toggle on={s.voice} label={t('voice')} onToggle={() => actions.toggle('voice')} />
-        </div>
-
-        {me?.learner && (
-          <>
-            <h2 style={{ margin: '32px 0 6px' }}>{t('account')}</h2>
-            {!me.learner.googleLinked && <GoogleSignIn link />}
-            <div className="settings">
-              <div className="setting account-row">
-                <span><b>{me.learner.name}</b><small>{me.learner.email}</small></span>
-                <button className="btn small outline" onClick={() => setConfirmSignOut(true)}>{t('signOut')}</button>
+      <div className="app-pane">
+        <header>
+          <h1>{t('profile')}</h1>
+        </header>
+        {editing ? (
+          <section className="app-tile settings">
+            <h2 id="edit-title">{fr ? 'Modifier le profil' : 'Edit profile'}</h2>
+            <div style={{ display: 'grid', gap: 16, textAlign: 'left' }}>
+              <label style={{ display: 'grid', gap: 6, fontWeight: 800 }}>
+                {t('yourName')}
+                <input
+                  className="text-input"
+                  value={name}
+                  maxLength={20}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </label>
+              <div className="avatars" role="group" aria-label="Avatar">
+                {AVATARS.map((a) => (
+                  <button
+                    key={a}
+                    aria-label={a === '🦜' ? 'Kapi' : a}
+                    aria-pressed={avatar === a}
+                    onClick={() => setAvatar(a)}
+                  >
+                    {a === '🦜' ? <Badge name="nav_profile" size={36} /> : a}
+                  </button>
+                ))}
               </div>
+              <button
+                className="btn block"
+                onClick={() => {
+                  actions.setProfile(name, avatar)
+                  setEditing(false)
+                  if (me?.learner && name.trim() && name.trim() !== me.learner.name) {
+                    rename(name.trim())
+                      .then(({ learner }) =>
+                        qc.setQueryData<Me>(meQuery.queryKey, (m) => m && { ...m, learner }),
+                      )
+                      .catch(() => {})
+                  }
+                }}
+              >
+                {t('continue')}
+              </button>
             </div>
+            <button className="btn outline" onClick={() => setEditing(false)}>
+              {fr ? 'Annuler' : 'Cancel'}
+            </button>
+          </section>
+        ) : (
+          <>
+            <button
+              className="app-scene app-identity"
+              onClick={() => {
+                setName(s.name || me?.learner?.name || '')
+                setAvatar(s.avatar)
+                setEditing(true)
+              }}
+            >
+              <span className="app-avatar">
+                {s.avatar === '🦜' ? <Badge name="nav_profile" size={62} /> : s.avatar}
+              </span>
+              <span>
+                <strong>{s.name || me?.learner?.name || t('learner')}</strong>
+                <b>{fr ? 'Modifier le profil' : 'Edit profile'}</b>
+              </span>
+            </button>
+            <div className="app-switch">
+              <button aria-pressed={!settings} onClick={() => showSettings(false)}>
+                {fr ? 'Progrès' : 'Progress'}
+              </button>
+              <button aria-pressed={settings} onClick={() => showSettings(true)}>
+                {t('settings')}
+              </button>
+            </div>
+            {!settings ? (
+              <>
+                <div className="app-stats">
+                  {stats.map(([art, value, label, tone]) => (
+                    <div key={art} className={'app-tile ' + tone}>
+                      <Badge name={art} size={34} />
+                      <div>
+                        <strong>{value}</strong>
+                        <span>{label}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <h2>{fr ? 'Cette semaine' : 'This week'}</h2>
+                <section className="app-tile app-week">
+                  <Week />
+                </section>
+                <div className="app-summary">
+                  <span>
+                    <Badge name="book" size={23} />
+                    {t('lessonsDone')} · {s.lessonsDone}
+                  </span>
+                  <span>
+                    <Badge name="freeze" size={23} />
+                    {t('streakFreeze')} · {s.freezes}
+                  </span>
+                </div>
+                <p className="reward-note">{t('joined', { lang: langName(s.lang) })}</p>
+              </>
+            ) : (
+              <>
+                <section className="app-tile settings">
+                  <h2>{fr ? 'Apprentissage' : 'Learning'}</h2>
+                  <label className="setting">
+                    <span>{t('learning')}</span>
+                    <select value={s.lang} onChange={(e) => actions.setLang(e.target.value)}>
+                      {languages.map(({ code }) => (
+                        <option key={code} value={code}>
+                          {langName(code)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <div className="setting">
+                    <span>{t('interfaceLang')}</span>
+                    <div className="segmented" role="group" aria-label={t('interfaceLang')}>
+                      {(['fr', 'en'] as const).map((c) => (
+                        <button key={c} aria-pressed={ui === c} onClick={() => actions.setUi(c)}>
+                          {c === 'fr' ? 'Français' : 'English'}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <label className="setting">
+                    <span>{t('dailyGoalSetting')}</span>
+                    <select value={s.goal} onChange={(e) => actions.setGoal(Number(e.target.value))}>
+                      {GOALS.map((g) => (
+                        <option key={g} value={g}>
+                          {g} XP
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </section>
+                <section className="app-tile settings">
+                  <h2>Audio</h2>
+                  <Toggle on={s.sound} label={t('sound')} onToggle={() => actions.toggle('sound')} />
+                  <Toggle
+                    on={music}
+                    label={ui === 'fr' ? 'Musique de fond' : 'Background music'}
+                    onToggle={toggleMusic}
+                  />
+                  <Toggle on={s.voice} label={t('voice')} onToggle={() => actions.toggle('voice')} />
+                </section>
+                <section className="app-tile settings">
+                  {me?.learner && (
+                    <>
+                      <h2>{t('account')}</h2>
+                      {!me.learner.googleLinked && <GoogleSignIn link />}
+                      <div className="settings">
+                        <div className="setting account-row">
+                          <span>
+                            <b>{me.learner.name}</b>
+                            <small>{me.learner.email}</small>
+                          </span>
+                          <button className="btn small outline" onClick={() => setConfirmSignOut(true)}>
+                            {t('signOut')}
+                          </button>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  <a href="/feedback" target="_blank" rel="noopener noreferrer">
+                    {fr ? 'Donne ton avis ↗' : 'Share feedback ↗'}
+                  </a>
+                  <p className="reward-note">
+                    {me?.learner ? t('savedToAccount') : t('savedOnDevice')} ·{' '}
+                    <a href="/privacy.html">{t('privacy')}</a>
+                  </p>
+                  <button className="danger-link" onClick={() => setConfirmReset(true)}>
+                    {t('resetProgress')}
+                  </button>
+                  {me?.learner && (
+                    <button
+                      className="danger-link"
+                      style={{ display: 'block' }}
+                      onClick={() => {
+                        setPassword('')
+                        setAccountError('')
+                        setConfirmDelete(true)
+                      }}
+                    >
+                      {t('deleteAccount')}
+                    </button>
+                  )}
+                </section>
+              </>
+            )}
           </>
         )}
-
-        <p className="muted" style={{ fontWeight: 650, margin: '24px 0 4px' }}>
-          {me?.learner ? t('savedToAccount') : t('savedOnDevice')} · <a href="/privacy.html">{t('privacy')}</a>
-        </p>
-        <button className="danger-link" onClick={() => setConfirmReset(true)}>{t('resetProgress')}</button>
-        {me?.learner && <button className="danger-link" style={{ display: 'block' }} onClick={() => { setPassword(''); setAccountError(''); setConfirmDelete(true) }}>{t('deleteAccount')}</button>}
       </div>
-      <Rail />
-
-      <Modal open={editing} onClose={() => setEditing(false)} labelledBy="edit-title">
-        <h2 id="edit-title" style={{ marginBottom: 16 }}>{t('profile')}</h2>
-        <div style={{ display: 'grid', gap: 16, textAlign: 'left' }}>
-          <label style={{ display: 'grid', gap: 6, fontWeight: 800 }}>
-            {t('yourName')}
-            <input className="text-input" value={name} maxLength={20} onChange={(e) => setName(e.target.value)} />
-          </label>
-          <div className="avatars" role="group" aria-label="Avatar">
-            {AVATARS.map((a) => (
-              <button key={a} aria-pressed={avatar === a} onClick={() => setAvatar(a)}>{a}</button>
-            ))}
-          </div>
-          <button className="btn block" onClick={() => {
-            actions.setProfile(name, avatar)
-            setEditing(false)
-            if (me?.learner && name.trim() && name.trim() !== me.learner.name) {
-              rename(name.trim()).then(({ learner }) => qc.setQueryData<Me>(meQuery.queryKey, (m) => m && { ...m, learner })).catch(() => {})
-            }
-          }}>{t('continue')}</button>
-        </div>
-      </Modal>
+      <aside className="rail">
+        <Stats />
+        <DailyGoalCard />
+        <QuestsPreview />
+      </aside>
 
       <Modal open={confirmSignOut} onClose={() => setConfirmSignOut(false)} labelledBy="signout-title">
-        <div className="modal-art"><Loba mood="wave" /></div>
+        <div className="modal-art">
+          <Loba mood="wave" />
+        </div>
         <h2 id="signout-title">{t('signOut')}</h2>
         <p>{t('signOutText')}</p>
         <div className="modal-actions">
-          <button className="btn" onClick={() => setConfirmSignOut(false)}>{t('noThanks')}</button>
-          <button className="btn outline" onClick={signOut}>{t('signOut')}</button>
+          <button className="btn" onClick={() => setConfirmSignOut(false)}>
+            {t('noThanks')}
+          </button>
+          <button className="btn outline" onClick={signOut}>
+            {t('signOut')}
+          </button>
         </div>
       </Modal>
 
       <Modal open={confirmDelete} onClose={() => setConfirmDelete(false)} labelledBy="delete-title">
-        <div className="modal-art"><Loba mood="sad" /></div>
+        <div className="modal-art">
+          <Loba mood="sad" />
+        </div>
         <h2 id="delete-title">{t('deleteAccount')}</h2>
-        <p>{me?.learner?.passwordLogin === false ? (ui === 'fr' ? 'Cette action supprime définitivement votre compte et votre progression. Une connexion Google datant de moins de 10 minutes est nécessaire.' : 'This permanently deletes your account and progress. You must have signed in with Google within the last 10 minutes.') : t('deleteAccountText')}</p>
+        <p>
+          {me?.learner?.passwordLogin === false
+            ? ui === 'fr'
+              ? 'Cette action supprime définitivement votre compte et votre progression. Une connexion Google datant de moins de 10 minutes est nécessaire.'
+              : 'This permanently deletes your account and progress. You must have signed in with Google within the last 10 minutes.'
+            : t('deleteAccountText')}
+        </p>
         {me?.learner?.passwordLogin === false && <GoogleSignIn />}
-        <form className="auth" onSubmit={(e) => { e.preventDefault(); void removeAccount() }}>
-          {me?.learner?.passwordLogin !== false && <input className="text-input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('fieldPassword')} aria-label={t('fieldPassword')} autoComplete="current-password" required />}
-          {accountError && <p className="auth-error" role="alert">{accountError}</p>}
+        <form
+          className="auth"
+          onSubmit={(e) => {
+            e.preventDefault()
+            void removeAccount()
+          }}
+        >
+          {me?.learner?.passwordLogin !== false && (
+            <input
+              className="text-input"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={t('fieldPassword')}
+              aria-label={t('fieldPassword')}
+              autoComplete="current-password"
+              required
+            />
+          )}
+          {accountError && (
+            <p className="auth-error" role="alert">
+              {accountError}
+            </p>
+          )}
           <div className="modal-actions">
-            <button type="button" className="btn" onClick={() => setConfirmDelete(false)}>{t('noThanks')}</button>
-            <button type="submit" className="btn red" disabled={me?.learner?.passwordLogin !== false && !password}>{t('deleteAccount')}</button>
+            <button type="button" className="btn" onClick={() => setConfirmDelete(false)}>
+              {t('noThanks')}
+            </button>
+            <button
+              type="submit"
+              className="btn red"
+              disabled={me?.learner?.passwordLogin !== false && !password}
+            >
+              {t('deleteAccount')}
+            </button>
           </div>
         </form>
       </Modal>
 
       <Modal open={confirmReset} onClose={() => setConfirmReset(false)} labelledBy="reset-title">
-        <div className="modal-art"><Loba mood="sad" /></div>
+        <div className="modal-art">
+          <Loba mood="sad" />
+        </div>
         <h2 id="reset-title">{t('resetProgress')}</h2>
         <p>{t('resetConfirm')}</p>
         <div className="modal-actions">
-          <button className="btn" onClick={() => setConfirmReset(false)}>{t('noThanks')}</button>
-          <button className="btn red" onClick={() => { actions.reset(); navigate({ to: '/welcome' }) }}>{t('resetProgress')}</button>
+          <button className="btn" onClick={() => setConfirmReset(false)}>
+            {t('noThanks')}
+          </button>
+          <button
+            className="btn red"
+            onClick={() => {
+              actions.reset()
+              navigate({ to: '/welcome' })
+            }}
+          >
+            {t('resetProgress')}
+          </button>
         </div>
       </Modal>
     </div>

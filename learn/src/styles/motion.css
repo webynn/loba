@@ -221,3 +221,17 @@ button.tile-card:hover:not(:disabled), a.tile-card:hover { transform: translateY
 .sidebar-ui { margin-top: auto; margin-bottom: 22px; align-self: flex-start; margin-left: 12px; }
 .topbar .ui-switch button { padding: 5px 9px; font-size: 13px; }
 @media (max-width: 380px) { .topbar .stat { padding: 8px 6px; } .topbar .stats { gap: 0; } }
+
+/* Leave room for both language choices alongside the live counters. */
+@media (max-width: 460px) {
+  .topbar { padding-inline: 8px; gap: 4px; flex-wrap: wrap; }
+  .topbar .stats { justify-content: space-between; flex: 1; gap: 0; }
+  .topbar .lang-chip, .topbar .stat { padding-inline: 4px; min-height: 44px; gap: 3px; }
+  .topbar .stat { font-size: 16px; }
+  .topbar .stat svg { width: 23px; height: 23px; }
+  .topbar .ui-switch button { padding: 6px 7px; }
+}
+@media (max-width: 350px) {
+  .topbar .stat { font-size: 14px; }
+  .topbar .stat svg { width: 20px; height: 20px; }
+}

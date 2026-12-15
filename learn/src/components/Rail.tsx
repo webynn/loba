@@ -1,15 +1,15 @@
 import { Link } from '@tanstack/react-router'
 import { useSelector } from '@tanstack/react-store'
 import { dayKey } from '../game/state'
-import { dailyQuests, visibleStreak, type QuestId } from '../game/rules'
+import { dailyQuests, visibleStreak } from '../game/rules'
 import { game } from '../game/store'
 import { useT } from '../i18n/useT'
-import { Art, type ArtName } from './Art'
+import { Art } from './Art'
 import { Stats } from './Stats'
 import { Week } from './Week'
 import { RewardSticker } from './RewardSticker'
 
-export const QUEST_ART: Record<QuestId, ArtName> = { xp: 'bolt', lessons: 'book', combo: 'flame', perfect: 'target' }
+export const QUEST_ART = { xp: 'bolt', lessons: 'book', combo: 'flame', perfect: 'target' } as const
 export const QUEST_LABEL = { xp: 'questXp', lessons: 'questLessons', combo: 'questCombo', perfect: 'questPerfect' } as const
 
 export function StreakCard() {

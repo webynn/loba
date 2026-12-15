@@ -1,0 +1,343 @@
+.app-pane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-self: start;
+  gap: 17px;
+  color: #281940;
+  --grape: #6339a3;
+  --edge: #e3d6c0;
+  --paper: #fffcf6;
+}
+.app-pane > header,
+.app-scene,
+.reward-row,
+.app-stats > div,
+.app-summary,
+.app-summary span,
+.gem-action,
+.gem-value {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.app-pane > header,
+.app-summary {
+  justify-content: space-between;
+}
+.app-pane h1,
+.app-pane h2,
+.app-pane strong {
+  font-family: var(--display);
+  font-weight: 680;
+  line-height: 1.12;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.app-pane h1 {
+  font-size: 2rem;
+}
+.app-pane h2 {
+  font-size: 1.35rem;
+}
+.app-pane > header span,
+.reward-note,
+.app-summary {
+  font: 800 0.9rem/1.35 var(--font);
+  color: #605771;
+}
+.app-scene,
+.app-tile {
+  background: var(--paper);
+  border: 1.3px solid var(--edge);
+  border-radius: 22px;
+  box-shadow: 0 4px var(--edge);
+  margin-bottom: 3px;
+}
+.app-tile.peach {
+  --paper: #ffd9c9;
+  --edge: #ea9c88;
+}
+.app-tile.blue {
+  --paper: #cbeafe;
+  --edge: #85c2e9;
+}
+.app-tile.gold {
+  --paper: #ffe4b4;
+  --edge: #f1b062;
+}
+.app-tile.mint {
+  --paper: #c6f2db;
+  --edge: #74c7a2;
+}
+.app-tile.lilac {
+  --paper: #e5daff;
+  --edge: #baa0e8;
+}
+.app-scene {
+  --edge: #21103f;
+  background:
+    linear-gradient(95deg, #21103f, #351863ed 43%, #35186340),
+    url('../practice/art/kinshasa.webp') center 52% / cover;
+  border-radius: 26px;
+  min-height: clamp(124px, 16vw, 156px);
+  padding: 16px 12px 16px 19px;
+  justify-content: space-between;
+  text-align: left;
+  color: #fff6d9;
+}
+.app-scene strong {
+  font-size: clamp(1.75rem, 3vw, 2.15rem);
+  display: block;
+}
+.app-scene p,
+.app-scene b {
+  font: 850 0.96rem/1.32 var(--font);
+  display: block;
+  color: white;
+  margin-top: 6px;
+}
+.app-scene a {
+  color: white;
+  text-underline-offset: 4px;
+}
+.app-scene .reward-art {
+  width: min(48%, 235px);
+  object-fit: contain;
+}
+.app-identity {
+  justify-content: flex-start;
+  gap: 16px;
+  min-height: 120px;
+  width: 100%;
+}
+.app-identity b {
+  color: #ffd259;
+}
+.app-identity strong {
+  font-size: 1.7rem;
+}
+.app-avatar {
+  border-radius: 50%;
+  border: 3px solid #ffcc56;
+  background: #fff6d9;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 78px;
+  height: 78px;
+  font-size: 42px;
+  overflow: hidden;
+}
+.app-switch,
+.app-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.app-switch {
+  box-shadow: inset 0 -2px #e5dbcc;
+}
+.app-switch button {
+  min-height: 46px;
+  font: 900 1rem var(--font);
+  color: #645773;
+  border-bottom: 4px solid transparent;
+}
+.app-switch button[aria-pressed='true'] {
+  color: var(--grape);
+  border-color: currentColor;
+}
+.app-stats {
+  gap: 15px 12px;
+}
+.app-stats > div {
+  min-height: 86px;
+  padding: 12px;
+}
+.app-stats strong {
+  display: block;
+  font-size: 1.5rem;
+}
+.app-stats span,
+.reward-row p,
+.reward-row small,
+.reward-row .meter-row {
+  font: 800 0.9rem/1.32 var(--font);
+  color: #49415b;
+}
+.app-week {
+  padding: 14px 9px;
+}
+.app-summary {
+  flex-wrap: wrap;
+}
+.app-summary span {
+  gap: 6px;
+}
+.app-pane .settings {
+  padding: 16px;
+  gap: 6px;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr);
+}
+.app-pane .settings :is(select, .segmented) {
+  border: 1px solid #d7c9b7;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--grape);
+  font: 800 0.95rem var(--font);
+  min-height: 44px;
+  max-width: 100%;
+}
+.app-pane .settings select {
+  padding: 6px 9px;
+  text-transform: capitalize;
+}
+.app-pane .setting {
+  gap: 8px;
+  padding: 10px 0;
+}
+.app-pane .setting:not(:has(.switch)) {
+  flex-wrap: wrap;
+}
+.app-pane .settings .switch[aria-checked='true'],
+.app-pane .segmented button[aria-pressed='true'] {
+  background: var(--grape);
+  color: white;
+}
+.app-pane .settings a {
+  color: var(--grape);
+  font-weight: 800;
+}
+.app-pane .danger-link {
+  justify-self: start;
+  margin: 0;
+  padding: 10px 0;
+}
+.reward-row {
+  min-height: 90px;
+  padding: 14px;
+}
+.reward-row > div {
+  min-width: 0;
+  flex: 1;
+}
+.reward-row h2 {
+  font-size: 1.17rem;
+}
+.reward-row .meter-row {
+  margin-top: 9px;
+  gap: 8px;
+  font-size: 0.83rem;
+}
+.reward-row .meter {
+  height: 10px;
+  background: #2819401a;
+}
+.reward-row img {
+  flex: none;
+  object-fit: contain;
+}
+.gem-action,
+.gem-value {
+  gap: 4px;
+  justify-content: center;
+  font: 640 1rem var(--display);
+  color: inherit;
+}
+.gem-action {
+  border: 1.5px solid #34274c;
+  border-radius: 15px;
+  min-width: 74px;
+  min-height: 45px;
+  box-shadow: 0 3px #34274c;
+  padding: 7px 10px;
+  background: #fffdf8;
+}
+.gem-action.claim {
+  background: #ffcf56;
+  border-color: #cc791c;
+  box-shadow: 0 3px #cc791c;
+}
+.gem-action:disabled {
+  opacity: 0.63;
+}
+.gem-action:active:not(:disabled),
+.app-identity:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+.paid {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: #156849;
+  color: white;
+  border-radius: 50%;
+  margin-inline: 10px;
+  font-weight: 900;
+}
+.power-up {
+  min-height: 115px;
+  padding: 14px 12px 14px 3px;
+  gap: 7px;
+}
+.power-up > img {
+  width: clamp(80px, 19%, 116px);
+}
+.power-up p,
+.power-up small {
+  display: block;
+  margin-top: 5px;
+}
+.power-up small {
+  font-size: 0.84rem;
+  color: #583082;
+  font-weight: 900;
+}
+@media (max-width: 450px) {
+  .app-pane {
+    gap: 14px;
+  }
+  .app-stats > div {
+    padding: 9px;
+    gap: 7px;
+  }
+  .app-stats span {
+    font-size: 0.82rem;
+  }
+  .reward-row:not(.power-up) {
+    gap: 8px;
+    padding: 10px;
+  }
+  .app-scene {
+    padding-right: 5px;
+  }
+  .app-scene .reward-art {
+    width: 44%;
+  }
+  .app-pane .week i {
+    height: clamp(23px, 7.6vw, 34px);
+  }
+}
+@media (max-width: 365px) {
+  .power-up {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    padding: 12px 8px;
+  }
+  .power-up > div {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .power-up > img {
+    width: 80px;
+  }
+  .app-stats > div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .reward-row:not(.power-up) > img {
+    width: 29px;
+  }
+}
