@@ -1,23 +1,119 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Test CongoLingo</title><link rel="icon" href="/icons/icon-192.png?v=kapi-1"><link rel="stylesheet" href="/testers/style.css"><script src="/testers/app.js" defer></script></head>
-<body>
-<header><a href="/learn/">🇨🇩 CongoLingo</a><button id="language" type="button">Français</button></header>
-<main>
-<section class="intro"><img src="/icons/icon-512.png?v=kapi-1" alt="CongoLingo" width="150" height="150"><p class="eyebrow">CONGOLINGO · BETA</p><h1 data-en="Play. Learn. Help us grow." data-fr="Joue. Apprends. Fais grandir CongoLingo."></h1><p data-en="Be among the first to try our mobile app and help bring Congolese languages to more people." data-fr="Teste notre application mobile en avant-première et aide-nous à faire découvrir les langues congolaises."></p><div class="stripe" aria-hidden="true"></div></section>
-<section class="card">
-<h2 data-en="Join the testing team" data-fr="Rejoins les testeurs"></h2>
-<p><a href="/feedback" data-en="Already testing? Send feedback →" data-fr="Déjà testeur ? Envoie ton retour →"></a></p><form id="signup">
-<fieldset><legend data-en="Which phone will you use?" data-fr="Quel téléphone utiliseras-tu ?"></legend><div class="platforms"><label><input type="radio" name="platform" value="ios" required checked><span>iPhone<small>TestFlight</small></span></label><label><input type="radio" name="platform" value="android"><span>Android<small>Google Play</small></span></label></div></fieldset>
-<label class="field"><span data-en="Your name" data-fr="Ton nom"></span><input name="name" autocomplete="name" maxlength="80" required></label>
-<label class="field"><span id="email-label"></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-<p class="hint" data-en="Use the email associated with your Apple Account or Google Play account. Sign up again to test on both platforms." data-fr="Utilise l’adresse de ton compte Apple ou Google Play. Inscris-toi une seconde fois pour tester sur les deux plateformes."></p>
-<label class="consent"><input name="consent" type="checkbox" required><span data-en="I agree to be contacted about CongoLingo beta testing and to have my email shared with Apple or Google to receive a testing invitation." data-fr="J’accepte d’être contacté pour tester CongoLingo et que mon e-mail soit transmis à Apple ou Google pour recevoir une invitation."></span></label>
-<button class="join" type="submit" data-en="Count me in!" data-fr="Je participe !"></button>
-<p id="result" role="status" aria-live="polite"></p>
-<p class="hint" data-en="We’ll send an invitation when a build is ready. Joining this list does not automatically enroll you in a store testing group." data-fr="Nous t’enverrons une invitation dès qu’une version sera prête. L’inscription à cette liste ne t’ajoute pas automatiquement au groupe de test du store."></p>
-<a href="/privacy.html" data-en="Privacy policy" data-fr="Confidentialité"></a>
-</form>
-<p class="hint"><a href="/creators" data-en="Instructor or lesson creator? Join CongoLingo Studio" data-fr="Enseignant ou créateur de leçons ? Rejoins CongoLingo Studio"></a></p>
-</section>
-</main></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Try it first | CongoLingo" data-fr="En avant-première | CongoLingo">
+      Try it first | CongoLingo
+    </title>
+    <meta
+      name="description"
+      content="Try the next version of CongoLingo on your phone and tell us how it feels to learn with Kapi."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:image" content="https://congolingo.com/community/kapi-2.webp" />
+    <link rel="icon" href="/icons/icon-192.png?v=kapi-1" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/community/dela.woff2" />
+    <link rel="stylesheet" href="/testers/style.css" />
+    <script src="/testers/app.js" defer></script>
+    <script src="/community/forms.js" defer></script>
+  </head>
+  <body class="testers">
+    <header>
+      <a class="brand" href="/learn/home"
+        ><img src="/community/wave.webp" width="44" height="48" alt="" />CongoLingo</a
+      >
+      <nav>
+        <a href="/creators" data-en="Teach" data-fr="Enseigner">Teach</a
+        ><a href="/feedback" data-en="Feedback" data-fr="Donner mon avis">Feedback</a
+        ><a href="/testers" aria-current="page" data-en="Test the app" data-fr="Tester l’appli"
+          >Test the app</a
+        >
+      </nav>
+      <button id="language" type="button">Français</button>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1 data-en="Try it first" data-fr="En avant-première">Try it first</h1>
+          <p
+            data-en="Try the next version of CongoLingo on your phone and tell us how it feels to learn with Kapi."
+            data-fr="Essaie la prochaine version de CongoLingo sur ton téléphone et raconte-nous ton expérience avec Kapi."
+          >
+            Try the next version of CongoLingo on your phone and tell us how it feels to learn with Kapi.
+          </p>
+        </div>
+        <img src="/community/kapi-2.webp" width="627" height="627" alt="" fetchpriority="high" />
+      </section>
+      <section class="card">
+        <h2 data-en="Join the testing team" data-fr="Rejoins les testeurs">Join the testing team</h2>
+        <p>
+          <a
+            href="/feedback"
+            data-en="Already testing? Send feedback →"
+            data-fr="Déjà testeur ? Envoie ton retour →"
+            >Already testing? Send feedback →</a
+          >
+        </p>
+        <form id="signup">
+          <fieldset>
+            <legend data-en="Which device will you use?" data-fr="Quel appareil utiliseras-tu ?">
+              Which device will you use?
+            </legend>
+            <div class="platforms">
+              <label
+                ><input type="radio" name="platform" value="ios" required checked /><span
+                  >iPhone<small>TestFlight</small></span
+                ></label
+              ><label
+                ><input type="radio" name="platform" value="android" /><span
+                  >Android<small>Google Play</small></span
+                ></label
+              >
+            </div>
+          </fieldset>
+          <label class="field"
+            ><span data-en="Your name" data-fr="Ton nom">Your name</span
+            ><input name="name" autocomplete="name" maxlength="80" required
+          /></label>
+          <label class="field"
+            ><span id="email-label"></span
+            ><input name="email" type="email" autocomplete="email" maxlength="254" required
+          /></label>
+          <p
+            class="hint"
+            data-en="Use the email associated with your Apple Account or Google Play account. Sign up again to test on both platforms."
+            data-fr="Utilise l’adresse de ton compte Apple ou Google Play. Inscris-toi une seconde fois pour tester sur les deux plateformes."
+          >
+            Use the email associated with your Apple Account or Google Play account. Sign up again to test on
+            both platforms.
+          </p>
+          <label class="consent"
+            ><input name="consent" type="checkbox" required /><span
+              data-en="I agree to be contacted about CongoLingo beta testing and to have my email shared with Apple or Google to receive a testing invitation."
+              data-fr="J’accepte d’être contacté pour tester CongoLingo et que mon e-mail soit transmis à Apple ou Google pour recevoir une invitation."
+              >I agree to be contacted about CongoLingo beta testing and to have my email shared with Apple or
+              Google to receive a testing invitation.</span
+            ></label
+          >
+          <button class="join" type="submit" data-en="Join the testing list" data-fr="Rejoindre la liste">
+            Join the testing list
+          </button>
+          <p id="result" role="status" aria-live="polite"></p>
+          <p
+            class="hint"
+            data-en="We’ll send an invitation when a build is ready. Joining this list does not automatically enroll you in a store testing group."
+            data-fr="Nous t’enverrons une invitation dès qu’une version sera prête. L’inscription à cette liste ne t’ajoute pas automatiquement au groupe de test du store."
+          >
+            We’ll send an invitation when a build is ready. Joining this list does not automatically enroll
+            you in a store testing group.
+          </p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <a href="/learn/home">← CongoLingo</a
+      ><a href="/privacy.html" data-en="Privacy policy" data-fr="Confidentialité">Privacy policy</a>
+    </footer>
+  </body>
+</html>
