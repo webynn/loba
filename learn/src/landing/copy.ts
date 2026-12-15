@@ -62,19 +62,6 @@ export const GREETINGS: Greeting[] = [
   { text: 'Habari yako ?', lang: 'sw', fr: 'Comment vas-tu ?', en: 'How are you?' },
 ]
 
-export const CHAT: Record<string, { from: 'mama' | 'me'; text: string; fr: string; en: string }[]> = {
-  ln: [
-    { from: 'mama', text: 'Mbote mwana na ngai ! Ozali malamu ?', fr: 'Bonjour mon enfant ! Tu vas bien ?', en: 'Hello my child! Are you well?' },
-    { from: 'me', text: 'Ee mama, nazali malamu. Matondo !', fr: 'Oui maman, je vais bien. Merci !', en: 'Yes mum, I’m fine. Thank you!' },
-    { from: 'mama', text: 'Nazali na esengo mingi 🥹', fr: 'Je suis très heureuse', en: 'I’m so happy' },
-  ],
-  sw: [
-    { from: 'mama', text: 'Jambo mtoto wangu ! Habari yako ?', fr: 'Bonjour mon enfant ! Comment vas-tu ?', en: 'Hello my child! How are you?' },
-    { from: 'me', text: 'Nzuri mama, asante !', fr: 'Bien maman, merci !', en: 'Good mum, thank you!' },
-    { from: 'mama', text: 'Karibu nyumbani 🥹', fr: 'Bienvenue à la maison', en: 'Welcome home' },
-  ],
-}
-
 const fr = {
   heroTitle: 'Parle enfin la langue de la famille.',
   heroText: 'Les langues du Congo, cinq minutes par jour. Gratuit, sans pub, fait à Kinshasa.',
@@ -99,9 +86,6 @@ const fr = {
   again: 'Rejouer',
   chatTitle: 'Des phrases que tu vas vraiment dire.',
   chatText: 'Maman au téléphone, le marché, l’aéroport de N’djili. Les leçons partent de la vraie vie, pas d’un manuel.',
-  chatHint: 'Touche un message pour le traduire',
-  mamaName: 'Maman',
-  online: 'en ligne',
   speakTitle: 'Parle. Kapi t’écoute.',
   speakText: 'Écoute chaque mot, ralentis-le, puis réponds au micro. Kapi vérifie ta prononciation, et tu oses enfin répondre.',
   speakTap: 'Touche le micro',
@@ -153,9 +137,6 @@ const en: typeof fr = {
   again: 'Play again',
   chatTitle: 'Phrases you’ll actually say.',
   chatText: 'Mum on the phone, the market, N’djili airport. Lessons start from real life, not a textbook.',
-  chatHint: 'Tap a message to translate it',
-  mamaName: 'Mum',
-  online: 'online',
   speakTitle: 'Speak. Kapi is listening.',
   speakText: 'Hear every word, slow it down, then answer into the mic. Kapi checks your pronunciation, so you finally dare to reply.',
   speakTap: 'Tap the mic',

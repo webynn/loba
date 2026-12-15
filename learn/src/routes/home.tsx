@@ -10,7 +10,8 @@ import { useStartLink } from '../landing/useStart'
 import appStoreEn from '../landing/badges/app-store-en.svg'
 import appStoreFr from '../landing/badges/app-store-fr.svg'
 import { MiniLesson } from '../landing/MiniLesson'
-import { ChatPhone, RumbaDrum, StreakDemo } from '../landing/Showcase'
+import { MumCall } from '../landing/MumCall'
+import { RumbaDrum, StreakDemo } from '../landing/Showcase'
 import { FamilyContact } from '../landing/FamilyContact'
 import { MAP_VIEW, SHAPES } from '../map/data'
 import reader from '../landing/family/print-1.webp'
@@ -95,7 +96,14 @@ function Home() {
   const tr = (en: string, fr: string) => (ui === 'fr' ? fr : en)
   const [menu, setMenu] = useState(false)
   const [open, setOpen] = useState<'schools' | null>(null)
-  const [tab, setTab] = useState(0)
+  const [tab, setTab] = useState(() =>
+    new URLSearchParams(location.search).get('activity') === 'conversation' ? 1 : 0,
+  )
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get('activity') !== 'conversation') return
+    const frame = requestAnimationFrame(() => document.getElementById('play')?.scrollIntoView())
+    return () => cancelAnimationFrame(frame)
+  }, [])
   const me = useQuery(meQuery).data
   const onboarded = useSelector(game, (s) => s.onboarded)
   const start = useStartLink()
@@ -193,7 +201,11 @@ function Home() {
         <section className="fc-learn" data-activity={tab} id="play">
           <div className="fc-wrap fc-pair">
             <div className="fc-text">
-              <h2>{tr('Five minutes with Kapi', 'Cinq minutes avec Kapi')}</h2>
+              <h2>
+                {tab === 1
+                  ? tr('Mum’s calling.', 'Maman appelle.')
+                  : tr('Five minutes with Kapi', 'Cinq minutes avec Kapi')}
+              </h2>
               <p>
                 {
                   [
@@ -202,8 +214,8 @@ function Home() {
                       'Choisissez une langue et répondez à trois questions ensemble, sans inscription.',
                     ),
                     tr(
-                      'Tap a message from Mum to reveal the translation.',
-                      'Touchez un message de maman pour lire la traduction.',
+                      'Pick up the phone. What would you say to Mum in Kinshasa?',
+                      'Décroche. Que vas-tu dire à maman à Kinshasa ?',
                     ),
                     tr(
                       'Tap the drum and make your own beat.',
@@ -234,7 +246,7 @@ function Home() {
               <div hidden={tab !== 0}>
                 <MiniLesson key={ui + taste} taste={taste} setTaste={setChoice} />
               </div>
-              {tab === 1 && <ChatPhone taste={taste} />}
+              {tab === 1 && <MumCall initial={taste} />}
               {tab === 2 && <RumbaDrum />}
               {tab === 3 && <StreakDemo />}
             </div>

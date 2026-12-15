@@ -1,0 +1,186 @@
+.family .fc-learn[data-activity='1'] .fc-demo {
+  --call-ground: #52e0cc;
+  --call-ink: #101930;
+  --call-action: #1442bc;
+  --call-paper: #fff;
+  --call-soft: #edf5ff;
+  --call-muted: #39465e;
+  padding: 0;
+  min-height: 0;
+  background: var(--call-soft);
+  color: var(--call-ink);
+  overflow: hidden;
+  border-radius: 12px;
+  container-type: inline-size;
+}
+.mum-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 54% 46%;
+  background: var(--call-ground);
+  isolation: isolate;
+}
+.mum-copy {
+  align-self: center;
+  padding: clamp(1rem, 5cqw, 2rem) 0 clamp(1rem, 5cqw, 2rem) clamp(1rem, 5cqw, 2rem);
+}
+.mum-call .mum-copy h3 {
+  font: 400 clamp(1.3125rem, 5.65cqw, 2.375rem)/1.14 var(--display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: inherit;
+  outline: 0;
+}
+.mum-art {
+  width: 100%;
+  align-self: end;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+.mum-art img {
+  display: block;
+  width: 200%;
+  max-width: none;
+  height: auto;
+}
+.mum-art .happy {
+  transform: translateX(-50%);
+}
+.mum-call :is(button, select) {
+  font: 750 1rem/1.4 var(--font);
+  color: inherit;
+  min-height: 44px;
+  cursor: pointer;
+}
+.mum-call .mum-copy button,
+.mum-result button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mum-call .mum-copy button:hover,
+.mum-result button:hover {
+  text-decoration-thickness: 3px;
+}
+.mum-body {
+  padding: 1rem clamp(1rem, 4cqw, 1.5rem) 1.5rem;
+}
+.mum-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.mum-tools strong {
+  font: 400 1.125rem/1.2 var(--display);
+  letter-spacing: -0.03em;
+}
+.mum-tools select {
+  border: 1px solid var(--call-muted);
+  border-radius: 6px;
+  background: var(--call-paper);
+  padding-inline: 0.75rem;
+}
+.mum-tools select:hover {
+  border-color: var(--call-action);
+}
+.mum-call .mum-meaning {
+  font: 500 1.125rem/1.45 var(--font);
+  margin-bottom: 1rem;
+}
+.mum-call .mum-reply,
+.mum-result {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--call-paper);
+  border-radius: 8px;
+  min-height: 64px;
+}
+.mum-call .mum-reply {
+  box-shadow: inset 0 0 0 1px var(--call-muted);
+}
+.mum-reply + .mum-reply {
+  margin-top: 0.75rem;
+}
+.mum-call .mum-reply strong,
+.mum-call .mum-result strong {
+  font: 750 1.125rem/1.4 var(--font);
+}
+.mum-reply svg {
+  flex: none;
+  color: var(--call-action);
+}
+.mum-reply span span,
+.mum-result > span:not(.mum-sr) {
+  display: block;
+  color: var(--call-muted);
+  font: 500 1rem/1.45 var(--font);
+  margin-top: 0.25rem;
+}
+.mum-call .mum-reply:is(:hover, :focus-visible) {
+  background: var(--call-action);
+  color: var(--call-paper);
+}
+.mum-call .mum-reply:is(:hover, :focus-visible) :is(span, svg) {
+  color: inherit;
+}
+.mum-result {
+  display: block;
+}
+.mum-result button {
+  color: var(--call-action);
+}
+.mum-sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mum-reply svg {
+    transition: transform 180ms ease;
+  }
+  .mum-reply:hover svg {
+    transform: translateX(4px);
+  }
+  .mum-result {
+    animation: answer-in 220ms ease-out;
+  }
+  @keyframes answer-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+@container (max-width:23rem) {
+  .mum-stage {
+    grid-template-columns: 57% 43%;
+  }
+  .mum-art {
+    width: 115%;
+    margin-left: -15%;
+    z-index: -1;
+  }
+  .mum-copy {
+    padding-bottom: 0.5rem;
+  }
+  .mum-copy h3 {
+    background: var(--call-ground);
+  }
+  .mum-call .mum-reply strong {
+    font-size: 1rem;
+  }
+}

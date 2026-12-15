@@ -401,7 +401,6 @@
   box-shadow: none;
   border: 1px solid #255e3d2a;
 }
-.fc-demo .phone-hint,
 .fc-demo .drum-hint {
   color: var(--forest);
 }
@@ -1155,17 +1154,12 @@ html:has(.fc-modal[open]) {
 .family .ml-foot.answer .btn {
   width: 100%;
 }
-.family .fc-learn[data-activity='1'] .fc-demo {
-  background: var(--box-print);
-}
+
 .family .fc-learn[data-activity='2'] .fc-demo {
   background: var(--story-print);
 }
 .family .fc-learn[data-activity='3'] .fc-demo {
   background: var(--leaf-print);
-}
-.family .phone-chat:before {
-  background: var(--wash);
 }
 .family .streak-num,
 .family .streak-hint {

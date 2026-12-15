@@ -1,72 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { sfx } from '../audio/sfx'
 import { Art } from '../components/Art'
 import { game } from '../game/store'
-import { useT } from '../i18n/useT'
-import { CHAT, type Taste } from './copy'
+import type { Taste } from './copy'
 import { useLanding } from './useLanding'
-
-/** Reveal once, when the element first scrolls into view. */
-function useSeen<T extends Element>() {
-  const ref = useRef<T>(null)
-  const [seen, setSeen] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.45 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  return [ref, seen] as const
-}
-
-export function ChatPhone({ taste }: { taste: Taste }) {
-  return (
-    <div className="phone-wrap">
-      <Phone taste={taste} />
-      <PhoneHint />
-    </div>
-  )
-}
-
-function PhoneHint() {
-  const t = useLanding()
-  return <p className="phone-hint">{t('chatHint')}</p>
-}
-
-function Phone({ taste: wanted }: { taste: Taste }) {
-  const { ui } = useT()
-  const t = useLanding()
-  const [ref, seen] = useSeen<HTMLDivElement>()
-  const [open, setOpen] = useState<number | null>(null)
-  // Conversations are written for Lingala and Swahili; other languages show the Lingala one.
-  const taste = CHAT[wanted] ? wanted : 'ln'
-  const msgs = CHAT[taste]!
-  return (
-    <div className={`phone ${seen ? 'seen' : ''}`} ref={ref}>
-      <div className="phone-head">
-        <span className="phone-avatar" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#ffd99a" /><path d="M10 20c0-10 6-15 14-15s14 5 14 15c-3-4-8-6-14-6s-11 2-14 6z" fill="#ef4e4e" /><path d="M12 18c4-5 20-5 24 0" stroke="#ffc22e" strokeWidth="3" fill="none" /><circle cx="24" cy="27" r="11" fill="#8f4f1c" /><circle cx="20" cy="26" r="1.6" fill="#2c2540" /><circle cx="28" cy="26" r="1.6" fill="#2c2540" /><path d="M20 31q4 3 8 0" stroke="#2c2540" strokeWidth="1.8" fill="none" strokeLinecap="round" /><path d="M8 48c2-8 8-11 16-11s14 3 16 11z" fill="#2bb673" /></svg>
-        </span>
-        <span><b>{t('mamaName')}</b><small>{t('online')}</small></span>
-      </div>
-      <ol className="phone-chat">
-        {msgs.map((m, i) => (
-          <li key={`${taste}-${i}`} className={m.from} style={{ '--d': `${i * 0.7 + 0.2}s` } as React.CSSProperties}>
-            <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
-              <span lang={taste}>{m.text}</span>
-              {open === i && <small>{ui === 'en' ? m.en : m.fr}</small>}
-            </button>
-          </li>
-        ))}
-      </ol>
-      <div className="phone-input" aria-hidden="true">
-        <span>{taste === 'ln' ? 'Matondo mama…' : 'Asante mama…'}</span>
-        <i><svg viewBox="0 0 24 24"><path d="M4 12l15-7-5 15-2.5-6z" fill="#fff" /></svg></i>
-      </div>
-    </div>
-  )
-}
 
 export function MicDemo({ taste, word }: { taste: Taste; word: string }) {
   const t = useLanding()

@@ -128,26 +128,6 @@
 .lp-row-copy h2 { color: var(--ink); }
 .lp-row-copy p { font-size: 19px; font-weight: 650; color: var(--ink-2); }
 
-/* chat with mum */
-.phone-wrap { display: grid; justify-items: center; gap: 14px; width: min(320px, 100%); }
-.phone { width: 100%; border: 10px solid var(--ink); border-radius: 40px; background: var(--raffia); overflow: hidden; box-shadow: 10px 12px 0 var(--sky-tint); }
-.phone-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: var(--green-shade); color: #fff; }
-.phone-head b { display: block; font-size: 16px; }
-.phone-head small { display: block; font-size: 12px; font-weight: 700; opacity: 0.85; }
-.phone-avatar svg { display: block; width: 38px; height: 38px; }
-.phone-chat { list-style: none; margin: 0; padding: 18px 14px 14px; display: grid; gap: 10px; min-height: 236px; align-content: start; background-image: var(--kuba); background-size: 40px; background-blend-mode: luminosity; position: relative; }
-.phone-chat::before { content: ''; position: absolute; inset: 0; background: rgb(243 228 198 / 82%); }
-.phone-chat li { position: relative; display: flex; }
-.phone-chat li.me { justify-content: flex-end; }
-.phone-chat button { max-width: 84%; display: grid; gap: 4px; padding: 9px 13px; border-radius: 16px; text-align: left; font-weight: 750; font-size: 15px; line-height: 1.3; background: #fff; box-shadow: 0 2px 0 rgb(90 58 34 / 18%); }
-.phone-chat .mama button { border-top-left-radius: 4px; }
-.phone-chat .me button { background: #d6f5c3; border-top-right-radius: 4px; }
-.phone-chat small { font-size: 13px; font-weight: 700; color: var(--muted); }
-.phone-input { position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 10px 12px; background: var(--raffia); }
-.phone-input span { flex: 1; padding: 9px 14px; border-radius: 99px; background: #fff; color: var(--muted); font-weight: 700; font-size: 14px; }
-.phone-input i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--green-shade); }
-.phone-input svg { width: 18px; height: 18px; }
-.phone-hint { font-size: 14px; font-weight: 800; color: var(--muted); }
 
 /* speak */
 .mic-demo { position: relative; display: grid; justify-items: center; gap: 18px; width: min(380px, 100%); padding: 36px 24px 30px; border-radius: 50% 50% 32px 32px / 38% 38% 32px 32px; background: var(--sun-tint); }
@@ -176,7 +156,7 @@
 .streak-week li { display: grid; justify-items: center; gap: 4px; font-weight: 850; font-size: 13px; color: var(--muted); }
 .streak-week span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 2px solid #f3d9c0; color: #fff; font-weight: 900; }
 .streak-week li.on span { background: var(--orange); border-color: var(--orange); box-shadow: 0 3px 0 #d56d0d; }
-.streak-hint, .drum-hint, .phone-hint { letter-spacing: 0; }
+.streak-hint, .drum-hint { letter-spacing: 0; }
 .streak-hint, .drum-hint { font-weight: 800; font-size: 14px; color: var(--muted); }
 
 /* rumba */
@@ -221,9 +201,6 @@
   @keyframes lp-hop { from { opacity: 0; transform: translateY(18%); } }
   @keyframes lp-pop { from { opacity: 0; transform: scale(0.6); } }
 
-  .phone-chat li { opacity: 0; transform: translateY(10px) scale(0.96); }
-  .phone.seen .phone-chat li { animation: lp-msg 320ms var(--d) cubic-bezier(0.3, 1.4, 0.5, 1) forwards; }
-  @keyframes lp-msg { to { opacity: 1; transform: none; } }
 
   .mic-demo.listening .mic-bars i { opacity: 1; background: var(--red); animation: lp-bar 420ms calc(var(--i) * -70ms) ease-in-out infinite alternate; }
   @keyframes lp-bar { from { height: 10px; } to { height: 52px; } }
