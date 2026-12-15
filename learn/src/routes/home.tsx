@@ -7,6 +7,8 @@ import { actions, game } from '../game/store'
 import { useT } from '../i18n/useT'
 import { useLanguages } from '../hooks'
 import { useStartLink } from '../landing/useStart'
+import googlePlayEn from '../landing/badges/google-play-en.png'
+import googlePlayFr from '../landing/badges/google-play-fr.png'
 import appStoreEn from '../landing/badges/app-store-en.svg'
 import appStoreFr from '../landing/badges/app-store-fr.svg'
 import { MiniLesson } from '../landing/MiniLesson'
@@ -340,16 +342,25 @@ function Home() {
               <h2>{tr('Take Kapi with you', 'Emportez Kapi partout')}</h2>
               <p>
                 {tr(
-                  'CongoLingo began with a question. How can a child growing up far from Congo join in when Grandma calls? Practise a few words on your iPhone before the next call.',
-                  'CongoLingo est né d’une question. Comment un enfant qui grandit loin du Congo peut-il participer à la conversation quand mamie appelle ? Avant le prochain appel, révisez quelques mots sur iPhone.',
+                  'CongoLingo began with a question. How can a child growing up far from Congo join in when Grandma calls? Practise a few words on your iPhone or Android phone before the next call.',
+                  'CongoLingo est né d’une question. Comment un enfant qui grandit loin du Congo peut-il participer à la conversation quand mamie appelle ? Avant le prochain appel, révisez quelques mots sur iPhone ou Android.',
                 )}
               </p>
-              <a href="https://apps.apple.com/app/congolingo/id6836552772">
-                <img
-                  src={ui === 'fr' ? appStoreFr : appStoreEn}
-                  alt={tr('Download on the App Store', 'Télécharger dans l’App Store')}
-                />
-              </a>
+              <div className="fc-downloads">
+                <a href="https://apps.apple.com/app/congolingo/id6836552772">
+                  <img
+                    src={ui === 'fr' ? appStoreFr : appStoreEn}
+                    alt={tr('Download on the App Store', 'Télécharger dans l’App Store')}
+                  />
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.congolingo.loba">
+                  <img
+                    className={ui === 'fr' ? 'play-fr' : 'play-en'}
+                    src={ui === 'fr' ? googlePlayFr : googlePlayEn}
+                    alt={tr('Get it on Google Play', 'Disponible sur Google Play')}
+                  />
+                </a>
+              </div>
             </div>
           </div>
         </section>

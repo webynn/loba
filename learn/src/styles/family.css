@@ -1255,11 +1255,32 @@ html:has(.fc-modal[open]) {
 .family .fc-about p {
   margin: 0;
 }
-.family .fc-about a img {
-  margin: 0;
-}
-.family .fc-about a {
+.family .fc-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
   margin-top: 24px;
+  font-size: clamp(44px, 12vw, 52px);
+}
+.family .fc-downloads a {
+  height: 1em;
+  overflow: hidden;
+  border-radius: 0.16em;
+}
+.family .fc-downloads a img {
+  margin: 0;
+  width: auto;
+  height: 1em;
+  max-width: none;
+}
+/* Match the visible badge heights across Google's different locale padding. */
+.family .fc-downloads img.play-en {
+  height: 1.488em;
+  margin-inline: -0.244em;
+}
+.family .fc-downloads img.play-fr {
+  height: 1.302em;
 }
 .family .fc-footer {
   background: white;
@@ -1372,7 +1393,7 @@ html:has(.fc-modal[open]) {
   .family .fc-kapi {
     order: -1;
   }
-  .family .fc-about a {
+  .family .fc-downloads {
     margin-top: 20px;
   }
   .family .fc-footer .credits {
