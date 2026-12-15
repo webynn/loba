@@ -5,6 +5,10 @@ export function FamilyContact({ product }: { product?: string }) {
   const { ui } = useT()
   const tr = (en: string, fr: string) => (ui === 'fr' ? fr : en)
   const [status, set] = useState<'idle' | 'busy' | 'done' | 'error'>('idle')
+  const [invalid, setInvalid] = useState<Record<string, boolean>>({})
+  function validate(input: HTMLInputElement) {
+    if (product) setInvalid((previous) => ({ ...previous, [input.name]: !input.validity.valid }))
+  }
   const preview = import.meta.env.MODE === 'showcase'
   const title = product ? product : 'CongoLingo for schools'
   async function send(event: FormEvent<HTMLFormElement>) {
@@ -67,11 +71,47 @@ export function FamilyContact({ product }: { product?: string }) {
     <form onSubmit={send}>
       <label>
         {tr('Your name', 'Votre nom')}
-        <input name="name" required maxLength={80} autoComplete="name" pattern=".*\S.*" />
+        <input
+          name="name"
+          required
+          maxLength={80}
+          autoComplete="name"
+          pattern=".*\S.*"
+          onBlur={(e) => validate(e.currentTarget)}
+          onChange={(e) => {
+            if (invalid.name) validate(e.currentTarget)
+          }}
+          onInvalid={(e) => validate(e.currentTarget)}
+          aria-invalid={invalid.name}
+          aria-describedby={invalid.name ? 'ks-name-error' : undefined}
+        />
+        {invalid.name && (
+          <span role="alert" id="ks-name-error">
+            {tr('Enter your name.', 'Indiquez votre nom.')}
+          </span>
+        )}
       </label>
       <label>
         {tr('Your email', 'Votre e-mail')}
-        <input name="email" type="email" autoComplete="email" required maxLength={254} />
+        <input
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          maxLength={254}
+          onBlur={(e) => validate(e.currentTarget)}
+          onChange={(e) => {
+            if (invalid.email) validate(e.currentTarget)
+          }}
+          onInvalid={(e) => validate(e.currentTarget)}
+          aria-invalid={invalid.email}
+          aria-describedby={invalid.email ? 'ks-email-error' : undefined}
+        />
+        {invalid.email && (
+          <span role="alert" id="ks-email-error">
+            {tr('Enter an email like name@example.com.', 'Indiquez une adresse comme nom@example.com.')}
+          </span>
+        )}
       </label>
       {!product && (
         <label>

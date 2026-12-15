@@ -1,180 +1,270 @@
 .home.family.ks {
-  min-height: 100vh;
-  background: #fffefa;
-  color: #101930;
+  --text: #101930;
+  --text-muted: #39465e;
+  --bg: #fff;
+  --surface: #def3ff;
+  --line: #57677e;
+  --accent: #1442bc;
+  --danger: #9d174d;
+  --scrim: rgb(16 25 48 / 55%);
+  --xs: 0.25rem;
+  --sm: 0.5rem;
+  --md: 0.75rem;
+  --unit: 1rem;
+  --gap: 1.5rem;
+  --lg: 2rem;
+  --xl: 3rem;
+  --wide: 4rem;
+  --tap: 44px;
+  --corner: 4px;
+  --caption: 0.875rem;
+  --copy: 1rem;
+  --lead: 1.125rem;
+  --title: clamp(1.625rem, 3vw, 2.5rem);
+  --big: clamp(3rem, 5.25vw, 5.25rem);
+  --ease: 180ms ease-out;
+  background: var(--bg);
+  color: var(--text);
+  font: 500 var(--copy)/1.5 var(--font);
+  font-variant-numeric: tabular-nums;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.ks :is(a, button, select, input) {
+  color: inherit;
+  font: inherit;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  cursor: pointer;
+  transition: transform var(--ease);
+}
+.ks input:not([type='checkbox']) {
+  cursor: text;
+}
+.ks :is(a, button, select, input):focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--bg);
+}
+.ks :is(button, a):active {
+  opacity: 1;
+  transform: translateY(2px);
+}
+.ks :is(button, select):disabled {
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: wait;
+}
+.ks button:disabled:not(.ks-action, .fc-button) {
+  cursor: not-allowed;
+}
+.ks :is(strong, b, button, select, a, label) {
+  font-weight: 750;
 }
 .ks .ks-wrap {
-  width: min(90%, 1280px);
-  margin: auto;
+  width: min(91%, 1360px);
+  margin-inline: auto;
 }
-.ks .ks-row,
-.ks nav,
-.ks .ks-action,
-.ks .ks-tools > div,
-.ks-title label,
-.ks-bar button,
-.ks-saved,
-.ks-heart,
-.ks-add,
-.ks-close {
+.ks
+  :where(
+    .ks-row,
+    nav,
+    .ks-action,
+    .ks-bag,
+    .ks-heart,
+    .ks-add,
+    .ks-close,
+    .ks-saved,
+    .ks-reset,
+    .ks-title label div,
+    .ks-tools > div,
+    a
+  ) {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--sm);
 }
 .ks .ks-bar {
-  height: 80px;
-  gap: 24px;
-  font-weight: 750;
+  padding-block: var(--md);
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(0 -100vmax);
+}
+.ks .fc-logo {
+  font: 400 1.5rem/1 var(--display);
+  letter-spacing: -0.05em;
+  gap: 0;
+}
+.ks .fc-logo img {
+  object-fit: contain;
 }
 .ks nav {
   margin: auto;
-  gap: 32px;
+  gap: var(--lg);
 }
-.ks nav a:hover,
-.ks footer a:hover {
+.ks :is(nav a, footer a, .ks-bar button, .ks-saved, .ks-tools button, .ks-reset):hover,
+.ks [aria-current] {
   text-decoration: underline;
+  text-underline-offset: var(--xs);
 }
-.ks .ks-action {
-  display: inline-flex;
+.ks .ks-saved,
+.ks .ks-bag,
+.ks .ks-heart,
+.ks .ks-add,
+.ks .ks-close {
   justify-content: center;
-  color: white;
-  background: #101930;
-  border-radius: 12px;
-  padding: 15px 23px;
-  font: 750 17px/1.2 Figtree;
-  gap: 12px;
-}
-.ks .ks-action:hover,
-.ks .ks-add:hover {
-  background: #1543bc;
-  color: white;
-}
-.ks .ks-bar .ks-action {
-  padding: 12px 18px;
-  gap: 8px;
-  font-size: 16px;
 }
 .ks .ks-saved {
   position: relative;
 }
-.ks-saved i {
+.ks .ks-saved i {
   position: absolute;
-  right: -2px;
-  top: -3px;
-  background: #ec5045;
+  right: var(--xs);
+  top: var(--xs);
+  background: var(--danger);
   border-radius: 50%;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
 }
-.ks-hero {
-  background: #ffda7a;
+.ks .ks-saved:hover svg {
+  fill: var(--surface);
 }
-.ks-hero .ks-wrap {
+.ks .ks-hero {
+  background: var(--surface);
+}
+.ks .ks-hero .ks-wrap {
+  width: min(100%, 1440px);
   display: grid;
-  grid-template-columns: 45% 55%;
-  align-items: center;
-  position: relative;
-}
-.ks-hero img {
-  width: 100%;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    black 13%,
-    black 94%,
-    transparent
-  );
+  grid-template-columns: 42% 58%;
+  align-items: stretch;
 }
 .ks-hero .ks-wrap > div {
-  padding: 36px 0;
-  z-index: 1;
-}
-.ks small {
-  font: 850 14px/1.2 Figtree;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
+  align-self: center;
+  padding: var(--xl) 8% var(--xl) 11%;
 }
 .ks .ks-hero h1 {
-  font: 400 clamp(42px, 5.2vw, 80px)/1.05 Dela;
+  font: 400 var(--big)/1.05 var(--display);
   letter-spacing: -0.055em;
-  margin: 14px 0 20px;
+}
+.ks h1 span {
+  display: inline-block;
+  position: relative;
+}
+.ks h1 svg {
+  position: absolute;
+  width: 108%;
+  height: 24%;
+  left: -4%;
+  bottom: -17%;
+  color: var(--accent);
 }
 .ks .ks-hero p {
-  max-width: 425px;
-  font: 550 clamp(17px, 1.5vw, 21px)/1.4 Figtree;
-  margin: 0 0 26px;
+  max-width: 36ch;
+  margin: var(--lg) 0 var(--gap);
+}
+.ks .ks-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 0;
+}
+.ks .ks-action,
+.ks .fc-details .fc-button {
+  display: inline-flex;
+  justify-content: center;
+  gap: var(--unit);
+  padding: var(--md) var(--gap);
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: var(--corner);
+  font: 750 var(--lead)/1.4 var(--font);
+  box-shadow: none;
+}
+.ks .ks-action:hover:not(:disabled),
+.ks .fc-details .fc-button:hover:not(:disabled) {
+  background: var(--text);
 }
 .ks .ks-list {
-  padding: 50px 0;
+  scroll-margin-top: 5rem;
+  padding-block: var(--xl) var(--wide);
 }
-.ks h2 {
-  font: 400 clamp(27px, 3vw, 42px)/1.18 Dela;
+.ks h2,
+.ks h3 {
+  font: 400 var(--title)/1.15 var(--display);
   letter-spacing: -0.045em;
-  margin: 0;
+  text-wrap: balance;
 }
-.ks .ks-title {
+.ks .ks-title,
+.ks .ks-tools,
+.ks footer,
+.ks .ks-total {
   justify-content: space-between;
   flex-wrap: wrap;
+  gap: var(--unit);
 }
-.ks .ks-title label {
-  border: 1px solid #bcc3cb;
-  border-radius: 12px;
-  padding: 0 14px;
-  height: 46px;
-  background: white;
+.ks .ks-note {
+  color: var(--text-muted);
+  font-size: var(--copy);
+  margin-top: var(--sm);
+}
+.ks .ks-title label,
+.ks .ks-tools label {
+  display: grid;
+  gap: var(--xs);
+  font-size: var(--caption);
+}
+.ks .ks-title label div,
+.ks .ks-tools select,
+.ks .fc-details input:not([type='checkbox']) {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--corner);
+  padding-inline: var(--md);
+  font: 500 var(--copy)/1.5 var(--font);
 }
 .ks .ks-title input {
-  outline: 0;
-  border: 0;
-  box-shadow: none;
-  background: none;
+  width: 12rem;
+  max-width: 100%;
   padding: 0;
-  font: 550 16px Figtree;
-  width: 190px;
+  border: 0;
+  background: none;
 }
-.ks .ks-title label:focus-within {
-  outline: 2px solid;
+.ks input::placeholder {
+  color: var(--text-muted);
+}
+.ks .ks-title label div:focus-within,
+.ks select:hover,
+.ks .ks-title label div:hover {
+  outline: 2px solid var(--text);
 }
 .ks .ks-tools {
-  margin: 26px 0 14px;
-  flex-wrap: wrap;
+  align-items: flex-end;
+  margin: var(--gap) 0;
 }
 .ks .ks-tools > div {
   margin-right: auto;
+  gap: var(--gap);
   flex-wrap: wrap;
-  gap: 8px;
 }
-.ks .ks-tools :is(button, select) {
-  padding: 11px 16px;
-  background: #f1f1ed;
-  color: inherit;
-  border-radius: 24px;
-  font: 700 16px Figtree;
-  border: 0;
+.ks .ks-tools button {
+  padding: 0;
+  color: var(--text-muted);
 }
-.ks .ks-tools select {
-  border-radius: 9px;
-  background: white;
-  border: 1px solid #d2d6da;
-  padding: 10px;
-  cursor: pointer;
+.ks .ks-tools button[aria-pressed='true'] {
+  box-shadow: inset 0 -3px var(--text);
+  color: var(--text);
 }
-.ks .ks-tools button[aria-pressed="true"] {
-  background: #101930;
-  color: white;
+.ks .ks-reset {
+  margin-bottom: var(--unit);
 }
-.ks .ks-tools button:hover {
-  box-shadow: inset 0 0 0 1.5px #101930;
-}
-.ks .ks-note {
-  margin: 0 0 20px;
-  color: #465168;
-  font: 550 15px/1.4 Figtree;
-}
-.ks-grid {
+.ks .ks-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 38px 22px;
+  gap: var(--xl) var(--gap);
 }
 .ks article {
   position: relative;
@@ -183,257 +273,231 @@
   width: 100%;
   text-align: left;
   display: grid;
-  gap: 5px;
+  gap: var(--xs);
 }
-.ks .ks-product > span,
-.ks-sheet > span,
-.ks-line > span {
-  border-radius: 16px;
-  margin-bottom: 10px;
+.ks .ks-product > span {
+  margin-bottom: var(--sm);
 }
-.ks-product img {
-  transition: transform 0.35s;
+.ks .ks-product img {
+  transition: transform 280ms ease;
 }
-.ks-product:hover img {
-  transform: scale(1.023);
+.ks .ks-product:hover img {
+  transform: scale(1.018);
 }
-.ks-product em {
-  color: #535b6d;
-  font: 600 15px Figtree;
+.ks .ks-product strong {
+  font-size: var(--lead);
+  line-height: 1.2;
 }
-.ks-product strong {
-  font: 800 21px/1.1 Figtree;
-  letter-spacing: -0.5px;
+.ks .ks-product em {
+  font: 500 var(--copy)/1.45 var(--font);
+  color: var(--text-muted);
 }
-.ks-product :is(strong, b, em) {
-  padding-right: 44px;
+.ks .ks-product b {
+  padding-right: var(--xl);
+  line-height: var(--tap);
 }
-.ks-product b {
-  font: 650 17px Figtree;
-}
-.ks .ks-heart,
-.ks .ks-close,
-.ks article .ks-add {
-  position: absolute;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: white;
-  justify-content: center;
+.ks :is(.ks-heart, .ks-close, .ks-add) {
+  width: var(--tap);
+  height: var(--tap);
+  background: var(--bg);
+  border-radius: var(--corner);
 }
 .ks article .ks-heart,
-.ks-close {
+.ks .ks-close {
   position: absolute;
-  right: 12px;
-  top: 12px;
+  top: var(--sm);
+  right: var(--sm);
 }
-.ks article .ks-add {
+.ks .ks-add {
   position: absolute;
-  top: auto;
   bottom: 0;
   right: 0;
-  background: #ecf0f5;
+  background: var(--surface);
 }
-.ks .ks-heart[aria-pressed="true"] {
-  color: #d83151;
+.ks .ks-heart[aria-pressed='true'],
+.ks [role='alert'] {
+  color: var(--danger);
+}
+.ks :is(.ks-heart, .ks-close, .ks-add, .ks-line button):hover {
+  background: var(--text);
+  color: var(--bg);
+}
+.ks .ks-empty {
+  background: var(--surface);
+  padding: var(--xl);
+}
+.ks .ks-empty p,
+.ks .ks-sheet p {
+  margin: var(--md) 0 var(--gap);
 }
 .ks footer {
-  border-top: 1px solid #d7dce1;
-  padding: 32px 0;
-  font-weight: 700;
-  flex-wrap: wrap;
+  padding: var(--lg) 0;
 }
 .ks footer a:first-child {
   margin-right: auto;
-}
-.ks-empty {
-  padding: 40px;
-  text-align: center;
-}
-.ks-empty h3 {
-  margin-bottom: 20px;
 }
 body:has(.ks dialog[open]) {
   overflow: hidden;
 }
 .ks dialog {
   margin: auto 0 auto auto;
-  width: min(470px, 100%);
+  width: min(30rem, 100%);
   height: 100dvh;
   max-height: none;
   max-width: 100%;
-  background: #fffefa;
+  background: var(--bg);
   border: 0;
   padding: 0;
   color: inherit;
   overscroll-behavior: contain;
 }
 .ks dialog::backdrop {
-  background: #10193077;
+  background: var(--scrim);
 }
 .ks .ks-sheet {
-  padding: 32px 26px;
+  padding: var(--lg) var(--gap);
   min-height: 100%;
   position: relative;
 }
 .ks .ks-close {
   z-index: 2;
-  border: 1px solid #ddd;
 }
 .ks .ks-sheet > span {
-  margin: 34px 0 20px;
+  margin-block: var(--gap);
 }
 .ks .ks-sheet h2 {
-  font-size: 29px;
-  padding-right: 32px;
-  margin: 0 0 20px;
+  font-size: 1.75rem;
+  padding-right: var(--xl);
 }
-.ks .ks-sheet small {
-  display: block;
-  margin-bottom: 10px;
-}
-.ks .ks-sheet p {
-  font: 550 17px/1.45 Figtree;
-  margin: 12px 0 20px;
-}
-.ks .ks-sheet .ks-action {
+.ks .ks-sheet .ks-action,
+.ks .fc-details .fc-button,
+.ks .ks-back {
   width: 100%;
 }
 .ks .ks-sheet .ks-heart {
   flex-shrink: 0;
-  border: 1px solid;
+  background: var(--surface);
+  color: var(--text);
+}
+.ks .ks-sheet .ks-heart:hover {
+  background: var(--text);
+  color: var(--bg);
 }
 .ks .ks-line {
   display: grid;
-  grid-template-columns: 21% 1fr auto;
+  grid-template-columns: 20% 1fr auto;
   align-items: center;
-  gap: 12px;
-  padding: 16px 0;
-  border-bottom: 1px solid #ddd;
-}
-.ks .ks-line > span {
-  margin: 0;
-  border-radius: 8px;
+  gap: var(--md);
+  padding: var(--unit) 0;
 }
 .ks .ks-line .ks-row {
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--sm);
+  margin-top: var(--sm);
   flex-wrap: wrap;
 }
 .ks .ks-line button {
-  background: #eef1f5;
-  border-radius: 8px;
-  min-width: 34px;
-  height: 34px;
+  background: var(--surface);
+  border-radius: var(--corner);
 }
 .ks .ks-line button:last-child,
 .ks .ks-back {
-  background: none;
   text-decoration: underline;
-  font-size: 15px;
-}
-.ks .ks-total {
-  font: 750 18px Figtree;
-  justify-content: space-between;
-  margin-top: 24px;
 }
 .ks .ks-back {
-  width: 100%;
-  padding: 20px;
+  margin-top: var(--unit);
+}
+.ks .ks-back:hover {
+  background: var(--surface);
+}
+.ks .ks-total {
+  font: 750 var(--lead)/1.5 var(--font);
+  padding-top: var(--unit);
+  border-top: 1px solid var(--line);
 }
 .ks .fc-details {
   padding: 0;
 }
-@media (max-width: 950px) {
-  .ks-grid {
+.ks .fc-check {
+  cursor: pointer;
+}
+.ks .fc-details .fc-check input {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  accent-color: var(--text);
+}
+.ks .fc-details .fc-button:disabled {
+  background: var(--surface);
+  color: var(--text);
+}
+@media (max-width: 64rem) {
+  .ks .ks-hero .ks-wrap {
+    grid-template-columns: 45% 55%;
+  }
+  .ks-hero .ks-wrap > div {
+    padding: var(--lg) 8% var(--lg) 10%;
+  }
+  .ks .ks-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .ks .ks-tools > div {
+    width: 100%;
+  }
+  .ks .ks-tools {
+    justify-content: flex-start;
+  }
   .ks nav {
+    gap: var(--unit);
+  }
+}
+@media (max-width: 49rem) {
+  .ks .ks-wrap {
+    width: calc(100% - 2 * var(--unit));
+  }
+  .ks .ks-bar {
+    gap: 0;
+    padding-block: var(--sm);
+  }
+  .ks nav,
+  .ks .ks-bag span {
     display: none;
   }
   .ks .fc-logo {
     margin-right: auto;
-  }
-  .ks .ks-bar {
-    gap: 14px;
-  }
-  .ks .ks-hero h1 {
-    font-size: 5.6vw;
-  }
-}
-@media (max-width: 700px) {
-  .ks .ks-bar {
-    height: 65px;
-    gap: 12px;
-  }
-  .ks .fc-logo {
-    font-size: 17px;
-    letter-spacing: -0.9px;
+    font-size: clamp(1rem, 4.6vw, 1.375rem);
   }
   .ks .fc-logo span {
-    width: 29px;
-    height: 37px;
-    margin-right: 4px;
+    width: 2rem;
+    height: 2.5rem;
+    margin-right: var(--xs);
   }
   .ks .fc-logo img {
-    width: 34px;
-  }
-  .ks .ks-bar .ks-action {
-    padding: 10px;
-    gap: 6px;
-  }
-  .ks .ks-bar .ks-action span {
-    display: none;
-  }
-  .ks-hero .ks-wrap {
-    display: flex;
-    flex-direction: column;
     width: 100%;
+    height: 100%;
+  }
+  .ks .ks-hero .ks-wrap {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .ks .ks-hero img {
+    height: auto;
   }
   .ks-hero .ks-wrap > div {
-    padding: 30px 5% 0;
-    text-align: center;
+    padding: var(--gap) var(--unit);
+    width: 100%;
   }
   .ks .ks-hero h1 {
-    font-size: clamp(38px, 10vw, 52px);
-    margin: 10px 0;
+    font-size: clamp(2rem, 8.8vw, 3rem);
   }
   .ks .ks-hero p {
-    margin: 0 auto 16px;
-  }
-  .ks-hero img {
-    max-width: 450px;
-    margin-top: 0;
-    mask-image: linear-gradient(transparent, black 12%);
+    margin: var(--gap) 0 var(--unit);
+    font-size: var(--copy);
   }
   .ks .ks-list {
-    padding-top: 30px;
+    padding-top: var(--lg);
   }
-  .ks-grid {
+  .ks .ks-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px 12px;
-  }
-  .ks .ks-product strong {
-    font-size: 17px;
-  }
-  .ks-product :is(strong, em) {
-    padding: 0;
-  }
-  .ks-product b {
-    margin-top: 8px;
-    font-size: 15px;
-  }
-  .ks .ks-product em {
-    font-size: 13px;
-  }
-  .ks article .ks-heart,
-  .ks article .ks-add {
-    width: 35px;
-    height: 35px;
-  }
-  .ks article .ks-heart {
-    right: 7px;
-    top: 7px;
+    gap: var(--gap) var(--md);
   }
   .ks .ks-title label,
   .ks .ks-title input {
@@ -441,26 +505,130 @@ body:has(.ks dialog[open]) {
     min-width: 0;
   }
   .ks .ks-tools {
-    margin-top: 14px;
-  }
-  .ks .ks-tools :is(button, select) {
-    font-size: 14px;
-    padding: 10px 12px;
+    margin-block: var(--unit);
+    gap: var(--sm);
   }
   .ks .ks-tools > div {
-    gap: 5px;
+    gap: 0 var(--unit);
   }
-  .ks .ks-sheet {
-    padding: 28px 16px;
+  .ks .ks-tools label {
+    flex: 1;
+    min-width: 0;
+  }
+  .ks .ks-tools select {
+    width: 100%;
+    padding-inline: var(--sm);
+  }
+  .ks .ks-sheet,
+  .ks .ks-empty {
+    padding: var(--gap) var(--unit);
+  }
+  .ks article .ks-heart {
+    top: var(--xs);
+    right: var(--xs);
+  }
+  .ks .ks-product strong {
+    font-size: var(--copy);
+  }
+  .ks .ks-product em {
+    font-size: var(--caption);
   }
   .ks .ks-line {
-    font-size: 14px;
-    gap: 8px;
+    grid-template-columns: 20% 1fr;
   }
-  .ks .ks-product > span {
-    margin-bottom: 6px;
+  .ks .ks-line b {
+    grid-column: 2;
   }
-  .ks article .ks-add {
-    bottom: -6px;
+}
+@media (max-width: 22rem) {
+  .ks .fc-logo span {
+    display: none;
+  }
+  .ks .ks-grid {
+    grid-template-columns: 1fr;
+  }
+  .ks .ks-bar {
+    flex-wrap: wrap;
+  }
+  .ks .ks-tools label {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ks * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .ks .ks-product:hover img,
+  .ks :is(a, button):active {
+    transform: none;
+  }
+}
+
+.ks .ks-title label div,
+.ks .ks-tools > div {
+  display: flex;
+  align-items: center;
+}
+.ks .ks-title label div {
+  gap: var(--sm);
+}
+.ks .ks-title label {
+  max-width: 100%;
+}
+.ks .ks-title div {
+  min-width: 0;
+}
+.ks .ks-title input {
+  min-width: 0;
+}
+.ks .ks-tools button[aria-pressed='true']:focus-visible {
+  outline: 3px solid var(--text);
+}
+.ks .ks-product:hover strong {
+  text-decoration: underline;
+}
+.ks .ks-sheet .fc-details label {
+  font: 750 var(--copy)/1.5 var(--font);
+}
+.ks .ks-sheet .fc-details label span {
+  color: var(--danger);
+}
+.ks .ks-sheet .fc-details input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.ks .ks-sheet .fc-details .fc-check {
+  align-items: center;
+}
+.ks .ks-sheet .fc-details .fc-check input {
+  margin: 0;
+  transform: scale(0.6);
+}
+.ks .ks-sheet .fc-details .fc-check {
+  min-height: var(--tap);
+}
+.ks .ks-sheet .ks-close {
+  right: var(--md);
+}
+.ks .ks-hero h1 span {
+  white-space: nowrap;
+}
+.ks .ks-sheet .ks-line button:disabled {
+  opacity: 1;
+  color: var(--text-muted);
+  background: var(--bg);
+}
+@media (max-width: 49rem) {
+  .ks .ks-title label div {
+    width: 100%;
+  }
+  .ks .ks-bar .fc-logo {
+    white-space: nowrap;
+  }
+  .ks .ks-bar {
+    flex-wrap: wrap;
+  }
+  .ks .ks-tools > div {
+    gap: 0 var(--unit);
   }
 }

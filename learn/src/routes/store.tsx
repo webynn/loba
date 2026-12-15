@@ -6,7 +6,7 @@ import { FamilyContact } from '../landing/FamilyContact'
 import kapi from '../kapi/kapi-wave.webp'
 import products from '../../../data/shop.json'
 import { Photo } from '../shop/Photo'
-import hero from '../shop/hero.jpg'
+import hero from '../shop/storytime.webp'
 import '../styles/landing.css'
 import '../styles/family.css'
 import '../shop/shop.css'
@@ -77,7 +77,7 @@ function Shop() {
       ? 'verify'
       : query().has('cancel')
         ? 'bag'
-        : products.find((p) => p.id === query().get('item'))?.id || '',
+        : products.find((p) => p.id === query().get('item'))?.id || (query().has('item') ? 'missing' : ''),
   )
   const [mode, setMode] = useState('loading')
   const [countries, setCountries] = useState('')
@@ -145,6 +145,11 @@ function Shop() {
   }
   useEffect(() => {
     document.documentElement.lang = lang
+    const initial = document.title
+    document.title = t('CongoLingo shop | Books and gifts', 'Boutique CongoLingo | Livres et cadeaux')
+    return () => {
+      document.title = initial
+    }
   }, [lang])
   useEffect(() => {
     try {
@@ -220,6 +225,7 @@ function Shop() {
       {
         bag: t('Your bag', 'Votre panier'),
         review: t('Review your bag', 'Récapitulatif'),
+        missing: t('Gift not found', 'Article introuvable'),
         verify: t('Checking payment…', 'Vérification…'),
         success: t('Payment received', 'Paiement reçu'),
         unknown: t('Payment unconfirmed', 'Paiement à vérifier'),
@@ -230,7 +236,7 @@ function Shop() {
       <button
         className="ks-heart"
         aria-pressed={!!likes[id]}
-        aria-label={savedLabel + ' · ' + name}
+        aria-label={savedLabel + ', ' + name}
         onClick={() => toggle(id)}
       >
         <I name="heart" fill={!!likes[id]} />
@@ -241,7 +247,11 @@ function Shop() {
     return (
       <button
         className={full ? 'ks-action' : 'ks-add'}
-        aria-label={t('Add to bag', 'Ajouter au panier') + ' · ' + name}
+        aria-label={
+          ((bag[id] || 0) >= 10 ? t('View bag', 'Voir le panier') : t('Add to bag', 'Ajouter au panier')) +
+          ', ' +
+          name
+        }
         onClick={() => {
           if ((bag[id] || 0) < 10) change(id, 1)
           open('bag')
@@ -261,15 +271,20 @@ function Shop() {
       <header className="ks-row ks-wrap ks-bar">
         <Link to="/home" className="fc-logo">
           <span>
-            <img src={kapi} alt="" />
+            <img width="49" height="51" src={kapi} alt="" />
           </span>
-          Congo<b>Lingo</b>
+          CongoLingo
         </Link>
-        <nav>
+        <nav aria-label={t('Shop by age', 'Choisir par âge')}>
           {Object.entries(groups)
             .slice(1)
             .map(([id, label]) => (
-              <a key={id} href="#collection" onClick={() => reset(id)}>
+              <a
+                key={id}
+                aria-current={who === id ? 'true' : undefined}
+                href="#collection"
+                onClick={() => reset(id)}
+              >
                 {label}
               </a>
             ))}
@@ -282,6 +297,7 @@ function Shop() {
         </button>
         <a
           className="ks-saved"
+          aria-current={favorites ? 'true' : undefined}
           aria-label={savedLabel}
           href="#collection"
           onClick={() => {
@@ -292,7 +308,7 @@ function Shop() {
           <I name="heart" fill={favorites} />
           {Object.values(likes).some(Boolean) && <i />}
         </a>
-        <button className="ks-action" aria-label={bagLabel + ' ' + count} onClick={() => open('bag')}>
+        <button className="ks-bag" aria-label={bagLabel + ' ' + count} onClick={() => open('bag')}>
           <I name="bag" />
           <span>{bagLabel}</span> {count}
         </button>
@@ -301,44 +317,70 @@ function Shop() {
         <section className="ks-hero">
           <div className="ks-wrap">
             <div>
-              <small>{t('The CongoLingo shop', 'La boutique CongoLingo')}</small>
               <h1>
-                {t('Bring Kapi', 'Kapi arrive')}
-                <br />
-                {t('home.', 'chez vous.')}
+                Mbote,{' '}
+                <span>
+                  Kapi!
+                  <svg aria-hidden="true" viewBox="0 0 240 24" preserveAspectRatio="none">
+                    <path
+                      d="M4 17Q109 -3 235 10Q137 8 64 21"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
               </h1>
               <p>
                 {t(
-                  'Toys, books and everyday gifts that bring Lingala and Swahili into family life.',
-                  'Des jouets, livres et cadeaux pour vivre le lingala et le swahili en famille.',
+                  'Who will Kapi meet in the forest? Say hello in Lingala with every turn of the page.',
+                  'Qui Kapi croisera-t-il dans la forêt ? À chaque page, dites bonjour en lingala.',
                 )}
               </p>
-              <a href="#collection" className="ks-action" onClick={() => reset()}>
-                {t('Shop the collection', 'Voir la collection')}
-                <I name="arrow" />
-              </a>
+              <button className="ks-action" onClick={() => open('book')}>
+                {t('See the book', 'Découvrir le livre')} <I name="arrow" />
+              </button>
             </div>
             <img
+              width="1774"
+              height="887"
               src={hero}
               alt={t(
-                'Kapi with the Mbote tote, books and Jambo mug',
-                'Kapi avec le cabas Mbote, les livres et la tasse Jambo',
+                'Kapi reading Mbote, Kapi! with picture cards beside him',
+                'Kapi lit Mbote, Kapi ! à côté de ses cartes illustrées',
               )}
             />
           </div>
         </section>
         <section className="ks-wrap ks-list" id="collection">
           <div className="ks-row ks-title">
-            <h2>{favorites ? savedLabel : t('The collection', 'La collection')}</h2>
+            <div>
+              <h2>{favorites ? savedLabel : t('The Kapi shop', 'La boutique Kapi')}</h2>
+              <p className="ks-note">
+                {preview
+                  ? t(
+                      'Prices are estimates in USD. Request a launch reminder from your bag.',
+                      'Prix estimés en USD. Demandez un rappel depuis votre panier.',
+                    )
+                  : mode === 'test'
+                    ? t('Test checkout. No real payments', 'Mode test. Aucun paiement réel')
+                    : 'USD'}
+              </p>
+            </div>
             <label>
-              <I name="search" />
-              <input
-                type="search"
-                placeholder={t('Search the shop', 'Rechercher')}
-                aria-label={t('Search the shop', 'Rechercher')}
-                value={term}
-                onChange={(e) => search(e.target.value)}
-              />
+              <span>{t('Search', 'Recherche')}</span>
+              <div>
+                <I name="search" />
+                <input
+                  type="search"
+                  placeholder={t('Book, mug…', 'Livre, tasse…')}
+                  aria-label={t('Search the shop', 'Rechercher')}
+                  value={term}
+                  onChange={(e) => search(e.target.value)}
+                />
+              </div>
             </label>
           </div>
           <div className="ks-row ks-tools">
@@ -349,40 +391,41 @@ function Shop() {
                   aria-pressed={category === id}
                   onClick={() => {
                     cat(id)
-                    if (id === 'all') reset()
+                    if (id === 'all' && favorites) reset()
                   }}
                 >
                   {label}
                 </button>
               ))}
             </div>
-            <select
-              aria-label={t('Audience', 'Public')}
-              value={who}
-              onChange={(e) => audience(e.target.value)}
-            >
-              {Object.entries(groups).map(([id, label]) => (
-                <option value={id} key={id}>
-                  {label}
-                </option>
-              ))}
-            </select>
-            <select aria-label={t('Sort', 'Trier')} value={sort} onChange={(e) => order(e.target.value)}>
-              <option value="">{t('Featured', 'Sélection')}</option>
-              <option value="asc">{t('Price ↑', 'Prix ↑')}</option>
-              <option value="desc">{t('Price ↓', 'Prix ↓')}</option>
-            </select>
+            <label>
+              {t('For', 'Pour')}
+              <select
+                aria-label={t('Audience', 'Public')}
+                value={who}
+                onChange={(e) => audience(e.target.value)}
+              >
+                {Object.entries(groups).map(([id, label]) => (
+                  <option value={id} key={id}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {t('Sort by', 'Trier par')}
+              <select aria-label={t('Sort', 'Trier')} value={sort} onChange={(e) => order(e.target.value)}>
+                <option value="">{t('Featured', 'Sélection')}</option>
+                <option value="asc">{t('Price ↑', 'Prix ↑')}</option>
+                <option value="desc">{t('Price ↓', 'Prix ↓')}</option>
+              </select>
+            </label>
           </div>
-          <p className="ks-note">
-            {preview
-              ? t(
-                  'Collection preview · Estimated prices in USD. Join the launch list from your bag.',
-                  'Aperçu · Prix estimés en USD. Inscrivez-vous au lancement depuis votre panier.',
-                )
-              : mode === 'test'
-                ? t('Test checkout · No real payments', 'Mode test · Aucun paiement réel')
-                : 'USD'}
-          </p>
+          {(who !== 'all' || category !== 'all' || term || favorites) && (
+            <button className="ks-reset" onClick={() => reset()}>
+              {t('Clear filters', 'Effacer les filtres')} <I name="close" />
+            </button>
+          )}
           <div className="ks-grid">
             {list.map((p) => {
               const [name, kind] = p[lang]
@@ -390,8 +433,8 @@ function Shop() {
                 <article key={p.id}>
                   <button className="ks-product" onClick={() => open(p.id)}>
                     <Photo tile={p.tile} />
-                    <em>{kind}</em>
                     <strong>{name}</strong>
+                    <em>{kind}</em>
                     <b>{money(p.price)}</b>
                   </button>
                   {like(p.id, name!)}
@@ -404,9 +447,20 @@ function Shop() {
             <div className="ks-empty">
               <h3>
                 {favorites
-                  ? t('No favourites here yet.', 'Aucun favori ici.')
+                  ? t('No favourites in this selection.', 'Aucun favori dans cette sélection.')
                   : t('No matching products.', 'Aucun résultat.')}
               </h3>
+              <p>
+                {favorites
+                  ? t(
+                      'Use the heart to save a gift for later.',
+                      'Utilisez le cœur pour garder une idée de cadeau.',
+                    )
+                  : t(
+                      'Try another word or clear your filters.',
+                      'Essayez un autre mot ou effacez les filtres.',
+                    )}
+              </p>
               <button className="ks-action" onClick={() => reset()}>
                 {categories.all}
               </button>
@@ -435,17 +489,32 @@ function Shop() {
             {item && (
               <>
                 <Photo tile={item.tile} />
-                <small>
-                  {item[lang][1]} · {groups[item.audience]}
-                </small>
               </>
             )}
             <h2>{title}</h2>
+            {panel === 'missing' && (
+              <>
+                <p>
+                  {t(
+                    'This link doesn’t match a gift in the current collection.',
+                    'Cet article ne figure pas dans la collection actuelle.',
+                  )}
+                </p>
+                <button className="ks-action" onClick={close}>
+                  {browse}
+                </button>
+              </>
+            )}
+            {item && (
+              <p>
+                {item[lang][1]}, {groups[item.audience]}
+              </p>
+            )}
             {item && (
               <>
                 <p>
                   {money(item.price)}
-                  {lang === 'en' ? ' USD' : ''} {preview ? t('· Estimated', '· Estimation') : ''}
+                  {lang === 'en' ? ' USD' : ''} {preview ? t('(estimated)', '(estimation)') : ''}
                 </p>
                 <p>{item[lang][2]}</p>
                 <div className="ks-row">
@@ -457,7 +526,12 @@ function Shop() {
             {(panel === 'bag' || panel === 'review') && (
               <>
                 {!count ? (
-                  <p>{t('Your bag is empty.', 'Votre panier est vide.')}</p>
+                  <p>
+                    {t(
+                      'Your bag is empty. Use the plus sign to add a gift.',
+                      'Votre panier est vide. Utilisez le signe plus pour ajouter un cadeau.',
+                    )}
+                  </p>
                 ) : (
                   <>
                     {rows.map((p) => (
@@ -518,7 +592,7 @@ function Shop() {
                         onClick={() => open('review')}
                       >
                         {preview
-                          ? t('Join the launch list', 'Me prévenir à la sortie')
+                          ? t('Request a launch reminder', 'Demander un rappel')
                           : t('Review order', 'Vérifier la commande')}
                         <I name="arrow" />
                       </button>
@@ -549,7 +623,7 @@ function Shop() {
             {panel === 'success' && (
               <p>
                 {money(paid)}
-                {lang === 'en' ? ' USD' : ''} · {t('Thank you!', 'Merci !')}
+                {lang === 'en' ? ' USD' : ''}, {t('Thank you!', 'Merci !')}
               </p>
             )}
             {panel === 'unknown' && (

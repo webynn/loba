@@ -1,5 +1,5 @@
-import goods from './goods.jpg'
-import play from './play.jpg'
+import goods from './goods.webp'
+import play from './play.webp'
 export function Photo({ tile }: { tile: number }) {
   return (
     <span
@@ -13,6 +13,8 @@ export function Photo({ tile }: { tile: number }) {
       }}
     >
       <img
+        width="1254"
+        height="1254"
         src={tile < 4 ? goods : play}
         alt=""
         style={{
