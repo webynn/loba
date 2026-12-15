@@ -3,7 +3,10 @@ import { useMemo, useState } from 'react'
 import { sfx } from '../audio/sfx'
 import { Art } from '../components/Art'
 import { confetti } from '../components/fx'
-import { Loba } from '../components/Loba'
+import think from './family/kapi-0.webp'
+import dance from './family/kapi-3.webp'
+import happy from '../kapi/kapi-wave.webp'
+import sad from '../kapi/kapi-crouch.webp'
 import { LangBadge } from '../components/Stats'
 import { useCurriculum, useLanguages } from '../hooks'
 import { useT } from '../i18n/useT'
@@ -92,7 +95,7 @@ export function MiniLesson({ taste, setTaste }: { taste: Taste; setTaste: (t: Ta
 
       {phase === 'done' ? (
         <div className="ml-done">
-          <Loba mood="dance" />
+          <img className="loba loba-dance" src={dance} alt="" />
           <h3>{t('doneTitle')}</h3>
           <p>{t('doneText')}</p>
           <div className="ml-score">
@@ -112,7 +115,7 @@ export function MiniLesson({ taste, setTaste }: { taste: Taste; setTaste: (t: Ta
             {q.kind !== 'pairs' && (
               <>
                 <div className="speech">
-                  <Loba mood={phase === 'wrong' ? 'sad' : phase === 'right' ? 'happy' : 'think'} />
+                  <img className="loba" src={phase === 'wrong' ? sad : phase === 'right' ? happy : think} alt="" />
                   <p className="bubble"><span className="prompt-text" lang={q.kind === 'meaning' ? taste : ui}>{q.kind === 'say' ? `« ${q.prompt} »` : q.prompt}</span></p>
                 </div>
                 <div className="choices" role="group">

@@ -1,0 +1,70 @@
+.family.onb .speech .loba {
+  width: clamp(90px, 15vw, 132px);
+  height: auto;
+}
+.family.onb .speech .bubble {
+  font: 400 clamp(1.1rem, 2.4vw, 1.45rem)/1.25 var(--display);
+  letter-spacing: -0.03em;
+}
+.family.onb .option-card .right {
+  color: var(--ink);
+  font: 750 1rem var(--font);
+}
+.family .segmented button {
+  min-height: 38px;
+}
+.family .segmented button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+  box-shadow: none;
+}
+.family.acct {
+  background: var(--sky-print);
+}
+.family.acct .lp-head {
+  background: white;
+  box-shadow: none;
+  border: none;
+}
+.family .acct-art img {
+  width: min(100%, 460px);
+  height: auto;
+}
+.family.acct .acct-card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: none;
+}
+.family .acct-card h1 {
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+.family .brand-word {
+  font: 400 1.2rem/1.2 var(--display);
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+.family.acct .acct-main { padding-block: 28px; }
+.family.acct .acct-card { min-width: 0; }
+.family.acct .auth-terms { font-size: .85rem; }
+.family.acct .auth a:not(.btn) { color: var(--accent); text-decoration: underline; }
+.family.acct .auth-reveal:active { transform: translateY(-50%); }
+.family.acct .auth-field input { min-width: 0; font: 500 1rem var(--font); }
+.family.acct .auth, .family.acct .auth-field { grid-template-columns: minmax(0, 1fr); }
+.family.onb .lesson-foot { border: 0; background: var(--wash); }
+.family.onb .option-card h3 { font: 800 1.1rem var(--font); }
+.family.onb .option-card .body { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 800px) {
+  .family.acct .acct-card { padding: 20px; }
+  .family.acct .acct-main { width: min(100%, 500px); padding: 12px 14px 28px; }
+  .family.acct .acct-art img { width: clamp(78px, 15dvh, 136px); }
+  .family.acct .lp-head-inner { min-height: 62px; padding-inline: 14px; }
+  .family.acct .auth { gap: 10px; }
+  .family.acct .acct-card > p { font-size: 1rem; }
+  .family.acct .btn { white-space: normal; }
+  .family.onb .onb-head, .family.onb .onb-body { padding-inline: 14px; }
+}
+@media (max-width: 380px) {
+  .family.acct .brand-word { font-size: 1rem; }
+  .family .segmented button { padding-inline: 8px; }
+}

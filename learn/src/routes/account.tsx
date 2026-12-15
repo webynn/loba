@@ -1,3 +1,7 @@
+import '../styles/landing.css'
+import '../styles/family.css'
+import '../styles/family-account.css'
+import call from '../landing/family/print-0.webp'
 import { createFileRoute, Link, redirect, useNavigate } from '@tanstack/react-router'
 import { googleError } from '../account/GoogleSignIn'
 import { meQuery } from '../account/api'
@@ -5,10 +9,6 @@ import { AuthForm, type AuthMode } from '../account/AuthForm'
 import { Loba } from '../components/Loba'
 import { actions, game } from '../game/store'
 import { useT } from '../i18n/useT'
-import { HeroScene } from '../landing/HeroScene'
-import { useLanding } from '../landing/useLanding'
-import { useGreetings } from '../landing/useStart'
-import '../styles/landing.css'
 
 /** Sign up or sign in — the first step before any learning. Styled like the landing page. */
 export const Route = createFileRoute('/account')({
@@ -22,15 +22,13 @@ export const Route = createFileRoute('/account')({
 
 function AccountPage() {
   const { t, ui } = useT()
-  const l = useLanding()
   const navigate = useNavigate()
-  const greetings = useGreetings()
   const { mode, authError } = Route.useSearch()
   const onboarded = game.get().onboarded
   const login = mode === 'login'
 
   return (
-    <div className="home acct">
+    <div className="home family acct">
       <header className="lp-head scrolled">
         <div className="lp-wrap lp-head-inner">
           <Link to="/home" className="lp-brand" aria-label="CongoLingo">
@@ -47,7 +45,7 @@ function AccountPage() {
 
       <main className="lp-wrap acct-main">
         <div className="acct-art">
-          <HeroScene hint={l('tapLoba')} greetings={greetings} />
+          <img src={call} alt="" width="627" height="627"/>
         </div>
         <section className="acct-card" aria-labelledby="acct-title">
           <h1 id="acct-title">{login ? t('loginTitle') : t('accountTitle')}</h1>
@@ -60,7 +58,7 @@ function AccountPage() {
           />
         </section>
       </main>
-      <div className="acct-band" aria-hidden="true" />
+
     </div>
   )
 }

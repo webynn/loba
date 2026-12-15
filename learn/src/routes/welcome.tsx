@@ -1,4 +1,8 @@
-import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
+import goalKapi from '../landing/family/kapi-0.webp'
+import '../styles/landing.css'
+import '../styles/family.css'
+import '../styles/family-account.css'
+import { createFileRoute, Link, redirect, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { requireAccount } from '../account/guard'
 import { Art } from '../components/Art'
@@ -44,9 +48,9 @@ function Welcome() {
   }
 
   return (
-    <div className="onb">
+    <div className="home family onb">
       <div className="onb-head">
-        {step === 'lang' ? <span /> : (
+        {step === 'lang' ? <Link className="icon-btn" aria-label={t('backHome')} to="/home">←</Link> : (
           <button className="icon-btn" onClick={() => setStep('lang')} aria-label="←">
             <span style={{ fontSize: 26, fontWeight: 900 }}>←</span>
           </button>
@@ -84,7 +88,7 @@ function Welcome() {
 
         {step === 'goal' && (
           <>
-            <div className="speech"><Loba mood="think" /><p className="bubble">{t('chooseGoal')}</p></div>
+            <div className="speech"><img className="loba" src={goalKapi} alt="" /><p className="bubble">{t('chooseGoal')}</p></div>
             <div className="stack">
               {GOAL_OPTIONS.map(([xp, label, minutes]) => (
                 <button key={xp} className="option-card" aria-pressed={goal === xp} onClick={() => setGoal(xp)}>
