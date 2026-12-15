@@ -20,6 +20,7 @@
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "2.82.0",
     "google-auth-library": "^11.3.4",
+    "libphonenumber-js": "1.13.18",
     "lottie-web": "5.13.0",
     "pg": "8.16.3"
   }

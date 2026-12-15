@@ -31,6 +31,7 @@ function validate(field) {
       : fr
         ? 'Remplis ce champ.'
         : 'Please fill in this field.';
+  if (!valid && field.type === 'tel' && field.validity.customError) error.textContent = field.validationMessage;
   field.setAttribute('aria-invalid', String(!valid));
 }
 if (communityForm) {
@@ -42,6 +43,7 @@ if (communityForm) {
     if (field.name === 'details') field.setAttribute('aria-details', 'details-hint');
     field.setAttribute('aria-describedby', field.name === 'details' ? 'details-hint ' + error.id : error.id);
     function check() {
+      if (field.type === 'tel') return;
       field.setCustomValidity(
         field.value && !field.value.trim()
           ? document.documentElement.lang === 'fr'

@@ -160,6 +160,19 @@ form {
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
+.phone-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  min-width: 0;
+}
+.phone-pair > label, .phone-pair select {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+@media (max-width: 540px) {
+  .phone-pair { grid-template-columns: minmax(0, 1fr); }
+}
 fieldset {
   border: none;
   min-width: 0;

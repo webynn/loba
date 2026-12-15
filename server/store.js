@@ -89,11 +89,16 @@ export class Store {
     const result = await this.pool.query('UPDATE tester_feedback SET status=$2 WHERE id=$1',[id,status]);
     if (!result.rowCount) throw fail(404,'Feedback not found.');
   }
-  async joinTesters(name, email, platform) {
-    await this.pool.query('INSERT INTO beta_testers(id,name,email,platform) VALUES($1,$2,$3,$4) ON CONFLICT(email,platform) DO NOTHING', [randomUUID(),name,email,platform]);
+  async joinTesters(name, email, platform, phone) {
+    // Allow legacy testers to opt in once. Public submissions cannot replace a saved number.
+    await this.pool.query(`INSERT INTO beta_testers(id,name,email,platform,phone,channel_consent_at)
+      VALUES($1,$2,$3,$4,$5,now())
+      ON CONFLICT(email,platform) DO UPDATE SET phone=excluded.phone,channel_consent_at=excluded.channel_consent_at
+      WHERE beta_testers.phone IS NULL AND beta_testers.channel_consent_at IS NULL`,
+      [randomUUID(),name,email,platform,phone]);
   }
   async testers() {
-    return (await this.pool.query('SELECT name,email,platform,created_at FROM beta_testers ORDER BY created_at DESC')).rows;
+    return (await this.pool.query('SELECT name,email,platform,phone,channel_consent_at,created_at FROM beta_testers ORDER BY created_at DESC')).rows;
   }
   async healthy() { await this.pool.query('SELECT 1'); }
   async loginAllowed(key) {

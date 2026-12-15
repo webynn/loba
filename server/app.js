@@ -1,3 +1,5 @@
+import * as phoneLib from 'libphonenumber-js/min';
+import {testerNumber} from '../testers/number.js';
 import {shopConfig,shopCheckout} from './shop.js';
 import {release,register,overview,broadcast} from './updates.js';
 import { league } from './league.js';
@@ -139,7 +141,9 @@ export function createApp(store, {origin, production = false, speech = speechLab
         const name = typeof input?.name === 'string' ? input.name.trim() : '';
         const email = typeof input?.email === 'string' ? input.email.trim().toLowerCase() : '';
         if (!name || name.length > 80 || /[<>\x00-\x1f]/.test(name) || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !['ios','android'].includes(input?.platform) || input?.consent !== true) throw fail(400, 'Please enter your name, a valid email, your platform and consent.');
-        await store.joinTesters(name, email, input.platform);
+        const phone = testerNumber(phoneLib, input.country, input.phone);
+        if (!phone || input.channelConsent !== true) throw fail(400, 'Check your mobile number and testing channel consent.');
+        await store.joinTesters(name, email, input.platform, phone);
         return json(200, {ok:true});
       }
       if (method === 'GET' && path === '/health') { await store.healthy(); return json(200, {status:'ok'}); }
@@ -543,6 +547,8 @@ export function createApp(store, {origin, production = false, speech = speechLab
       }
       if (path === '/learn' || path.startsWith('/learn/')) return await serveLearn(res, path, method, learnDir);
       const files = {
+        '/testers/phone.js':'../node_modules/libphonenumber-js/bundle/libphonenumber-min.js',
+        '/testers/number.js':'../testers/number.js',
         '/community/forms.js':'../community/forms.js',
         '/community/dela.woff2':'../learn/src/landing/family/dela-gothic-one-latin-400-normal.woff2',
         '/community/figtree.woff2':'../learn/src/landing/family/figtree-latin-wght-normal.woff2',

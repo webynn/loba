@@ -114,6 +114,10 @@ CREATE TABLE IF NOT EXISTS beta_testers (
  UNIQUE(email,platform)
 );
 
+ALTER TABLE beta_testers
+ ADD COLUMN IF NOT EXISTS phone text,
+ ADD COLUMN IF NOT EXISTS channel_consent_at timestamptz;
+
 -- Background songs are separate from short lesson recordings (and their cleanup).
 CREATE TABLE IF NOT EXISTS studio_music (
  id uuid PRIMARY KEY, title text NOT NULL, credit text NOT NULL DEFAULT '',

@@ -313,12 +313,17 @@ test('editors see every learner and a safe summary of their progress',async()=>{
 test('tester signups validate consent and platform and keep the roster private', async () => {
   const {store, app, headers} = authenticated();
   const rows = [];
-  store.joinTesters = async (name,email,platform) => { rows.push({name,email,platform}); };
+  store.joinTesters = async (name,email,platform,phone) => { rows.push({name,email,platform,phone}); };
   store.testers = async () => rows;
-  const request = {url:'/api/testers',method:'POST',headers:{origin},data:{name:' Tester ',email:' TEST@example.com ',platform:'ios',consent:true}};
+  const request = {url:'/api/testers',method:'POST',headers:{origin},data:{name:' Tester ',email:' TEST@example.com ',platform:'ios',consent:true,country:'CD',phone:'081 234 56 78',channelConsent:true}};
   assert.equal((await invoke(app,request)).status,200);
-  assert.deepEqual(rows,[{name:'Tester',email:'test@example.com',platform:'ios'}]);
-  for (const override of [{consent:false},{platform:'other'},{email:'bad'},{name:''}]) {
+  assert.deepEqual(rows,[{name:'Tester',email:'test@example.com',platform:'ios',phone:'+243812345678'}]);
+  for (const [country,phone,normalized] of [['US','(202) 555-0123','+12025550123'],['FR','06 12 34 56 78','+33612345678'],['CA','+1 416 555 0123','+14165550123']]) {
+    assert.equal((await invoke(app,{...request,data:{...request.data,platform:'android',country,phone}})).status,200);
+    assert.equal(rows.at(-1).phone,normalized);
+  }
+  for (const override of [{phone:''},{country:'XX'},{phone:'123'},{phone:'+12025550123'},{phone:'0812345678 ext 12'},
+    {channelConsent:undefined},{channelConsent:false},{consent:false},{platform:'other'},{email:'bad'},{name:''}]) {
     assert.equal((await invoke(app,{...request,data:{...request.data,...override}})).status,400);
   }
   assert.equal((await invoke(app,{...request,headers:{origin:'https://other.example'}})).status,403);

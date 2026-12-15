@@ -635,7 +635,7 @@ async function loadTesters() {
   $('testers-list').textContent = 'Loading…';
   try {
     const {testers} = await api('/api/admin/testers');
-    $('testers-list').innerHTML = testers.length ? '<table class="table"><thead><tr><th>Name</th><th>Store email</th><th>Platform</th><th>Joined</th></tr></thead><tbody>' + testers.map(row => '<tr><td>' + esc(row.name) + '</td><td>' + esc(row.email) + '</td><td>' + esc(row.platform === 'ios' ? 'iOS · TestFlight' : 'Android · Google Play') + '</td><td>' + date(row.created_at) + '</td></tr>').join('') + '</tbody></table>' : '<p class="empty">No signups yet / Aucune inscription.</p>';
+    $('testers-list').innerHTML = testers.length ? '<table class="table"><thead><tr><th>Name</th><th>Store email</th><th>' + (StudioI18n.locale === 'fr' ? 'Portable' : 'Mobile') + '</th><th>' + (StudioI18n.locale === 'fr' ? 'Accord pour le canal' : 'Channel consent') + '</th><th>Platform</th><th>Joined</th></tr></thead><tbody>' + testers.map(row => '<tr><td>' + esc(row.name) + '</td><td>' + esc(row.email) + '</td><td>' + esc(row.phone || '—') + '</td><td>' + (row.channel_consent_at ? date(row.channel_consent_at) : '—') + '</td><td>' + esc(row.platform === 'ios' ? 'iOS · TestFlight' : 'Android · Google Play') + '</td><td>' + date(row.created_at) + '</td></tr>').join('') + '</tbody></table>' : '<p class="empty">No signups yet / Aucune inscription.</p>';
   } catch (error) { $('testers-list').textContent = error.message; }
 }
 
