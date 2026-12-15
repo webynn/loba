@@ -9,7 +9,7 @@ const env = {
   SHOP_STRIPE_KEY: 'sk_test_demo',
 }
 const config = shopConfig(env)
-const line = { id: 'book', quantity: 2, price: 1499 }
+const line = { id: 'book', quantity: 2, price: 749 }
 const origin = 'https://congolingo.com'
 test('shop defaults to preview and rejects incomplete or mixed configuration', async () => {
   for (const e of [
@@ -43,7 +43,7 @@ test('hosted checkout uses server pricing, localised name, shipping and tax', as
     config,
     async (_, opts) => {
       const b = opts.body
-      assert.equal(b.get('line_items[0][price_data][unit_amount]'), '1499')
+      assert.equal(b.get('line_items[0][price_data][unit_amount]'), '749')
       assert.equal(b.get('line_items[0][quantity]'), '2')
       assert.equal(b.get('line_items[0][price_data][product_data][name]'), 'Mbote, Kapi !')
       assert.equal(b.get('shipping_address_collection[allowed_countries][1]'), 'CA')
@@ -60,12 +60,12 @@ test('receipt requires a completed paid shop session and omits customer data', a
       Response.json({
         payment_status,
         status: 'complete',
-        amount_total: 2998,
+        amount_total: 1498,
         metadata: { store, cart: '[["book",2]]' },
         customer_email: 'test@example.com',
       }),
     )
   await assert.rejects(lookup('unpaid', 'congolingo'), { status: 409 })
   await assert.rejects(lookup('paid', 'other'), { status: 409 })
-  assert.deepEqual(await lookup('paid', 'congolingo'), { total: 2998, items: [['book', 2]] })
+  assert.deepEqual(await lookup('paid', 'congolingo'), { total: 1498, items: [['book', 2]] })
 })
