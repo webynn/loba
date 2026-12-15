@@ -94,7 +94,7 @@ export function Flyers({ fr, practice }: { fr: boolean; practice: (lang: string)
           <p>{line}</p>
           <div>{caption}</div>
           <a
-            href={'#' + id}
+            href={id === 'shop' ? '/learn/store' : '#' + id}
             className="fc-button"
             onClick={() => {
               if (lang) practice(lang)

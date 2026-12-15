@@ -18,9 +18,8 @@ import app from '../landing/family/kapi-2.webp'
 import teacher from '../landing/family/kapi-1.webp'
 import { CROCODILE_AND_HEN } from '../story/tale'
 import { Flyers } from '../landing/Flyers'
-import book from '../landing/family/shop-0.webp'
-import cards from '../landing/family/shop-1.webp'
-import gift from '../landing/family/shop-2.webp'
+import { Photo } from '../shop/Photo'
+import catalog from '../../../data/shop.json'
 import kapi from '../kapi/kapi-wave.webp'
 
 import '../styles/landing.css'
@@ -95,7 +94,7 @@ function Home() {
   const { ui } = useT()
   const tr = (en: string, fr: string) => (ui === 'fr' ? fr : en)
   const [menu, setMenu] = useState(false)
-  const [open, setOpen] = useState<number | 'schools' | null>(null)
+  const [open, setOpen] = useState<'schools' | null>(null)
   const [tab, setTab] = useState(0)
   const me = useQuery(meQuery).data
   const onboarded = useSelector(game, (s) => s.onboarded)
@@ -110,39 +109,7 @@ function Home() {
     ['schools', tr('For schools', 'Écoles')],
     ['about', tr('Get the app', 'L’appli')],
   ]
-  const products = [
-    {
-      name: 'Mbote, Kapi!',
-      kind: tr('Illustrated board book', 'Livre cartonné illustré'),
-      price: '14.99',
-      image: book,
-      description: tr(
-        'Follow Kapi through the forest and say hello to the animals in Lingala. Point to each picture and practise the greeting together.',
-        'Suis Kapi dans la forêt et dis bonjour aux animaux en lingala. Montrez chaque image et répétez la salutation ensemble.',
-      ),
-    },
-    {
-      name: tr('My first Lingala words', 'Mes premiers mots en lingala'),
-      kind: tr('Picture flashcards', 'Cartes illustrées'),
-      price: '19.99',
-      image: cards,
-      description: tr(
-        'Turn a few spare minutes into a guessing game. Pick a card, name the picture in Lingala, then look for the same thing around you.',
-        'Transformez quelques minutes en devinettes. Piochez une carte, nommez son image en lingala, puis retrouvez cet objet autour de vous.',
-      ),
-    },
-    {
-      name: tr('Kapi Discovery Box', 'Coffret découverte Kapi'),
-      kind: tr('Plush, book & activity set', 'Peluche, livre et activités'),
-      price: '79.99',
-      image: gift,
-      description: tr(
-        'A little piece of Congo to unwrap. Meet a cuddly Kapi, share a story and practise new words through family activities.',
-        'Un petit bout du Congo à déballer. Adoptez Kapi en peluche, lisez une histoire et pratiquez de nouveaux mots en famille.',
-      ),
-    },
-  ]
-  const selected = typeof open === 'number' ? products[open] : undefined
+  const products = catalog.filter((p) => ['book', 'cards', 'gift'].includes(p.id))
   const schools = tr('CongoLingo for schools', 'CongoLingo pour les écoles')
   const tabs = [
     tr('First words', 'Premiers mots'),
@@ -183,7 +150,7 @@ function Home() {
             aria-label={tr('Main menu', 'Menu principal')}
           >
             {nav.map(([id, label]) => (
-              <a href={'#' + id} key={id} onClick={closeMenu}>
+              <a href={id === 'shop' ? '/learn/store' : '#' + id} key={id} onClick={closeMenu}>
                 {label}
               </a>
             ))}
@@ -315,25 +282,24 @@ function Home() {
         <section className="fc-wrap fc-shop" id="shop">
           <h2>{tr('The Kapi collection', 'La collection Kapi')}</h2>
           <p>
-            {tr(
-              'Coming soon. Pick a favourite to hear when it’s ready.',
-              'Bientôt en boutique. Choisissez votre article pour être prévenu de sa sortie.',
-            )}
+            <Link to="/store" className="fc-button">
+              {tr('Explore the shop', 'Voir la boutique')} <Icon name="arrow" />
+            </Link>
           </p>
           <div className="fc-products">
-            {products.map((p, i) => (
-              <button key={i} onClick={() => setOpen(i)}>
+            {products.map((p) => (
+              <a key={p.id} href={'/learn/store?item=' + p.id}>
                 <span className="fc-photo">
-                  <img src={p.image} alt="" loading="lazy" />
+                  <Photo tile={p.tile} />
                 </span>
                 <span className="fc-product">
                   <span>
-                    <strong>{p.name}</strong>
-                    {p.kind}
+                    <strong>{p[ui === 'fr' ? 'fr' : 'en'][0]}</strong>
+                    {p[ui === 'fr' ? 'fr' : 'en'][1]}
                   </span>
                   <Icon name="arrow" />
                 </span>
-              </button>
+              </a>
             ))}
           </div>
         </section>
@@ -395,28 +361,16 @@ function Home() {
         </div>
       </footer>
       {open !== null && (
-        <Modal close={() => setOpen(null)} title={selected?.name ?? schools}>
-          {selected && <img src={selected.image} alt="" />}
+        <Modal close={() => setOpen(null)} title={schools}>
           <div className="fc-details">
-            <h2>{selected?.name ?? schools}</h2>
-            {selected && (
-              <strong>
-                {tr('Estimated price', 'Prix estimé')}{' '}
-                {new Intl.NumberFormat(ui === 'fr' ? 'fr-CA' : 'en-US', {
-                  style: 'currency',
-                  currency: 'USD',
-                }).format(Number(selected.price))}{' '}
-                {ui === 'en' ? 'USD' : ''}
-              </strong>
-            )}
+            <h2>{schools}</h2>
             <p>
-              {selected?.description ??
-                tr(
-                  'Tell us about your class or community programme. Please leave out any children’s personal details.',
-                  'Décrivez votre classe ou votre projet sans fournir de données personnelles sur les enfants.',
-                )}
+              {tr(
+                'Tell us about your class or community programme. Please leave out any children’s personal details.',
+                'Décrivez votre classe ou votre projet sans fournir de données personnelles sur les enfants.',
+              )}
             </p>
-            <FamilyContact product={selected?.name} />
+            <FamilyContact />
           </div>
         </Modal>
       )}

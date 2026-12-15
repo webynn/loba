@@ -16,6 +16,7 @@ import { Route as HomeRouteImport } from './routes/home'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as PuzzleRouteImport } from './routes/puzzle'
 import { Route as SessionRouteImport } from './routes/session'
+import { Route as StoreRouteImport } from './routes/store'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as TabsIndexRouteImport } from './routes/_tabs/index'
@@ -58,6 +59,11 @@ const PuzzleRoute = PuzzleRouteImport.update({
 const SessionRoute = SessionRouteImport.update({
   id: '/session',
   path: '/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoreRoute = StoreRouteImport.update({
+  id: '/store',
+  path: '/store',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StoryRoute = StoryRouteImport.update({
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/map': typeof MapRoute
   '/puzzle': typeof PuzzleRoute
   '/session': typeof SessionRoute
+  '/store': typeof StoreRoute
   '/story': typeof StoryRoute
   '/welcome': typeof WelcomeRoute
   '/practice': typeof TabsPracticeRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/map': typeof MapRoute
   '/puzzle': typeof PuzzleRoute
   '/session': typeof SessionRoute
+  '/store': typeof StoreRoute
   '/story': typeof StoryRoute
   '/welcome': typeof WelcomeRoute
   '/practice': typeof TabsPracticeRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/map': typeof MapRoute
   '/puzzle': typeof PuzzleRoute
   '/session': typeof SessionRoute
+  '/store': typeof StoreRoute
   '/story': typeof StoryRoute
   '/welcome': typeof WelcomeRoute
   '/_tabs/practice': typeof TabsPracticeRoute
@@ -169,6 +178,7 @@ export interface FileRouteTypes {
     | '/map'
     | '/puzzle'
     | '/session'
+    | '/store'
     | '/story'
     | '/welcome'
     | '/practice'
@@ -185,6 +195,7 @@ export interface FileRouteTypes {
     | '/map'
     | '/puzzle'
     | '/session'
+    | '/store'
     | '/story'
     | '/welcome'
     | '/practice'
@@ -203,6 +214,7 @@ export interface FileRouteTypes {
     | '/map'
     | '/puzzle'
     | '/session'
+    | '/store'
     | '/story'
     | '/welcome'
     | '/_tabs/practice'
@@ -222,6 +234,7 @@ export interface RootRouteChildren {
   MapRoute: typeof MapRoute
   PuzzleRoute: typeof PuzzleRoute
   SessionRoute: typeof SessionRoute
+  StoreRoute: typeof StoreRoute
   StoryRoute: typeof StoryRoute
   WelcomeRoute: typeof WelcomeRoute
   LessonUnitIdRoute: typeof LessonUnitIdRoute
@@ -276,6 +289,13 @@ declare module '@tanstack/react-router' {
       path: '/session'
       fullPath: '/session'
       preLoaderRoute: typeof SessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/store': {
+      id: '/store'
+      path: '/store'
+      fullPath: '/store'
+      preLoaderRoute: typeof StoreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/story': {
@@ -372,6 +392,7 @@ const rootRouteChildren: RootRouteChildren = {
   MapRoute: MapRoute,
   PuzzleRoute: PuzzleRoute,
   SessionRoute: SessionRoute,
+  StoreRoute: StoreRoute,
   StoryRoute: StoryRoute,
   WelcomeRoute: WelcomeRoute,
   LessonUnitIdRoute: LessonUnitIdRoute,

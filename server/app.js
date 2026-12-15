@@ -1,3 +1,4 @@
+import {shopConfig,shopCheckout} from './shop.js';
 import {release,register,overview,broadcast} from './updates.js';
 import { league } from './league.js';
 import {speechLab} from './speech.js';
@@ -168,6 +169,14 @@ export function createApp(store, {origin, production = false, speech = speechLab
         if (!['GET','HEAD'].includes(method)) {
           if (!allowedOrigins.has(req.headers.origin)) throw fail(403, 'Request origin is not allowed.');
           if (path !== '/api/learn/speech' && path !== '/api/admin/speech' && path !== '/api/admin/ios-downloads' && path !== '/api/admin/audio' && path !== '/api/admin/music/upload' && !(req.headers['content-type'] || '').startsWith('application/json')) throw fail(415, 'Use application/json.');
+        }
+        if(path==='/api/shop' && method==='GET'){
+          const {mode,countries}=shopConfig();
+          return json(200,{mode,countries});
+        }
+        if(path==='/api/shop/checkout' && method==='POST'){
+          if(!await store.loginAllowed(hashToken('shop:'+clientAddress(req)))) throw fail(429,'Try later.');
+          return json(200,await shopCheckout(await body(req,4096),req.headers.origin));
         }
         if(path==='/api/ios/release' && method==='GET')return json(200,{version:await release()});
         if(path==='/api/ios/device' && method==='POST'){

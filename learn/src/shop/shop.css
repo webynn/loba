@@ -1,0 +1,466 @@
+.home.family.ks {
+  min-height: 100vh;
+  background: #fffefa;
+  color: #101930;
+}
+.ks .ks-wrap {
+  width: min(90%, 1280px);
+  margin: auto;
+}
+.ks .ks-row,
+.ks nav,
+.ks .ks-action,
+.ks .ks-tools > div,
+.ks-title label,
+.ks-bar button,
+.ks-saved,
+.ks-heart,
+.ks-add,
+.ks-close {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ks .ks-bar {
+  height: 80px;
+  gap: 24px;
+  font-weight: 750;
+}
+.ks nav {
+  margin: auto;
+  gap: 32px;
+}
+.ks nav a:hover,
+.ks footer a:hover {
+  text-decoration: underline;
+}
+.ks .ks-action {
+  display: inline-flex;
+  justify-content: center;
+  color: white;
+  background: #101930;
+  border-radius: 12px;
+  padding: 15px 23px;
+  font: 750 17px/1.2 Figtree;
+  gap: 12px;
+}
+.ks .ks-action:hover,
+.ks .ks-add:hover {
+  background: #1543bc;
+  color: white;
+}
+.ks .ks-bar .ks-action {
+  padding: 12px 18px;
+  gap: 8px;
+  font-size: 16px;
+}
+.ks .ks-saved {
+  position: relative;
+}
+.ks-saved i {
+  position: absolute;
+  right: -2px;
+  top: -3px;
+  background: #ec5045;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+}
+.ks-hero {
+  background: #ffda7a;
+}
+.ks-hero .ks-wrap {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  position: relative;
+}
+.ks-hero img {
+  width: 100%;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 13%,
+    black 94%,
+    transparent
+  );
+}
+.ks-hero .ks-wrap > div {
+  padding: 36px 0;
+  z-index: 1;
+}
+.ks small {
+  font: 850 14px/1.2 Figtree;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+.ks .ks-hero h1 {
+  font: 400 clamp(42px, 5.2vw, 80px)/1.05 Dela;
+  letter-spacing: -0.055em;
+  margin: 14px 0 20px;
+}
+.ks .ks-hero p {
+  max-width: 425px;
+  font: 550 clamp(17px, 1.5vw, 21px)/1.4 Figtree;
+  margin: 0 0 26px;
+}
+.ks .ks-list {
+  padding: 50px 0;
+}
+.ks h2 {
+  font: 400 clamp(27px, 3vw, 42px)/1.18 Dela;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.ks .ks-title {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ks .ks-title label {
+  border: 1px solid #bcc3cb;
+  border-radius: 12px;
+  padding: 0 14px;
+  height: 46px;
+  background: white;
+}
+.ks .ks-title input {
+  outline: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  padding: 0;
+  font: 550 16px Figtree;
+  width: 190px;
+}
+.ks .ks-title label:focus-within {
+  outline: 2px solid;
+}
+.ks .ks-tools {
+  margin: 26px 0 14px;
+  flex-wrap: wrap;
+}
+.ks .ks-tools > div {
+  margin-right: auto;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ks .ks-tools :is(button, select) {
+  padding: 11px 16px;
+  background: #f1f1ed;
+  color: inherit;
+  border-radius: 24px;
+  font: 700 16px Figtree;
+  border: 0;
+}
+.ks .ks-tools select {
+  border-radius: 9px;
+  background: white;
+  border: 1px solid #d2d6da;
+  padding: 10px;
+  cursor: pointer;
+}
+.ks .ks-tools button[aria-pressed="true"] {
+  background: #101930;
+  color: white;
+}
+.ks .ks-tools button:hover {
+  box-shadow: inset 0 0 0 1.5px #101930;
+}
+.ks .ks-note {
+  margin: 0 0 20px;
+  color: #465168;
+  font: 550 15px/1.4 Figtree;
+}
+.ks-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 38px 22px;
+}
+.ks article {
+  position: relative;
+}
+.ks .ks-product {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 5px;
+}
+.ks .ks-product > span,
+.ks-sheet > span,
+.ks-line > span {
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+.ks-product img {
+  transition: transform 0.35s;
+}
+.ks-product:hover img {
+  transform: scale(1.023);
+}
+.ks-product em {
+  color: #535b6d;
+  font: 600 15px Figtree;
+}
+.ks-product strong {
+  font: 800 21px/1.1 Figtree;
+  letter-spacing: -0.5px;
+}
+.ks-product :is(strong, b, em) {
+  padding-right: 44px;
+}
+.ks-product b {
+  font: 650 17px Figtree;
+}
+.ks .ks-heart,
+.ks .ks-close,
+.ks article .ks-add {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: white;
+  justify-content: center;
+}
+.ks article .ks-heart,
+.ks-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+.ks article .ks-add {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  right: 0;
+  background: #ecf0f5;
+}
+.ks .ks-heart[aria-pressed="true"] {
+  color: #d83151;
+}
+.ks footer {
+  border-top: 1px solid #d7dce1;
+  padding: 32px 0;
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+.ks footer a:first-child {
+  margin-right: auto;
+}
+.ks-empty {
+  padding: 40px;
+  text-align: center;
+}
+.ks-empty h3 {
+  margin-bottom: 20px;
+}
+body:has(.ks dialog[open]) {
+  overflow: hidden;
+}
+.ks dialog {
+  margin: auto 0 auto auto;
+  width: min(470px, 100%);
+  height: 100dvh;
+  max-height: none;
+  max-width: 100%;
+  background: #fffefa;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  overscroll-behavior: contain;
+}
+.ks dialog::backdrop {
+  background: #10193077;
+}
+.ks .ks-sheet {
+  padding: 32px 26px;
+  min-height: 100%;
+  position: relative;
+}
+.ks .ks-close {
+  z-index: 2;
+  border: 1px solid #ddd;
+}
+.ks .ks-sheet > span {
+  margin: 34px 0 20px;
+}
+.ks .ks-sheet h2 {
+  font-size: 29px;
+  padding-right: 32px;
+  margin: 0 0 20px;
+}
+.ks .ks-sheet small {
+  display: block;
+  margin-bottom: 10px;
+}
+.ks .ks-sheet p {
+  font: 550 17px/1.45 Figtree;
+  margin: 12px 0 20px;
+}
+.ks .ks-sheet .ks-action {
+  width: 100%;
+}
+.ks .ks-sheet .ks-heart {
+  flex-shrink: 0;
+  border: 1px solid;
+}
+.ks .ks-line {
+  display: grid;
+  grid-template-columns: 21% 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #ddd;
+}
+.ks .ks-line > span {
+  margin: 0;
+  border-radius: 8px;
+}
+.ks .ks-line .ks-row {
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.ks .ks-line button {
+  background: #eef1f5;
+  border-radius: 8px;
+  min-width: 34px;
+  height: 34px;
+}
+.ks .ks-line button:last-child,
+.ks .ks-back {
+  background: none;
+  text-decoration: underline;
+  font-size: 15px;
+}
+.ks .ks-total {
+  font: 750 18px Figtree;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+.ks .ks-back {
+  width: 100%;
+  padding: 20px;
+}
+.ks .fc-details {
+  padding: 0;
+}
+@media (max-width: 950px) {
+  .ks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ks nav {
+    display: none;
+  }
+  .ks .fc-logo {
+    margin-right: auto;
+  }
+  .ks .ks-bar {
+    gap: 14px;
+  }
+  .ks .ks-hero h1 {
+    font-size: 5.6vw;
+  }
+}
+@media (max-width: 700px) {
+  .ks .ks-bar {
+    height: 65px;
+    gap: 12px;
+  }
+  .ks .fc-logo {
+    font-size: 17px;
+    letter-spacing: -0.9px;
+  }
+  .ks .fc-logo span {
+    width: 29px;
+    height: 37px;
+    margin-right: 4px;
+  }
+  .ks .fc-logo img {
+    width: 34px;
+  }
+  .ks .ks-bar .ks-action {
+    padding: 10px;
+    gap: 6px;
+  }
+  .ks .ks-bar .ks-action span {
+    display: none;
+  }
+  .ks-hero .ks-wrap {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .ks-hero .ks-wrap > div {
+    padding: 30px 5% 0;
+    text-align: center;
+  }
+  .ks .ks-hero h1 {
+    font-size: clamp(38px, 10vw, 52px);
+    margin: 10px 0;
+  }
+  .ks .ks-hero p {
+    margin: 0 auto 16px;
+  }
+  .ks-hero img {
+    max-width: 450px;
+    margin-top: 0;
+    mask-image: linear-gradient(transparent, black 12%);
+  }
+  .ks .ks-list {
+    padding-top: 30px;
+  }
+  .ks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 12px;
+  }
+  .ks .ks-product strong {
+    font-size: 17px;
+  }
+  .ks-product :is(strong, em) {
+    padding: 0;
+  }
+  .ks-product b {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+  .ks .ks-product em {
+    font-size: 13px;
+  }
+  .ks article .ks-heart,
+  .ks article .ks-add {
+    width: 35px;
+    height: 35px;
+  }
+  .ks article .ks-heart {
+    right: 7px;
+    top: 7px;
+  }
+  .ks .ks-title label,
+  .ks .ks-title input {
+    width: 100%;
+    min-width: 0;
+  }
+  .ks .ks-tools {
+    margin-top: 14px;
+  }
+  .ks .ks-tools :is(button, select) {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  .ks .ks-tools > div {
+    gap: 5px;
+  }
+  .ks .ks-sheet {
+    padding: 28px 16px;
+  }
+  .ks .ks-line {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .ks .ks-product > span {
+    margin-bottom: 6px;
+  }
+  .ks article .ks-add {
+    bottom: -6px;
+  }
+}

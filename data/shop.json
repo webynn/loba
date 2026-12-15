@@ -1,0 +1,138 @@
+[
+  {
+    "id": "plush",
+    "tile": 0,
+    "category": "play",
+    "audience": "kids",
+    "price": 2999,
+    "en": [
+      "Kapi the Okapi",
+      "Soft toy",
+      "Give Kapi a voice at bedtime. Ask him a question in Lingala and let your child answer for him."
+    ],
+    "fr": [
+      "Kapi l’okapi",
+      "Peluche",
+      "Au coucher, donnez une voix à Kapi. Posez-lui une question en lingala et laissez votre enfant répondre à sa place."
+    ]
+  },
+  {
+    "id": "book",
+    "tile": 4,
+    "category": "read",
+    "audience": "kids",
+    "price": 1499,
+    "en": [
+      "Mbote, Kapi!",
+      "Illustrated board book",
+      "Follow Kapi through the forest. Point to each animal and greet it together in Lingala."
+    ],
+    "fr": [
+      "Mbote, Kapi !",
+      "Livre cartonné illustré",
+      "Suivez Kapi dans la forêt. Montrez les animaux du doigt et saluez-les ensemble en lingala."
+    ]
+  },
+  {
+    "id": "tote",
+    "tile": 1,
+    "category": "home",
+    "audience": "adults",
+    "price": 2499,
+    "en": [
+      "Mbote! tote",
+      "Canvas bag",
+      "Take a little Lingala to the market. Fill this canvas tote with groceries and try naming each one on the way home."
+    ],
+    "fr": [
+      "Cabas Mbote !",
+      "Sac en toile",
+      "Emportez un peu de lingala au marché. Remplissez le sac et essayez de nommer chaque achat au retour."
+    ]
+  },
+  {
+    "id": "cards",
+    "tile": 5,
+    "category": "play",
+    "audience": "family",
+    "price": 1999,
+    "en": [
+      "My first Lingala words",
+      "Picture flashcards",
+      "Pick a card, cover the word and guess the picture. Take turns until everyone can say nzoku, the elephant."
+    ],
+    "fr": [
+      "Mes premiers mots en lingala",
+      "Cartes illustrées",
+      "Cachez le mot et devinez le dessin à tour de rôle. Qui se souvient de nzoku, l’éléphant ?"
+    ]
+  },
+  {
+    "id": "journal",
+    "tile": 2,
+    "category": "read",
+    "audience": "adults",
+    "price": 1899,
+    "en": [
+      "Lingala journal",
+      "Hardcover notebook",
+      "Keep a record of family sayings, song lyrics and new expressions. Try writing one line in Lingala every day."
+    ],
+    "fr": [
+      "Carnet de lingala",
+      "Carnet à couverture rigide",
+      "Recueillez expressions, paroles de chansons et dictons de famille. Écrivez une ligne en lingala chaque jour."
+    ]
+  },
+  {
+    "id": "blocks",
+    "tile": 7,
+    "category": "play",
+    "audience": "kids",
+    "price": 2299,
+    "en": [
+      "Kapi’s ABC blocks",
+      "Wooden letter blocks",
+      "Build a tower together. As each letter goes up, find a word or a family name that starts with it."
+    ],
+    "fr": [
+      "Les cubes ABC de Kapi",
+      "Cubes en bois",
+      "Construisez une tour ensemble. À chaque lettre, trouvez un mot ou un prénom qui commence par celle-ci."
+    ]
+  },
+  {
+    "id": "mug",
+    "tile": 3,
+    "category": "home",
+    "audience": "adults",
+    "price": 1699,
+    "en": [
+      "Jambo! mug",
+      "Ceramic mug",
+      "Start breakfast with a Swahili greeting. Put a new word on a slip of paper inside the mug each evening for tomorrow’s practice."
+    ],
+    "fr": [
+      "Tasse Jambo !",
+      "Tasse en céramique",
+      "Commencez la journée en swahili. Chaque soir, glissez dans la tasse un nouveau mot à apprendre au réveil."
+    ]
+  },
+  {
+    "id": "gift",
+    "tile": 6,
+    "category": "gifts",
+    "audience": "family",
+    "price": 7999,
+    "en": [
+      "Kapi Discovery Box",
+      "Family gift set",
+      "Unwrap a Kapi plush, the Mbote, Kapi! board book and picture cards. Read the story and find matching pictures on the cards."
+    ],
+    "fr": [
+      "Coffret découverte Kapi",
+      "Cadeau en famille",
+      "Retrouvez la peluche Kapi, le livre Mbote, Kapi ! et les cartes illustrées. Lisez le récit et cherchez les images sur les cartes."
+    ]
+  }
+]
