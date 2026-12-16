@@ -4,7 +4,7 @@ import { actions } from '../game/store'
 import { useT } from '../i18n/useT'
 import { FamilyContact } from '../landing/FamilyContact'
 import kapi from '../kapi/kapi-wave.webp'
-import products from '../../../data/shop.json'
+import { useCatalog, type Catalog, type Product } from '../shop/catalog'
 import { Photo } from '../shop/Photo'
 import hero from '../shop/storytime.webp'
 import '../styles/landing.css'
@@ -39,7 +39,7 @@ function I({ name, fill = false }: { name: keyof typeof icons; fill?: boolean })
   )
 }
 type Bag = Record<string, number>
-function saved(key: string): Bag {
+function saved(key: string, products: Product[]): Bag {
   try {
     const value = JSON.parse(localStorage.getItem(key) || '{}')
     return Object.fromEntries(
@@ -62,6 +62,27 @@ async function submit(data: unknown) {
   return res.json()
 }
 function Shop() {
+  const catalog = useCatalog()
+  const { ui } = useT()
+  const fr = ui === 'fr'
+  if (catalog.isPending) return <main className="ks ks-empty" role="status">{fr ? 'Chargement de la boutique…' : 'Loading the shop…'}</main>
+  if (!catalog.data) return (
+    <main className="home family ks">
+      <div className="ks-empty">
+        <h2>{fr ? 'Boutique indisponible' : 'Shop unavailable'}</h2>
+        {query().has('session') && <p>{fr ? 'Vérifiez votre paiement avant de réessayer.' : 'Check your payment before trying again.'}</p>}
+        <button className="ks-action" onClick={() => catalog.refetch()}>{fr ? 'Réessayer' : 'Try again'}</button>
+        <p><Link to="/home">← CongoLingo</Link></p>
+      </div>
+    </main>
+  )
+  return <Collection catalog={catalog.data} />
+}
+
+function Collection({ catalog }: { catalog: Catalog }) {
+  const { products, mode } = catalog
+  const countries = catalog.countries?.join(', ') || ''
+  const book = products.find(p => p.id === 'book')
   const { ui } = useT()
   const lang = ui === 'fr' ? 'fr' : 'en'
   const t = (en: string, fr: string) => (lang === 'fr' ? fr : en)
@@ -70,8 +91,8 @@ function Shop() {
       style: 'currency',
       currency: 'USD',
     }).format(n / 100)
-  const [bag, setBag] = useState(() => saved('kapi.bag'))
-  const [likes, setLikes] = useState(() => saved('kapi.likes'))
+  const [bag, setBag] = useState(() => saved('kapi.bag', products))
+  const [likes, setLikes] = useState(() => saved('kapi.likes', products))
   const [panel, open] = useState(() =>
     query().get('session')
       ? 'verify'
@@ -79,8 +100,6 @@ function Shop() {
         ? 'bag'
         : products.find((p) => p.id === query().get('item'))?.id || (query().has('item') ? 'missing' : ''),
   )
-  const [mode, setMode] = useState('loading')
-  const [countries, setCountries] = useState('')
   const [error, setError] = useState(false)
   const [busy, setBusy] = useState(false)
   const [paid, setPaid] = useState(0)
@@ -160,34 +179,22 @@ function Shop() {
   useEffect(() => {
     let ignore = false
     const session = query().get('session')
-    fetch('/api/shop')
-      .then((r) => r.json())
-      .then(async (config) => {
+    if (!session) return
+    submit({ session, mode })
+      .then((result) => {
         if (ignore) return
-        if (!['test', 'live', 'preview'].includes(config.mode)) throw Error()
-        setMode(config.mode)
-        setCountries(config.countries?.join(', ') || '')
-        if (session) {
-          const result = await submit({ session, mode: config.mode })
-          if (ignore) return
-          setPaid(result.total)
-          const key = 'kapi.lastPaid'
-          if (localStorage.getItem(key) !== session) {
-            const next = saved('kapi.bag')
-            for (const [id, qty] of result.items) next[id] = Math.max(0, (next[id] || 0) - qty)
-            localStorage.setItem('kapi.bag', JSON.stringify(next))
-            localStorage.setItem(key, session)
-            setBag(next)
-          }
-          open('success')
+        setPaid(result.total)
+        const key = 'kapi.lastPaid'
+        if (localStorage.getItem(key) !== session) {
+          const next = saved('kapi.bag', products)
+          for (const [id, qty] of result.items) next[id] = Math.max(0, (next[id] || 0) - qty)
+          localStorage.setItem('kapi.bag', JSON.stringify(next))
+          localStorage.setItem(key, session)
+          setBag(next)
         }
+        open('success')
       })
-      .catch(() => {
-        if (!ignore) {
-          setMode('preview')
-          if (session) open('unknown')
-        }
-      })
+      .catch(() => { if (!ignore) open('unknown') })
     return () => {
       ignore = true
     }
@@ -317,31 +324,19 @@ function Shop() {
         <section className="ks-hero">
           <div className="ks-wrap">
             <div>
-              <h1>
-                Mbote,{' '}
-                <span>
-                  Kapi!
+              <h1>{book && /^Mbote, Kapi ?!$/.test(book[lang][0]) ? <>
+                Mbote, <span>{book[lang][0].slice(7)}
                   <svg aria-hidden="true" viewBox="0 0 240 24" preserveAspectRatio="none">
-                    <path
-                      d="M4 17Q109 -3 235 10Q137 8 64 21"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
+                    <path d="M4 17Q109 -3 235 10Q137 8 64 21" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
                   </svg>
                 </span>
-              </h1>
-              <p>
-                {t(
-                  'Who will Kapi meet in the forest? Say hello in Lingala with every turn of the page.',
-                  'Qui Kapi croisera-t-il dans la forêt ? À chaque page, dites bonjour en lingala.',
-                )}
-              </p>
-              <button className="ks-action" onClick={() => open('book')}>
-                {t('See the book', 'Découvrir le livre')} <I name="arrow" />
-              </button>
+              </> : book ? book[lang][0] : t('The Kapi shop', 'La boutique Kapi')}</h1>
+              {book && <>
+                <p>{book[lang][2]}</p>
+                <button className="ks-action" onClick={() => open(book.id)}>
+                  {t('View product', 'Voir le produit')} <I name="arrow" />
+                </button>
+              </>}
             </div>
             <img
               width="1774"
@@ -432,7 +427,7 @@ function Shop() {
               return (
                 <article key={p.id}>
                   <button className="ks-product" onClick={() => open(p.id)}>
-                    <Photo tile={p.tile} />
+                    <Photo tile={p.tile} image={p.image} />
                     <strong>{name}</strong>
                     <em>{kind}</em>
                     <b>{money(p.price)}</b>
@@ -443,7 +438,8 @@ function Shop() {
               )
             })}
           </div>
-          {!list.length && (
+          {!products.length && <p className="ks-empty">{t('No products are available yet.', 'Aucun produit disponible pour le moment.')}</p>}
+          {products.length > 0 && !list.length && (
             <div className="ks-empty">
               <h3>
                 {favorites
@@ -488,7 +484,7 @@ function Shop() {
             </button>
             {item && (
               <>
-                <Photo tile={item.tile} />
+                <Photo tile={item.tile} image={item.image} />
               </>
             )}
             <h2>{title}</h2>
@@ -536,7 +532,7 @@ function Shop() {
                   <>
                     {rows.map((p) => (
                       <div className="ks-line" key={p.id}>
-                        <Photo tile={p.tile} />
+                        <Photo tile={p.tile} image={p.image} />
                         <div>
                           <strong>{p[lang][0]}</strong>
                           {panel === 'bag' ? (
@@ -588,7 +584,6 @@ function Shop() {
                     {panel === 'bag' ? (
                       <button
                         className="ks-action"
-                        disabled={mode === 'loading'}
                         onClick={() => open('review')}
                       >
                         {preview

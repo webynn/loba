@@ -23,7 +23,7 @@ import { CROCODILE_AND_HEN } from '../story/tale'
 import { StoreGallery } from '../landing/StoreGallery'
 import { Flyers } from '../landing/Flyers'
 import { Photo } from '../shop/Photo'
-import catalog from '../../../data/shop.json'
+import { useCatalog } from '../shop/catalog'
 import kapi from '../kapi/kapi-wave.webp'
 
 import '../styles/landing.css'
@@ -120,7 +120,7 @@ function Home() {
     ['schools', tr('For schools', 'Écoles')],
     ['about', tr('Get the app', 'L’appli')],
   ]
-  const products = catalog.filter((p) => ['book', 'cards', 'gift'].includes(p.id))
+  const products = useCatalog().data?.products.filter((p) => p.featured) ?? []
   const schools = tr('CongoLingo for schools', 'CongoLingo pour les écoles')
   const tabs = [
     tr('First words', 'Premiers mots'),
@@ -305,7 +305,7 @@ function Home() {
             {products.map((p) => (
               <a key={p.id} href={'/learn/store?item=' + p.id}>
                 <span className="fc-photo">
-                  <Photo tile={p.tile} />
+                  <Photo tile={p.tile} image={p.image} />
                 </span>
                 <span className="fc-product">
                   <span>
