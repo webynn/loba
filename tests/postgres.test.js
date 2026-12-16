@@ -1,6 +1,7 @@
 // Optional real-database integration test. Use a dedicated EMPTY disposable database only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {checkShopAndGrowth} from './studio-products.integration.js';
 import { Store } from '../server/store.js';
 
 test('PostgreSQL bootstrap, transactions, snapshots, conflicts and deletion', {skip:!process.env.TEST_DATABASE_URL}, async()=>{
@@ -76,5 +77,6 @@ test('PostgreSQL bootstrap, transactions, snapshots, conflicts and deletion', {s
     await store.deleteLearner(googleOnly.id);
     await store.deleteLearner(learner.id);
     assert.equal(await store.learnerSession('learner-session'),undefined);assert.equal(await store.progress(learner.id),null);
+    await checkShopAndGrowth(store);
   }finally{await pool.end()}
 });
