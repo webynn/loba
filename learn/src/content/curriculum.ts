@@ -3,6 +3,8 @@ import bundled from '../../../data/lessons.json'
 import type { Catalog, Curriculum, Language, LangCode, Sentence, Unit, Word } from './types'
 
 const str = (v: unknown, max = 500) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
+// Match the teaching note limit in Studio's validateLesson.
+const TEACHING_NOTE_LIMIT = 3_000
 export const LANG_CODE = /^[a-z]{2,3}$/
 
 /** Shipped with the app so it works offline and before Studio is reachable. */
@@ -42,7 +44,7 @@ export function toUnit(id: string, v: unknown): Unit | null {
     title: str(o.title, 120),
     titleEn: str(o.titleEn, 120),
     icon: str(o.icon, 8) || '📘',
-    tip: str(o.tip, 1000),
+    tip: str(o.tip, TEACHING_NOTE_LIMIT),
     words,
     sentences: Array.isArray(o.sentences) ? o.sentences.map(toSentence).filter((s): s is Sentence => !!s) : [],
   }

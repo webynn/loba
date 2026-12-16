@@ -228,6 +228,11 @@ describe('saved state', () => {
 
 describe('languages from Studio', () => {
   const words = ['Mbote', 'Matondo', 'Ee', 'Te'].map((term) => ({ term, fr: term }))
+  it('keeps paragraphs and the last line of a full Studio teaching note', () => {
+    const ending = '\n\nLɛ́lɔ · Écoute la fin.\nListen to the end. 📖'
+    const tip = 'a'.repeat(3000 - ending.length) + ending
+    expect(toUnit('guide', { language: 'ln', words, tip })?.tip).toBe(tip)
+  })
   it('accepts any ISO 639 code and keeps Studio order, hiding languages without units', () => {
     const kg = toLanguage({ code: 'kg', name_fr: 'Kikongo', name_en: 'Kikongo', color: '#ff8a1f', greeting: 'Mbote' })!
     expect(kg).toMatchObject({ code: 'kg', name: { fr: 'Kikongo', en: 'Kikongo' }, color: '#ff8a1f' })
