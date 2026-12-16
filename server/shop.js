@@ -1,4 +1,3 @@
-import catalog from '../data/shop.json' with { type: 'json' }
 import { fail } from './security.js'
 
 export function shopConfig(env = process.env) {
@@ -18,11 +17,11 @@ export function shopConfig(env = process.env) {
     return { mode: 'preview' }
   return { mode, key, rate, countries }
 }
-export function cartLines(items) {
-  if (!Array.isArray(items) || !items.length || items.length > catalog.length) throw fail(400, 'Invalid bag')
+export function cartLines(items, products = []) {
+  if (!Array.isArray(items) || !items.length || items.length > Math.min(products.length, 100)) throw fail(400, 'Invalid bag')
   const seen = new Set()
   return items.map((row) => {
-    const p = catalog.find((x) => x.id === row?.id)
+    const p = products.find((x) => x.id === row?.id)
     if (!p || seen.has(p.id) || !Number.isInteger(row.quantity) || row.quantity < 1 || row.quantity > 10)
       throw fail(400, 'Invalid item')
     seen.add(p.id)
@@ -30,7 +29,7 @@ export function cartLines(items) {
     return { ...p, quantity: row.quantity }
   })
 }
-export async function shopCheckout(input, origin, config = shopConfig(), request = fetch) {
+export async function shopCheckout(input, origin, config = shopConfig(), request = fetch, products = []) {
   if (config.mode === 'preview' || config.mode !== input?.mode) throw fail(409, 'Checkout unavailable')
   const { key, rate, countries } = config
   const stripe = async (path, options = {}) => {
@@ -49,7 +48,9 @@ export async function shopCheckout(input, origin, config = shopConfig(), request
       throw fail(409, 'Payment not confirmed')
     return { total: s.amount_total, items: JSON.parse(s.metadata.cart) }
   }
-  const rows = cartLines(input.items)
+  const rows = cartLines(input.items, products)
+  const cart = JSON.stringify(rows.map((p) => [p.id, p.quantity]))
+  if (cart.length > 500) throw fail(400, 'Please split this bag into smaller orders.')
   const lang = input.lang === 'fr' ? 'fr' : 'en'
   const url = origin + '/learn/store'
   const body = new URLSearchParams({
@@ -58,7 +59,7 @@ export async function shopCheckout(input, origin, config = shopConfig(), request
     success_url: url + '?session={CHECKOUT_SESSION_ID}',
     cancel_url: url + '?cancel=1',
     'metadata[store]': 'congolingo',
-    'metadata[cart]': JSON.stringify(rows.map((p) => [p.id, p.quantity])),
+    'metadata[cart]': cart,
     'shipping_options[0][shipping_rate]': rate,
     'automatic_tax[enabled]': 'true',
     'payment_method_types[0]': 'card',

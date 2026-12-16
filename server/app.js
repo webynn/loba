@@ -1,6 +1,8 @@
 import {arcade} from './arcade.js';
 import * as phoneLib from 'libphonenumber-js/min';
 import {testerNumber} from '../testers/number.js';
+import {growth} from './growth.js';
+import {canManageShop, listProducts, productImage, changeProduct} from './products.js';
 import {shopConfig,shopCheckout} from './shop.js';
 import {release,register,overview,broadcast} from './updates.js';
 import { league } from './league.js';
@@ -176,13 +178,23 @@ export function createApp(store, {origin, production = false, speech = speechLab
           if (!allowedOrigins.has(req.headers.origin)) throw fail(403, 'Request origin is not allowed.');
           if (path !== '/api/learn/speech' && path !== '/api/admin/speech' && path !== '/api/admin/ios-downloads' && path !== '/api/admin/audio' && path !== '/api/admin/music/upload' && !(req.headers['content-type'] || '').startsWith('application/json')) throw fail(415, 'Use application/json.');
         }
+        const productPhoto = path.match(/^\/api\/(shop|admin)\/products\/([a-z0-9-]{1,40})\/image$/);
+        const sendPhoto = async (studio) => {
+          const photo = await productImage(store.pool, productPhoto[2], studio);
+          res.writeHead(200, {'Content-Type':'image/jpeg','Content-Length':photo.length,
+            'Content-Security-Policy':"default-src 'none'; sandbox"});
+          res.end(method==='HEAD'?undefined:photo);
+        };
+        if (productPhoto?.[1]==='shop' && ['GET','HEAD'].includes(method)) return await sendPhoto(false);
         if(path==='/api/shop' && method==='GET'){
           const {mode,countries}=shopConfig();
-          return json(200,{mode,countries});
+          return json(200,{mode,countries,products:await listProducts(store.pool)});
         }
         if(path==='/api/shop/checkout' && method==='POST'){
           if(!await store.loginAllowed(hashToken('shop:'+clientAddress(req)))) throw fail(429,'Try later.');
-          return json(200,await shopCheckout(await body(req,4096),req.headers.origin));
+          const input=await body(req,8192);
+          const products=input?.session ? [] : await listProducts(store.pool);
+          return json(200,await shopCheckout(input,req.headers.origin,shopConfig(),fetch,products));
         }
         if(path==='/api/ios/release' && method==='GET')return json(200,{version:await release()});
         if(path==='/api/ios/device' && method==='POST'){
@@ -436,6 +448,26 @@ export function createApp(store, {origin, production = false, speech = speechLab
         if (!user) throw fail(401, 'Sign in to continue.');
         if (path === '/api/auth/me' && method === 'GET') return json(200,{user});
         if (path === '/api/auth/logout' && method === 'POST') { await store.logout(tokenHash); res.setHeader('Set-Cookie',cookie('',0)); return json(200,{ok:true}); }
+        if (path==='/api/admin/growth' && method==='GET') {
+          const days=Number(new URL(req.url,origin).searchParams.get('days') ?? 30);
+          return json(200,await growth(store.pool,days));
+        }
+        if (productPhoto?.[1]==='admin' && ['GET','HEAD'].includes(method)) return await sendPhoto(true);
+        const productsRoute=path.match(/^\/api\/admin\/products(?:\/([a-z0-9-]{1,40})(\/restore)?)?$/);
+        if (productsRoute) {
+          const [,id,restore]=productsRoute;
+          const canEdit=canManageShop(user.email);
+          if (method==='GET' && !id)
+            return json(200,{canEdit,mode:shopConfig().mode,products:await listProducts(store.pool,true)});
+          if (!canEdit) throw fail(403,'Only shop managers can change products.');
+          const action=!id ? (method==='POST'?'create':null)
+            : restore ? (method==='POST'?'restore':null)
+            : method==='PUT'?'edit':method==='DELETE'?'delete':null;
+          if (!action) throw fail(405,'Method not allowed.');
+          const input=await body(req,action==='delete'||action==='restore'?1024:2900000);
+          const product=await changeProduct(store.pool,user.email,action,id,input);
+          return json(action==='create'?201:200,{product});
+        }
         if(path==='/api/admin/ios-updates'){
           const owner=!!user.email && user.email.toLowerCase()===process.env.ADMIN_EMAIL?.trim().toLowerCase();
           if(method==='GET')return json(200,await overview(store.pool,await release(),owner));
@@ -550,6 +582,10 @@ export function createApp(store, {origin, production = false, speech = speechLab
       if (path.startsWith('/learn/arcade/')) return await arcade(req,res,path.slice('/learn/arcade/'.length));
       if (path === '/learn' || path.startsWith('/learn/')) return await serveLearn(req, res, path, method, learnDir);
       const files = {
+        '/admin/growth.js':'../admin/growth.js',
+        '/admin/products.js':'../admin/products.js',
+        '/admin/goods.webp':'../learn/src/shop/goods.webp',
+        '/admin/play.webp':'../learn/src/shop/play.webp',
         '/testers/phone.js':'../node_modules/libphonenumber-js/bundle/libphonenumber-min.js',
         '/testers/number.js':'../testers/number.js',
         '/community/forms.js':'../community/forms.js',
