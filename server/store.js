@@ -1,3 +1,4 @@
+import { installProducts } from './products.js';
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { hashPassword, fail } from './security.js';
@@ -33,6 +34,7 @@ export class Store {
           VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,TRUE) ON CONFLICT(code) DO NOTHING`, [l.code,l.name_fr,l.name_en,l.greeting,l.cheer,l.region_fr,l.region_en,l.color,l.position]);
         await db.query("INSERT INTO studio_migrations(name) VALUES('languages-v1')");
       }
+      await installProducts(db);
       for (const install of courses) await install(db);
       // Recordings that no draft or published lesson references after a week were abandoned uploads.
       await db.query(`DELETE FROM studio_audio a WHERE a.created_at < now()-interval '7 days' AND NOT EXISTS

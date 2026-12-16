@@ -1,6 +1,11 @@
 import goods from './goods.webp'
 import play from './play.webp'
-export function Photo({ tile }: { tile: number }) {
+export function Photo({ tile, image }: { tile: number | null; image: string | null }) {
+  if (image || tile === null) return (
+    <span aria-hidden="true" style={{ display:'block', width:'100%', aspectRatio:'1', overflow:'hidden' }}>
+      {image && <img src={image} alt="" loading="lazy" style={{ width:'100%',height:'100%',objectFit:'cover' }} />}
+    </span>
+  )
   return (
     <span
       aria-hidden="true"

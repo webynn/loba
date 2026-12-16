@@ -1,3 +1,4 @@
+import catalog from '../data/shop.json' with { type: 'json' }
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { shopConfig, cartLines, shopCheckout } from '../server/shop.js'
@@ -31,9 +32,9 @@ test('cart validates products, unique quantities and server prices', () => {
     [{ ...line, id: 'other' }],
     ...[0, -1, 11, 1.5, '2'].map((quantity) => [{ ...line, quantity }]),
   ])
-    assert.throws(() => cartLines(items), { status: 400 })
-  assert.throws(() => cartLines([{ ...line, price: 1 }]), { status: 409 })
-  assert.equal(cartLines([line])[0].quantity, 2)
+    assert.throws(() => cartLines(items, catalog), { status: 400 })
+  assert.throws(() => cartLines([{ ...line, price: 1 }], catalog), { status: 409 })
+  assert.equal(cartLines([line], catalog)[0].quantity, 2)
 })
 test('hosted checkout uses server pricing, localised name, shipping and tax', async () => {
   const url = 'https://checkout.stripe.com/c/pay/test'
@@ -51,6 +52,7 @@ test('hosted checkout uses server pricing, localised name, shipping and tax', as
       assert.equal(b.get('success_url'), origin + '/learn/store?session={CHECKOUT_SESSION_ID}')
       return Response.json({ url })
     },
+    catalog,
   )
   assert.equal(result.url, url)
 })

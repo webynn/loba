@@ -171,3 +171,17 @@ CREATE TABLE IF NOT EXISTS ios_update_devices (
   notified text, sending_until timestamptz
 );
 CREATE INDEX IF NOT EXISTS ios_update_seen ON ios_update_devices(seen);
+
+-- Physical merchandise is separate from in-game rewards.
+CREATE TABLE IF NOT EXISTS shop_products (
+  id TEXT PRIMARY KEY,
+  content JSONB NOT NULL,
+  position INTEGER NOT NULL CHECK (position BETWEEN 1 AND 9999),
+  published BOOLEAN NOT NULL DEFAULT FALSE,
+  photo BYTEA,
+  version INTEGER NOT NULL DEFAULT 1,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  deleted_at TIMESTAMPTZ,
+  CHECK (deleted_at IS NULL OR NOT published)
+);
