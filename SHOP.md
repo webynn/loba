@@ -1,6 +1,6 @@
 # CongoLingo store
 
-The merchandise storefront lives at `/learn/store`. The rewards shop remains at `/learn/shop`. Product concepts and estimated USD prices in cents live in `data/shop.json`. Confirm designs, actual specs, stock, pricing, delivery regions and policies before enabling sales. Collect adult launch enquiries through Studio feedback in preview mode. Follow-up is manual.
+The merchandise storefront lives at `/learn/store`. The rewards shop remains at `/learn/shop`. Studio → Products manages merchandise, photos, visibility and USD prices. PostgreSQL imports `data/shop.json` once as the initial catalog. See `admin/README.md` for access and editing. The storefront and checkout use the published database catalog. Confirm designs, actual specs, stock, pricing, delivery regions and policies before enabling sales. Collect adult launch enquiries through Studio feedback in preview mode. Follow-up is manual.
 
 ## Checkout
 
