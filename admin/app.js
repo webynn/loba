@@ -21,7 +21,10 @@ function applyVars(root=document) {
   root.querySelectorAll('[data-c]').forEach(el=>el.style.setProperty('--c',el.dataset.c));
   root.querySelectorAll('[data-pct]').forEach(el=>el.style.setProperty('--pct',el.dataset.pct+'%'));
 }
-function showLogin() { setMenu(false); lab.clear(); $('loading').hidden=true; $('workspace').hidden=true; $('login').hidden=false; const signup=location.pathname.replace(/\/$/,'')==='/signup'; $('login-form').hidden=signup; $('signup-form').hidden=!signup; }
+function showLogin() {
+  if(typeof StudioGrowth!=='undefined') StudioGrowth.clear();
+  if(typeof StudioProducts!=='undefined') StudioProducts.clear();
+  setMenu(false); lab.clear(); $('loading').hidden=true; $('workspace').hidden=true; $('login').hidden=false; const signup=location.pathname.replace(/\/$/,'')==='/signup'; $('login-form').hidden=signup; $('signup-form').hidden=!signup; }
 function showWorkspace(user) { $('loading').hidden=true; $('login').hidden=true; $('workspace').hidden=false; $('user-email').textContent=user.email; $('avatar').textContent=user.email[0].toUpperCase(); }
 
 const lang = code => state.languages.find(l=>l.code===code) || {code,name_en:code.toUpperCase(),name_fr:code.toUpperCase(),color:'#98a2b3',published:false,position:999};
@@ -71,6 +74,7 @@ async function refresh() {
 
 // ---------- navigation ----------
 const views = () => ({
+  products:[t('Products'),'',null],
   testers:[t('Testers'),'iOS / Android',null],
   feedback:[t('Feedback'),StudioI18n.locale === "fr" ? "Bugs, idées et retours des testeurs." : "Bugs, ideas and feedback from testers.",null],
   overview:[t("Overview"),'',null],
@@ -108,6 +112,8 @@ function navigate(view) {
   if(view==='speech') lab.connect();
   state.view=view;
   for(const audio of document.querySelectorAll('#music-list audio')) audio.pause();
+  if(view==='overview' && typeof StudioGrowth!=='undefined') StudioGrowth.load();
+  if(view==='products') StudioProducts.load();
   if(view==='music') loadMusic();
   if(view==='feedback') loadFeedback(1);
   if(view==='testers') loadTesters();
@@ -202,7 +208,10 @@ function renderOverview(all) {
   $('recent-activity').innerHTML=activities(state.activity.slice(0,5));
   $('recent-table').innerHTML=recentLessons([...all].sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at)).slice(0,5));
 }
-const ACTIVITY = {created:['plus','created'],saved:['edit','edited'],published:['send','published'],unpublished:['refresh','unpublished'],deleted:['trash','deleted'],'account approved':['users','was approved for Studio'],'language added':['globe','added as a language'],'language updated':['globe','language settings updated'],'language deleted':['trash','removed as a language']};
+const ACTIVITY = {
+  'product created':['bag','product created'],'product updated':['bag','product updated'],
+  'product removed':['trash','product removed'],'product restored':['refresh','product restored'],
+  created:['plus','created'],saved:['edit','edited'],published:['send','published'],unpublished:['refresh','unpublished'],deleted:['trash','deleted'],'account approved':['users','was approved for Studio'],'language added':['globe','added as a language'],'language updated':['globe','language settings updated'],'language deleted':['trash','removed as a language']};
 function activities(items) {
   if(!items.length) return `<div class="empty"><b>${t("Nothing yet.")}</b><span>${t("Edits and publications will show up here.")}</span></div>`;
   return items.map(item=>{ const [ic,verb]=ACTIVITY[item.action]||['activity',item.action]; const kind=item.action.split(' ').at(-1);

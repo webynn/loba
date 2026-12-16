@@ -1,6 +1,17 @@
 // Studio UI only: lesson content and input values are never translated.
 const StudioI18n = (() => {
   const messages = {
+  "Products": "Produits",
+  "Learner growth": "Croissance des apprenants",
+  "product created": "produit créé",
+  "product updated": "produit mis à jour",
+  "product removed": "produit supprimé",
+  "product restored": "produit restauré",
+  "Product changed. Reload the list and try again.": "Produit modifié. Rechargez la liste avant de réessayer.",
+  "Check the product details.": "Vérifiez les informations du produit.",
+  "Choose a product photo.": "Choisissez une photo du produit.",
+  "Product not found.": "Produit introuvable.",
+  "Only shop managers can change products.": "Seuls les responsables de la boutique peuvent modifier les produits.",
   "Feedback": "Retours",
   "Testers": "Testeurs",
   "Learner app": "Application élève",

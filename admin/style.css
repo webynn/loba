@@ -687,3 +687,90 @@ input.narrow { max-width: 140px; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   button:not(:disabled):active, a:active, .link-btn:hover svg { transform: none; }
 }
+
+/* Learner growth */
+#growth { padding: var(--pad); font-variant-numeric: tabular-nums; }
+#growth .panel-head { padding: 0; gap: 12px; }
+#growth .panel-head p { margin-top: 4px; }
+#growth .segments { margin: 0; }
+#growth[aria-busy=true] { opacity: .72; }
+.growth-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 24px 0 18px; gap: 14px; }
+.growth-metrics div { display: grid; gap: 4px; align-content: space-between; border-left: 3px solid var(--line); padding-left: 12px; }
+.growth-metrics div:first-child { border-color: #459be6; }
+.growth-metrics div:nth-child(2) { border-color: #007562; }
+.growth-metrics span, .g-note,.g-axis,.g-grid { color: var(--muted); font-size: var(--note); }
+.growth-metrics strong { font-size: clamp(1.4rem,2.4vw,2rem); line-height: 1.16; letter-spacing: -.035em; }
+.growth-toolbar,.growth-key,.growth-key span,.g-axis { display:flex; align-items:center; justify-content: space-between; flex-wrap:wrap; gap:12px; }
+.growth-key { color:var(--ink-2);font-size:var(--note);font-weight:700; }
+.growth-key span { gap: 6px; }
+.g-bars:before,.g-line:before { content:''; width:14px;height:12px;background:var(--sky-print);border-radius:2px; }
+.g-line:before { height:3px; width:20px; background:#007562; }
+.growth-plot { position:relative; height:clamp(160px,16vw,232px); margin:26px 8px 10px 52px; touch-action:pan-y; cursor:crosshair; }
+.growth-plot svg:not(.sprite) { position:absolute; inset:0; width:100%;height:100%; overflow:visible;pointer-events:none; }
+.g-grid { height:25%;border-top:1px dashed var(--line);position:relative; }
+.g-grid:nth-child(5) { height:0; border-top-style:solid; }
+.g-grid span { position:absolute;right:calc(100% + 10px); transform:translateY(-50%);white-space:nowrap; font-size:var(--small); }
+.g-cursor { position:absolute;height:100%;top:0;left:var(--x);border-left:1px dashed var(--ink-2);pointer-events:none; }
+.g-cursor b { position:absolute;top:var(--y);width:12px;height:12px;border:2px solid white;background:var(--ink);border-radius:50%;transform:translate(-55%,-50%); }
+.g-axis { margin-left:48px; gap:4px; font-size:var(--small); }
+.g-readout { font-weight:700;font-size:var(--note);margin:16px 0 12px;padding:10px 14px; border-radius:var(--radius);background:var(--surface-2); }
+#growth summary,#product-editor summary { font-weight:750;color:var(--brand);padding:12px 0;min-height:44px; }
+.g-table { overflow:auto;max-height:300px; }
+.g-table table { width:100%;border-collapse:collapse;white-space:nowrap; }
+.g-table :is(th,td) { font-size:var(--note);text-align:right;padding:8px;border-bottom:1px solid var(--line); }
+.g-table th:first-child { text-align:left; }
+.g-table thead th { position:sticky;top:0;background:var(--surface-2); }
+
+/* Merchandise */
+.product-actions,.product-filters,.product-options,.product-upload {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.product-filters { padding:12px var(--pad); }
+#find-product { flex:1 1 210px; }
+#product-status { flex:0 1 200px; }
+#product-count,.product-info { padding:0 var(--pad) 14px; color:var(--muted); font-size:var(--note); }
+.product-line { display:grid;align-items:center;grid-template-columns:76px minmax(120px,1fr) auto auto auto;gap:16px;padding:14px var(--pad);border-top:1px solid var(--line); }
+.product-line h3 { overflow-wrap:anywhere; }
+.product-line:hover { background:var(--bg); }
+.product-line .product-actions { gap:4px; justify-content:end; }
+.product-thumb,#product-preview { display:block; width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radius);background-color:var(--bg);background-size:201%; }
+:is(.tile-0,.tile-1,.tile-2,.tile-3){background-image:url('/admin/goods.webp')}
+:is(.tile-4,.tile-5,.tile-6,.tile-7){background-image:url('/admin/play.webp')}
+.tile-1,.tile-5 { background-position:right top; }
+.tile-2,.tile-6 { background-position:left bottom; }
+.tile-3,.tile-7 { background-position:right bottom; }
+#product-editor {width:min(760px,100vw);}
+#product-editor form { grid-template-rows:auto minmax(0,1fr) auto; }
+#product-editor .sheet-body {gap:16px;}
+#product-editor .sheet-foot {align-items:center;flex-wrap:wrap;gap:8px;}
+#product-editor .sheet-foot > div {margin-left:auto;flex-wrap:wrap;}
+#product-editor .sheet-foot p:empty {display:none;}
+#product-editor .sheet-foot p:not(:empty) {flex:1 1 190px;}
+#product-preview { width:112px;display:grid;place-items:center; }
+#product-preview svg { width:40px;height:40px; }
+.product-upload .field {flex:1 1 180px;}
+.product-options {gap:4px 18px;}
+.product-options label {display:flex;align-items:center;gap:8px;min-height:44px;font-weight:650;}
+.product-options input {width:20px;height:20px;accent-color:var(--brand);}
+.product-tiles,.product-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.product-tiles {grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.product-tiles button {padding:3px;border:2px solid transparent;border-radius:12px;}
+.product-tiles button[aria-pressed=true] {border-color:var(--brand);}
+@media(max-width:1110px) {
+  .product-line {grid-template-columns:72px minmax(0,1fr) auto auto;}
+  .product-line .product-actions { grid-column:2/-1;justify-content:start; }
+}
+@media(max-width:680px) {
+  .growth-metrics {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #growth .segments {flex-wrap:wrap;width:100%;}
+  #growth .segments button {padding:4px 6px;}
+  #growth .growth-toolbar .segments button {font-size:var(--small);}
+  .g-axis {margin-left:28px;}
+  .g-readout {min-height:64px;}
+  .product-line {grid-template-columns:68px minmax(0,1fr);gap:8px 12px;}
+  .product-line .badge {justify-self:start;}
+  .product-line .product-actions {grid-column:1/-1; flex-wrap:wrap;}
+  #product-editor .product-grid {grid-template-columns:1fr;}
+  #product-editor .sheet-body {padding:16px;}
+  #product-editor .sheet-foot {padding:10px 12px;}
+  #product-editor .btn {padding:8px;}
+  #product-status {flex:1 1 140px;}
+}
