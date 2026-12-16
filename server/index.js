@@ -1,3 +1,4 @@
+import { installFrench } from './french.js';
 import http from 'node:http';
 import pg from 'pg';
 import { Store } from './store.js';
@@ -12,7 +13,7 @@ if (new URL(origin).origin !== origin || production && !origin.startsWith('https
 const pool = new pg.Pool({connectionString:process.env.DATABASE_URL,max:10,connectionTimeoutMillis:10000,statement_timeout:15000});
 pool.on('error', error => console.error('Database pool error:',error.code || error.name));
 const store = new Store(pool);
-await store.initialize({email:process.env.ADMIN_EMAIL,password:process.env.ADMIN_PASSWORD});
+await store.initialize({email:process.env.ADMIN_EMAIL,password:process.env.ADMIN_PASSWORD,courses:[installFrench]});
 const google = createGoogleAuth({clientId:process.env.GOOGLE_CLIENT_ID, clientSecret:process.env.GOOGLE_CLIENT_SECRET, redirectUri:process.env.GOOGLE_REDIRECT_URI});
 const server = http.createServer({requestTimeout:30000,headersTimeout:15000},createApp(store,{origin,production,google,sendReset}));
 server.listen(Number(process.env.PORT || 3000),'0.0.0.0',()=>console.log(`Loba Studio listening on port ${process.env.PORT || 3000}`));

@@ -1,0 +1,3168 @@
+{
+  "language": {
+    "code": "fr",
+    "name_fr": "Français",
+    "name_en": "French",
+    "greeting": "Bonjour",
+    "cheer": "Bravo !",
+    "region_fr": "RDC, Congo-Brazzaville, France, Belgique, Canada",
+    "region_en": "DRC, Republic of the Congo, France, Belgium, Canada",
+    "position": 4,
+    "published": true,
+    "color": "#3456ba"
+  },
+  "lessons": [
+    {
+      "id": "99df772a-a4b6-5c6d-a912-27cbca058ab9",
+      "position": 1,
+      "language": "fr",
+      "title": "Les salutations",
+      "titleEn": "Saying hello",
+      "icon": "👋",
+      "tip": "Use bonsoir when you arrive in the evening and bonne nuit before bed.",
+      "words": [
+        {
+          "term": "bonjour",
+          "en": "hello",
+          "fr": "salutation du jour",
+          "example": "Bonjour tout le monde",
+          "exampleEn": "Hello everyone",
+          "exampleFr": "Salue tout le groupe le jour"
+        },
+        {
+          "term": "bonsoir",
+          "en": "good evening",
+          "fr": "salutation du soir",
+          "example": "Bonsoir madame",
+          "exampleEn": "Good evening ma’am",
+          "exampleFr": "Salue une dame le soir"
+        },
+        {
+          "term": "salut",
+          "en": "hi",
+          "fr": "entre amis"
+        },
+        {
+          "term": "merci",
+          "en": "thank you",
+          "fr": "pour remercier",
+          "example": "Merci beaucoup",
+          "exampleEn": "Thank you very much",
+          "exampleFr": "Remercie chaleureusement"
+        },
+        {
+          "term": "au revoir",
+          "en": "goodbye",
+          "fr": "en partant"
+        },
+        {
+          "term": "à demain",
+          "en": "see you tomorrow",
+          "fr": "rendez-vous le lendemain"
+        },
+        {
+          "term": "bonne nuit",
+          "en": "good night",
+          "fr": "avant de dormir"
+        },
+        {
+          "term": "bienvenue",
+          "en": "welcome",
+          "fr": "pour accueillir",
+          "example": "Bienvenue à Kinshasa",
+          "exampleEn": "Welcome to Kinshasa",
+          "exampleFr": "Accueille quelqu’un dans la capitale de la RDC"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Bonjour tout le monde",
+          "en": "Hello everyone",
+          "fr": "Salue tout le groupe le jour",
+          "distractors": [
+            "bonsoir",
+            "salut",
+            "merci"
+          ]
+        },
+        {
+          "answer": "Bonsoir madame",
+          "en": "Good evening ma’am",
+          "fr": "Salue une dame le soir",
+          "distractors": [
+            "salut",
+            "merci",
+            "bienvenue"
+          ]
+        },
+        {
+          "answer": "Merci beaucoup",
+          "en": "Thank you very much",
+          "fr": "Remercie chaleureusement",
+          "distractors": [
+            "salut",
+            "bienvenue",
+            "bonjour"
+          ]
+        },
+        {
+          "answer": "Bienvenue à Kinshasa",
+          "en": "Welcome to Kinshasa",
+          "fr": "Accueille quelqu’un dans la capitale de la RDC",
+          "distractors": [
+            "merci",
+            "bonjour",
+            "bonsoir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5da247e-a8a9-59bc-bb2a-7fe50411fa32",
+      "position": 2,
+      "language": "fr",
+      "title": "Faire connaissance",
+      "titleEn": "Introducing yourself",
+      "icon": "🙋",
+      "tip": "Use tu with a friend and vous with someone you are addressing formally.",
+      "words": [
+        {
+          "term": "je m’appelle",
+          "en": "my name is",
+          "fr": "pour dire son prénom",
+          "example": "Je m’appelle Chris",
+          "exampleEn": "My name is Chris",
+          "exampleFr": "Présente-toi sous le prénom de Chris"
+        },
+        {
+          "term": "le prénom",
+          "en": "first name",
+          "fr": "nom personnel"
+        },
+        {
+          "term": "le nom de famille",
+          "en": "last name",
+          "fr": "nom transmis"
+        },
+        {
+          "term": "je suis",
+          "en": "I am",
+          "fr": "être à la première personne"
+        },
+        {
+          "term": "tu es",
+          "en": "you are (informal)",
+          "fr": "être avec tu"
+        },
+        {
+          "term": "vous êtes",
+          "en": "you are (formal or plural)",
+          "fr": "être avec vous",
+          "example": "Vous êtes de Kinshasa ?",
+          "exampleEn": "Are you from Kinshasa?",
+          "exampleFr": "Demande poliment si la personne vient de Kinshasa"
+        },
+        {
+          "term": "enchanté",
+          "en": "pleased to meet you",
+          "fr": "formule de présentation masculine"
+        },
+        {
+          "term": "et toi",
+          "en": "and you (informal)",
+          "fr": "pour retourner la question"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Je m’appelle Chris",
+          "en": "My name is Chris",
+          "fr": "Présente-toi sous le prénom de Chris",
+          "distractors": [
+            "enchanté",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Quel est ton prénom ?",
+          "en": "What is your first name?",
+          "fr": "Demande à un ami comment il s’appelle",
+          "distractors": [
+            "enchanté",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Je viens de Goma",
+          "en": "I am from Goma",
+          "fr": "Dis que tu viens de Goma",
+          "distractors": [
+            "enchanté",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Vous êtes de Kinshasa ?",
+          "en": "Are you from Kinshasa?",
+          "fr": "Demande poliment si la personne vient de Kinshasa",
+          "distractors": [
+            "enchanté",
+            "avec",
+            "pour"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fbcf68eb-190d-51b8-a677-376ba2666ff0",
+      "position": 3,
+      "language": "fr",
+      "title": "La politesse",
+      "titleEn": "Being polite",
+      "icon": "🙏",
+      "tip": "S’il te plaît goes with tu. S’il vous plaît goes with vous.",
+      "words": [
+        {
+          "term": "oui",
+          "en": "yes",
+          "fr": "réponse affirmative",
+          "example": "Oui merci",
+          "exampleEn": "Yes thank you",
+          "exampleFr": "Accepte et remercie"
+        },
+        {
+          "term": "non",
+          "en": "no",
+          "fr": "réponse négative",
+          "example": "Non merci",
+          "exampleEn": "No thank you",
+          "exampleFr": "Refuse et remercie"
+        },
+        {
+          "term": "s’il vous plaît",
+          "en": "please (formal)",
+          "fr": "demande polie avec vous",
+          "example": "Un café s’il vous plaît",
+          "exampleEn": "A coffee please",
+          "exampleFr": "Demande poliment un café"
+        },
+        {
+          "term": "s’il te plaît",
+          "en": "please (informal)",
+          "fr": "demande polie avec tu",
+          "example": "Un instant s’il te plaît",
+          "exampleEn": "One moment please",
+          "exampleFr": "Demande à un ami de patienter un moment"
+        },
+        {
+          "term": "de rien",
+          "en": "you’re welcome",
+          "fr": "réponse à merci"
+        },
+        {
+          "term": "pardon",
+          "en": "sorry",
+          "fr": "petite excuse"
+        },
+        {
+          "term": "excusez-moi",
+          "en": "excuse me",
+          "fr": "pour attirer l’attention"
+        },
+        {
+          "term": "d’accord",
+          "en": "okay",
+          "fr": "pour accepter"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Oui merci",
+          "en": "Yes thank you",
+          "fr": "Accepte et remercie",
+          "distractors": [
+            "non",
+            "pardon",
+            "excusez-moi"
+          ]
+        },
+        {
+          "answer": "Non merci",
+          "en": "No thank you",
+          "fr": "Refuse et remercie",
+          "distractors": [
+            "pardon",
+            "excusez-moi",
+            "d’accord"
+          ]
+        },
+        {
+          "answer": "Un café s’il vous plaît",
+          "en": "A coffee please",
+          "fr": "Demande poliment un café",
+          "distractors": [
+            "pardon",
+            "excusez-moi",
+            "d’accord"
+          ]
+        },
+        {
+          "answer": "Un instant s’il te plaît",
+          "en": "One moment please",
+          "fr": "Demande à un ami de patienter un moment",
+          "distractors": [
+            "pardon",
+            "excusez-moi",
+            "d’accord"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e2d659c9-63e2-5558-853e-7db72360132f",
+      "position": 4,
+      "language": "fr",
+      "title": "Ma famille",
+      "titleEn": "My family",
+      "icon": "👪",
+      "tip": "Choose mon, ma or mes to match the noun that follows, regardless of who is speaking.",
+      "words": [
+        {
+          "term": "ma mère",
+          "en": "my mother",
+          "fr": "ma maman",
+          "example": "Voici ma mère",
+          "exampleEn": "Here is my mother",
+          "exampleFr": "Présente ta maman"
+        },
+        {
+          "term": "mon père",
+          "en": "my father",
+          "fr": "mon papa"
+        },
+        {
+          "term": "ma sœur",
+          "en": "my sister",
+          "fr": "fille des mêmes parents que moi",
+          "example": "Ma sœur arrive demain",
+          "exampleEn": "My sister arrives tomorrow",
+          "exampleFr": "Annonce la venue de ta sœur le lendemain"
+        },
+        {
+          "term": "mon frère",
+          "en": "my brother",
+          "fr": "garçon des mêmes parents que moi",
+          "example": "Mon frère est ici",
+          "exampleEn": "My brother is here",
+          "exampleFr": "Dis que ton frère se trouve sur place"
+        },
+        {
+          "term": "ma fille",
+          "en": "my daughter",
+          "fr": "mon enfant de sexe féminin"
+        },
+        {
+          "term": "mon fils",
+          "en": "my son",
+          "fr": "mon enfant de sexe masculin"
+        },
+        {
+          "term": "mes parents",
+          "en": "my parents",
+          "fr": "mon père et ma mère",
+          "example": "Mes parents sont à Matadi",
+          "exampleEn": "My parents are in Matadi",
+          "exampleFr": "Indique que tes parents se trouvent à Matadi"
+        },
+        {
+          "term": "mes enfants",
+          "en": "my children",
+          "fr": "mes fils et mes filles"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Voici ma mère",
+          "en": "Here is my mother",
+          "fr": "Présente ta maman",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "Mon frère est ici",
+          "en": "My brother is here",
+          "fr": "Dis que ton frère se trouve sur place",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "Ma sœur arrive demain",
+          "en": "My sister arrives tomorrow",
+          "fr": "Annonce la venue de ta sœur le lendemain",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "Mes parents sont à Matadi",
+          "en": "My parents are in Matadi",
+          "fr": "Indique que tes parents se trouvent à Matadi",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "39da6563-3767-5324-9d51-3a3869244ee6",
+      "position": 5,
+      "language": "fr",
+      "title": "Chez nous",
+      "titleEn": "At home",
+      "icon": "🏡",
+      "tip": "Use dans for inside and sur for on top of something.",
+      "words": [
+        {
+          "term": "la maison",
+          "en": "house",
+          "fr": "habitation"
+        },
+        {
+          "term": "la porte",
+          "en": "door",
+          "fr": "entrée à ouvrir",
+          "example": "Ferme la porte",
+          "exampleEn": "Close the door",
+          "exampleFr": "Demande à un ami de fermer la porte"
+        },
+        {
+          "term": "la fenêtre",
+          "en": "window",
+          "fr": "ouverture vitrée",
+          "example": "Ouvre la fenêtre",
+          "exampleEn": "Open the window",
+          "exampleFr": "Demande à un ami d’ouvrir la fenêtre"
+        },
+        {
+          "term": "la cuisine",
+          "en": "kitchen",
+          "fr": "pièce pour préparer les repas"
+        },
+        {
+          "term": "la chambre",
+          "en": "bedroom",
+          "fr": "pièce pour dormir",
+          "example": "Le lit est dans la chambre",
+          "exampleEn": "The bed is in the bedroom",
+          "exampleFr": "Indique dans quelle pièce se trouve le lit"
+        },
+        {
+          "term": "le lit",
+          "en": "bed",
+          "fr": "meuble pour dormir",
+          "example": "Le lit est dans la chambre",
+          "exampleEn": "The bed is in the bedroom",
+          "exampleFr": "Indique dans quelle pièce se trouve le lit"
+        },
+        {
+          "term": "la table",
+          "en": "table",
+          "fr": "meuble pour les repas",
+          "example": "La chaise est près de la table",
+          "exampleEn": "The chair is near the table",
+          "exampleFr": "Situe la chaise à côté de la table"
+        },
+        {
+          "term": "la chaise",
+          "en": "chair",
+          "fr": "siège à dossier",
+          "example": "La chaise est près de la table",
+          "exampleEn": "The chair is near the table",
+          "exampleFr": "Situe la chaise à côté de la table"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Ferme la porte",
+          "en": "Close the door",
+          "fr": "Demande à un ami de fermer la porte",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "Ouvre la fenêtre",
+          "en": "Open the window",
+          "fr": "Demande à un ami d’ouvrir la fenêtre",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "Le lit est dans la chambre",
+          "en": "The bed is in the bedroom",
+          "fr": "Indique dans quelle pièce se trouve le lit",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "La chaise est près de la table",
+          "en": "The chair is near the table",
+          "fr": "Situe la chaise à côté de la table",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2b086c8-174b-5acc-81dd-31254d31b207",
+      "position": 6,
+      "language": "fr",
+      "title": "De zéro à dix",
+      "titleEn": "Zero to ten",
+      "icon": "🔢",
+      "tip": "Une goes with a feminine noun. Compare un frère and une sœur.",
+      "words": [
+        {
+          "term": "zéro",
+          "en": "zero",
+          "fr": "0"
+        },
+        {
+          "term": "un",
+          "en": "one",
+          "fr": "1"
+        },
+        {
+          "term": "deux",
+          "en": "two",
+          "fr": "2",
+          "example": "J’ai deux frères",
+          "exampleEn": "I have two brothers",
+          "exampleFr": "Dis que tu as 2 frères"
+        },
+        {
+          "term": "trois",
+          "en": "three",
+          "fr": "3",
+          "example": "Il y a trois chaises",
+          "exampleEn": "There are three chairs",
+          "exampleFr": "Indique la présence de 3 chaises"
+        },
+        {
+          "term": "quatre",
+          "en": "four",
+          "fr": "4"
+        },
+        {
+          "term": "cinq",
+          "en": "five",
+          "fr": "5",
+          "example": "Nous sommes cinq",
+          "exampleEn": "There are five of us",
+          "exampleFr": "Dis que votre groupe compte 5 personnes"
+        },
+        {
+          "term": "six",
+          "en": "6",
+          "fr": "5 + 1"
+        },
+        {
+          "term": "sept",
+          "en": "seven",
+          "fr": "7"
+        },
+        {
+          "term": "huit",
+          "en": "eight",
+          "fr": "8"
+        },
+        {
+          "term": "neuf",
+          "en": "nine",
+          "fr": "9"
+        },
+        {
+          "term": "dix",
+          "en": "ten",
+          "fr": "10",
+          "example": "Elle a dix ans",
+          "exampleEn": "She is ten years old",
+          "exampleFr": "Indique son âge, 10 ans"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "J’ai deux frères",
+          "en": "I have two brothers",
+          "fr": "Dis que tu as 2 frères",
+          "distractors": [
+            "zéro",
+            "un",
+            "trois"
+          ]
+        },
+        {
+          "answer": "Il y a trois chaises",
+          "en": "There are three chairs",
+          "fr": "Indique la présence de 3 chaises",
+          "distractors": [
+            "un",
+            "deux",
+            "quatre"
+          ]
+        },
+        {
+          "answer": "Nous sommes cinq",
+          "en": "There are five of us",
+          "fr": "Dis que votre groupe compte 5 personnes",
+          "distractors": [
+            "deux",
+            "trois",
+            "quatre"
+          ]
+        },
+        {
+          "answer": "Elle a dix ans",
+          "en": "She is ten years old",
+          "fr": "Indique son âge, 10 ans",
+          "distractors": [
+            "trois",
+            "quatre",
+            "cinq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fe570d76-9427-55d5-8ac5-72c9269be509",
+      "position": 7,
+      "language": "fr",
+      "title": "À table",
+      "titleEn": "Sharing a meal",
+      "icon": "🍽️",
+      "tip": "Use du, de la or de l’ for an unspecified amount of food or drink.",
+      "words": [
+        {
+          "term": "le riz",
+          "en": "rice",
+          "fr": "céréale en petits grains"
+        },
+        {
+          "term": "le poisson",
+          "en": "fish",
+          "fr": "animal à nageoires"
+        },
+        {
+          "term": "le poulet",
+          "en": "chicken",
+          "fr": "volaille"
+        },
+        {
+          "term": "le pain",
+          "en": "bread",
+          "fr": "aliment à base de farine",
+          "example": "Voici le pain et le lait",
+          "exampleEn": "Here are the bread and milk",
+          "exampleFr": "Présente le pain avec le lait"
+        },
+        {
+          "term": "l’eau",
+          "en": "water",
+          "fr": "boisson sans couleur",
+          "example": "Je bois de l’eau",
+          "exampleEn": "I drink water",
+          "exampleFr": "Dis que tu bois de l’eau"
+        },
+        {
+          "term": "le lait",
+          "en": "milk",
+          "fr": "boisson blanche",
+          "example": "Voici le pain et le lait",
+          "exampleEn": "Here are the bread and milk",
+          "exampleFr": "Présente le pain avec le lait"
+        },
+        {
+          "term": "la banane",
+          "en": "banana",
+          "fr": "fruit jaune courbé"
+        },
+        {
+          "term": "les haricots",
+          "en": "beans",
+          "fr": "graines de légumineuses"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Je bois de l’eau",
+          "en": "I drink water",
+          "fr": "Dis que tu bois de l’eau",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "Nous mangeons du riz",
+          "en": "We eat rice",
+          "fr": "Dis que vous mangez du riz",
+          "distractors": [
+            "l’eau",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Tu veux du poisson ?",
+          "en": "Do you want some fish?",
+          "fr": "Propose du poisson à un ami",
+          "distractors": [
+            "l’eau",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Voici le pain et le lait",
+          "en": "Here are the bread and milk",
+          "fr": "Présente le pain avec le lait",
+          "distractors": [
+            "l’eau",
+            "avec",
+            "pour"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6ee18ab8-ac01-5f4f-8752-5b7e261514bc",
+      "position": 8,
+      "language": "fr",
+      "title": "Au marché",
+      "titleEn": "At the market",
+      "icon": "🛒",
+      "tip": "Combien asks about price or quantity. Add de before a noun when asking how many.",
+      "words": [
+        {
+          "term": "le marché",
+          "en": "market",
+          "fr": "lieu avec des étals"
+        },
+        {
+          "term": "le prix",
+          "en": "price",
+          "fr": "somme demandée"
+        },
+        {
+          "term": "combien",
+          "en": "how much",
+          "fr": "question de quantité",
+          "example": "Combien coûte ce sac ?",
+          "exampleEn": "How much is this bag?",
+          "exampleFr": "Demande le prix du sac"
+        },
+        {
+          "term": "un kilo",
+          "en": "a kilogram",
+          "fr": "mille grammes",
+          "example": "Je voudrais un kilo de riz",
+          "exampleEn": "I would like a kilogram of rice",
+          "exampleFr": "Demande poliment 1 kg de riz"
+        },
+        {
+          "term": "un sac",
+          "en": "a bag",
+          "fr": "pour porter les achats"
+        },
+        {
+          "term": "la monnaie",
+          "en": "change",
+          "fr": "argent rendu",
+          "example": "Gardez la monnaie",
+          "exampleEn": "Keep the change",
+          "exampleFr": "Laisse le reste au vendeur"
+        },
+        {
+          "term": "cher",
+          "en": "expensive",
+          "fr": "à prix élevé",
+          "example": "C’est trop cher",
+          "exampleEn": "It is too expensive",
+          "exampleFr": "Dis que le prix est excessif"
+        },
+        {
+          "term": "moins cher",
+          "en": "cheaper",
+          "fr": "à prix réduit"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Combien coûte ce sac ?",
+          "en": "How much is this bag?",
+          "fr": "Demande le prix du sac",
+          "distractors": [
+            "cher",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Je voudrais un kilo de riz",
+          "en": "I would like a kilogram of rice",
+          "fr": "Demande poliment 1 kg de riz",
+          "distractors": [
+            "combien",
+            "cher",
+            "avec"
+          ]
+        },
+        {
+          "answer": "C’est trop cher",
+          "en": "It is too expensive",
+          "fr": "Dis que le prix est excessif",
+          "distractors": [
+            "combien",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Gardez la monnaie",
+          "en": "Keep the change",
+          "fr": "Laisse le reste au vendeur",
+          "distractors": [
+            "cher",
+            "combien",
+            "avec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1239d8f9-bd61-54a1-a445-336499647435",
+      "position": 9,
+      "language": "fr",
+      "title": "Compter et payer",
+      "titleEn": "Counting and paying",
+      "icon": "💵",
+      "tip": "For 21, join vingt and un with et. For 22, say vingt-deux.",
+      "words": [
+        {
+          "term": "onze",
+          "en": "eleven",
+          "fr": "11"
+        },
+        {
+          "term": "douze",
+          "en": "twelve",
+          "fr": "12"
+        },
+        {
+          "term": "treize",
+          "en": "thirteen",
+          "fr": "13"
+        },
+        {
+          "term": "quatorze",
+          "en": "fourteen",
+          "fr": "14"
+        },
+        {
+          "term": "quinze",
+          "en": "fifteen",
+          "fr": "15",
+          "example": "J’ai quinze ans",
+          "exampleEn": "I am fifteen years old",
+          "exampleFr": "Donne ton âge, 15 ans"
+        },
+        {
+          "term": "seize",
+          "en": "sixteen",
+          "fr": "16"
+        },
+        {
+          "term": "dix-sept",
+          "en": "seventeen",
+          "fr": "17"
+        },
+        {
+          "term": "dix-huit",
+          "en": "eighteen",
+          "fr": "18"
+        },
+        {
+          "term": "dix-neuf",
+          "en": "nineteen",
+          "fr": "19"
+        },
+        {
+          "term": "vingt",
+          "en": "twenty",
+          "fr": "20",
+          "example": "Il reste vingt minutes",
+          "exampleEn": "There are twenty minutes left",
+          "exampleFr": "Annonce les 20 minutes restantes"
+        },
+        {
+          "term": "trente",
+          "en": "thirty",
+          "fr": "30"
+        },
+        {
+          "term": "quarante",
+          "en": "forty",
+          "fr": "40"
+        },
+        {
+          "term": "cinquante",
+          "en": "fifty",
+          "fr": "50"
+        },
+        {
+          "term": "cent",
+          "en": "one hundred",
+          "fr": "100",
+          "example": "Voici cent francs",
+          "exampleEn": "Here are one hundred francs",
+          "exampleFr": "Tends 100 francs à quelqu’un"
+        },
+        {
+          "term": "mille",
+          "en": "one thousand",
+          "fr": "1 000",
+          "example": "Ça coûte mille francs",
+          "exampleEn": "It costs a thousand francs",
+          "exampleFr": "Indique le prix de 1 000 francs"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "J’ai quinze ans",
+          "en": "I am fifteen years old",
+          "fr": "Donne ton âge, 15 ans",
+          "distractors": [
+            "onze",
+            "douze",
+            "treize"
+          ]
+        },
+        {
+          "answer": "Il reste vingt minutes",
+          "en": "There are twenty minutes left",
+          "fr": "Annonce les 20 minutes restantes",
+          "distractors": [
+            "douze",
+            "treize",
+            "quatorze"
+          ]
+        },
+        {
+          "answer": "Ça coûte mille francs",
+          "en": "It costs a thousand francs",
+          "fr": "Indique le prix de 1 000 francs",
+          "distractors": [
+            "treize",
+            "quatorze",
+            "quinze"
+          ]
+        },
+        {
+          "answer": "Voici cent francs",
+          "en": "Here are one hundred francs",
+          "fr": "Tends 100 francs à quelqu’un",
+          "distractors": [
+            "quatorze",
+            "quinze",
+            "seize"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "60b85c62-5cbc-5d5d-91a0-39bfeed839a3",
+      "position": 10,
+      "language": "fr",
+      "title": "Quelle heure est-il ?",
+      "titleEn": "Telling time",
+      "icon": "🕒",
+      "tip": "Say une heure for one o’clock and use heures after other numbers.",
+      "words": [
+        {
+          "term": "une heure",
+          "en": "one o’clock",
+          "fr": "1 h",
+          "example": "Il est une heure et demie",
+          "exampleEn": "It is half past one",
+          "exampleFr": "Annonce 1 h 30"
+        },
+        {
+          "term": "midi",
+          "en": "noon",
+          "fr": "12 h",
+          "example": "Il est midi",
+          "exampleEn": "It is noon",
+          "exampleFr": "Annonce 12 h"
+        },
+        {
+          "term": "minuit",
+          "en": "midnight",
+          "fr": "0 h"
+        },
+        {
+          "term": "et quart",
+          "en": "quarter past",
+          "fr": "quinze minutes après",
+          "example": "Il est trois heures et quart",
+          "exampleEn": "It is a quarter past three",
+          "exampleFr": "Annonce 3 h 15"
+        },
+        {
+          "term": "et demie",
+          "en": "half past",
+          "fr": "trente minutes après",
+          "example": "Il est une heure et demie",
+          "exampleEn": "It is half past one",
+          "exampleFr": "Annonce 1 h 30"
+        },
+        {
+          "term": "moins le quart",
+          "en": "quarter to",
+          "fr": "quinze minutes avant"
+        },
+        {
+          "term": "tôt",
+          "en": "early",
+          "fr": "avant l’heure habituelle",
+          "example": "Le bus arrive tôt",
+          "exampleEn": "The bus arrives early",
+          "exampleFr": "Dis que le bus arrive de bonne heure"
+        },
+        {
+          "term": "tard",
+          "en": "late",
+          "fr": "après l’heure habituelle"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Il est midi",
+          "en": "It is noon",
+          "fr": "Annonce 12 h",
+          "distractors": [
+            "minuit",
+            "tôt",
+            "tard"
+          ]
+        },
+        {
+          "answer": "Il est trois heures et quart",
+          "en": "It is a quarter past three",
+          "fr": "Annonce 3 h 15",
+          "distractors": [
+            "midi",
+            "minuit",
+            "tôt"
+          ]
+        },
+        {
+          "answer": "Il est une heure et demie",
+          "en": "It is half past one",
+          "fr": "Annonce 1 h 30",
+          "distractors": [
+            "minuit",
+            "tôt",
+            "tard"
+          ]
+        },
+        {
+          "answer": "Le bus arrive tôt",
+          "en": "The bus arrives early",
+          "fr": "Dis que le bus arrive de bonne heure",
+          "distractors": [
+            "tard",
+            "midi",
+            "minuit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a923e9fc-5e3f-5019-aa25-9d12f5c7b6bf",
+      "position": 11,
+      "language": "fr",
+      "title": "La semaine",
+      "titleEn": "Days and dates",
+      "icon": "📅",
+      "tip": "Use lundi for this coming Monday and le lundi for a Monday routine.",
+      "words": [
+        {
+          "term": "lundi",
+          "en": "Monday",
+          "fr": "après dimanche",
+          "example": "On se voit lundi",
+          "exampleEn": "See you on Monday",
+          "exampleFr": "Propose de se retrouver lundi"
+        },
+        {
+          "term": "mardi",
+          "en": "Tuesday",
+          "fr": "après lundi",
+          "example": "Je travaille le mardi",
+          "exampleEn": "I work on Tuesdays",
+          "exampleFr": "Indique ton activité professionnelle chaque mardi"
+        },
+        {
+          "term": "mercredi",
+          "en": "Wednesday",
+          "fr": "entre mardi et jeudi"
+        },
+        {
+          "term": "jeudi",
+          "en": "Thursday",
+          "fr": "avant vendredi"
+        },
+        {
+          "term": "vendredi",
+          "en": "Friday",
+          "fr": "après jeudi"
+        },
+        {
+          "term": "samedi",
+          "en": "Saturday",
+          "fr": "avant dimanche",
+          "example": "Le marché ouvre samedi",
+          "exampleEn": "The market opens on Saturday",
+          "exampleFr": "Annonce l’ouverture du marché samedi"
+        },
+        {
+          "term": "dimanche",
+          "en": "Sunday",
+          "fr": "entre samedi et lundi",
+          "example": "Dimanche nous restons ici",
+          "exampleEn": "On Sunday we are staying here",
+          "exampleFr": "Dis que vous restez sur place dimanche"
+        },
+        {
+          "term": "la semaine",
+          "en": "week",
+          "fr": "sept jours"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "On se voit lundi",
+          "en": "See you on Monday",
+          "fr": "Propose de se retrouver lundi",
+          "distractors": [
+            "mardi",
+            "mercredi",
+            "jeudi"
+          ]
+        },
+        {
+          "answer": "Je travaille le mardi",
+          "en": "I work on Tuesdays",
+          "fr": "Indique ton activité professionnelle chaque mardi",
+          "distractors": [
+            "mercredi",
+            "jeudi",
+            "vendredi"
+          ]
+        },
+        {
+          "answer": "Le marché ouvre samedi",
+          "en": "The market opens on Saturday",
+          "fr": "Annonce l’ouverture du marché samedi",
+          "distractors": [
+            "mercredi",
+            "jeudi",
+            "vendredi"
+          ]
+        },
+        {
+          "answer": "Dimanche nous restons ici",
+          "en": "On Sunday we are staying here",
+          "fr": "Dis que vous restez sur place dimanche",
+          "distractors": [
+            "jeudi",
+            "vendredi",
+            "samedi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3fa5e512-935f-5f93-9ea6-631f28ff4a93",
+      "position": 12,
+      "language": "fr",
+      "title": "Ma journée",
+      "titleEn": "Daily routines",
+      "icon": "🌅",
+      "tip": "With reflexive verbs, change se to me after je and to te after tu.",
+      "words": [
+        {
+          "term": "se réveiller",
+          "en": "to wake up",
+          "fr": "sortir du sommeil"
+        },
+        {
+          "term": "se lever",
+          "en": "to get up",
+          "fr": "quitter le lit"
+        },
+        {
+          "term": "se laver",
+          "en": "to wash oneself",
+          "fr": "faire sa toilette"
+        },
+        {
+          "term": "s’habiller",
+          "en": "to get dressed",
+          "fr": "mettre ses vêtements"
+        },
+        {
+          "term": "partir",
+          "en": "to leave",
+          "fr": "quitter un lieu"
+        },
+        {
+          "term": "rentrer",
+          "en": "to come home",
+          "fr": "revenir chez soi"
+        },
+        {
+          "term": "dîner",
+          "en": "to have dinner",
+          "fr": "prendre le repas du soir"
+        },
+        {
+          "term": "se coucher",
+          "en": "to go to bed",
+          "fr": "aller au lit"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Je me lève à six heures",
+          "en": "I get up at six",
+          "fr": "Dis que tu quittes le lit à 6 h",
+          "distractors": [
+            "s’habiller",
+            "partir",
+            "rentrer"
+          ]
+        },
+        {
+          "answer": "Tu te laves le matin",
+          "en": "You wash in the morning",
+          "fr": "Parle de la toilette matinale de ton ami",
+          "distractors": [
+            "s’habiller",
+            "partir",
+            "rentrer"
+          ]
+        },
+        {
+          "answer": "Je rentre à midi",
+          "en": "I come home at noon",
+          "fr": "Annonce ton retour à 12 h",
+          "distractors": [
+            "s’habiller",
+            "partir",
+            "rentrer"
+          ]
+        },
+        {
+          "answer": "Nous dînons ensemble",
+          "en": "We have dinner together",
+          "fr": "Dis que vous partagez le repas du soir",
+          "distractors": [
+            "s’habiller",
+            "partir",
+            "rentrer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7fed65df-e2c0-544d-9533-930d4e9ce59d",
+      "position": 13,
+      "language": "fr",
+      "title": "Trouver son chemin",
+      "titleEn": "Finding your way",
+      "icon": "📍",
+      "tip": "Use tournez for polite directions and tourne when speaking to a friend.",
+      "words": [
+        {
+          "term": "à gauche",
+          "en": "to the left",
+          "fr": "côté opposé à la droite",
+          "example": "Tournez à gauche",
+          "exampleEn": "Turn left",
+          "exampleFr": "Indique poliment le virage à gauche"
+        },
+        {
+          "term": "à droite",
+          "en": "to the right",
+          "fr": "côté opposé à la gauche"
+        },
+        {
+          "term": "tout droit",
+          "en": "straight ahead",
+          "fr": "sans tourner",
+          "example": "Allez tout droit",
+          "exampleEn": "Go straight ahead",
+          "exampleFr": "Invite à continuer sans tourner"
+        },
+        {
+          "term": "près de",
+          "en": "near",
+          "fr": "à côté de"
+        },
+        {
+          "term": "loin de",
+          "en": "far from",
+          "fr": "à grande distance de"
+        },
+        {
+          "term": "devant",
+          "en": "in front of",
+          "fr": "du côté de la façade",
+          "example": "Je suis devant la maison",
+          "exampleEn": "I am in front of the house",
+          "exampleFr": "Indique que tu attends du côté de la façade"
+        },
+        {
+          "term": "derrière",
+          "en": "behind",
+          "fr": "à l’arrière de"
+        },
+        {
+          "term": "en face de",
+          "en": "opposite",
+          "fr": "de l’autre côté"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Tournez à gauche",
+          "en": "Turn left",
+          "fr": "Indique poliment le virage à gauche",
+          "distractors": [
+            "devant",
+            "derrière",
+            "avec"
+          ]
+        },
+        {
+          "answer": "Allez tout droit",
+          "en": "Go straight ahead",
+          "fr": "Invite à continuer sans tourner",
+          "distractors": [
+            "devant",
+            "derrière",
+            "avec"
+          ]
+        },
+        {
+          "answer": "La gare est loin du marché",
+          "en": "The station is far from the market",
+          "fr": "Dis que la gare est à grande distance du marché",
+          "distractors": [
+            "devant",
+            "derrière",
+            "avec"
+          ]
+        },
+        {
+          "answer": "Je suis devant la maison",
+          "en": "I am in front of the house",
+          "fr": "Indique que tu attends du côté de la façade",
+          "distractors": [
+            "derrière",
+            "avec",
+            "pour"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "925aa505-8b91-58ac-9fa4-a746de06ac54",
+      "position": 14,
+      "language": "fr",
+      "title": "En ville",
+      "titleEn": "Getting around town",
+      "icon": "🚕",
+      "tip": "Travel en bus or en taxi. Use à pied for walking.",
+      "words": [
+        {
+          "term": "le bus",
+          "en": "bus",
+          "fr": "grand véhicule collectif",
+          "example": "Je prends le bus",
+          "exampleEn": "I take the bus",
+          "exampleFr": "Dis que tu voyages en bus"
+        },
+        {
+          "term": "le taxi",
+          "en": "taxi",
+          "fr": "voiture avec chauffeur"
+        },
+        {
+          "term": "l’arrêt",
+          "en": "stop",
+          "fr": "lieu où monte le passager",
+          "example": "Où est l’arrêt ?",
+          "exampleEn": "Where is the stop?",
+          "exampleFr": "Demande où attendre le bus"
+        },
+        {
+          "term": "le billet",
+          "en": "ticket",
+          "fr": "titre de transport"
+        },
+        {
+          "term": "la gare",
+          "en": "train station",
+          "fr": "lieu de départ des trains"
+        },
+        {
+          "term": "le trajet",
+          "en": "journey",
+          "fr": "parcours entre deux lieux"
+        },
+        {
+          "term": "à pied",
+          "en": "on foot",
+          "fr": "en marchant",
+          "example": "Nous allons à pied au marché",
+          "exampleEn": "We walk to the market",
+          "exampleFr": "Dis que vous marchez jusqu’au marché"
+        },
+        {
+          "term": "descendre",
+          "en": "to get off",
+          "fr": "quitter le véhicule"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Je prends le bus",
+          "en": "I take the bus",
+          "fr": "Dis que tu voyages en bus",
+          "distractors": [
+            "l’arrêt",
+            "descendre",
+            "avec"
+          ]
+        },
+        {
+          "answer": "Où est l’arrêt ?",
+          "en": "Where is the stop?",
+          "fr": "Demande où attendre le bus",
+          "distractors": [
+            "descendre",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Nous allons à pied au marché",
+          "en": "We walk to the market",
+          "fr": "Dis que vous marchez jusqu’au marché",
+          "distractors": [
+            "l’arrêt",
+            "descendre",
+            "avec"
+          ]
+        },
+        {
+          "answer": "Je descends ici",
+          "en": "I am getting off here",
+          "fr": "Annonce que tu quittes le véhicule ici",
+          "distractors": [
+            "descendre",
+            "l’arrêt",
+            "avec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca977711-5f71-589d-9261-1c653f520395",
+      "position": 15,
+      "language": "fr",
+      "title": "Quel temps fait-il ?",
+      "titleEn": "Talking about weather",
+      "icon": "☀️",
+      "tip": "Use il fait for temperature and il pleut for rain. The il here does not refer to a person.",
+      "words": [
+        {
+          "term": "il pleut",
+          "en": "it is raining",
+          "fr": "des gouttes tombent",
+          "example": "Il pleut à Bukavu",
+          "exampleEn": "It is raining in Bukavu",
+          "exampleFr": "Annonce de la pluie à Bukavu"
+        },
+        {
+          "term": "il fait chaud",
+          "en": "it is hot",
+          "fr": "température élevée",
+          "example": "Il fait chaud aujourd’hui",
+          "exampleEn": "It is hot today",
+          "exampleFr": "Décris la chaleur de cette journée"
+        },
+        {
+          "term": "il fait froid",
+          "en": "it is cold",
+          "fr": "température basse"
+        },
+        {
+          "term": "le soleil",
+          "en": "sun",
+          "fr": "astre du jour",
+          "example": "Le soleil revient",
+          "exampleEn": "The sun is coming back",
+          "exampleFr": "Annonce le retour du soleil"
+        },
+        {
+          "term": "le vent",
+          "en": "wind",
+          "fr": "air en mouvement"
+        },
+        {
+          "term": "un nuage",
+          "en": "a cloud",
+          "fr": "masse visible dans le ciel"
+        },
+        {
+          "term": "un orage",
+          "en": "a thunderstorm",
+          "fr": "pluie avec tonnerre"
+        },
+        {
+          "term": "un parapluie",
+          "en": "an umbrella",
+          "fr": "protection contre la pluie",
+          "example": "Prends un parapluie",
+          "exampleEn": "Take an umbrella",
+          "exampleFr": "Conseille à un ami de se protéger de la pluie"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Il pleut à Bukavu",
+          "en": "It is raining in Bukavu",
+          "fr": "Annonce de la pluie à Bukavu",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "Il fait chaud aujourd’hui",
+          "en": "It is hot today",
+          "fr": "Décris la chaleur de cette journée",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "Le soleil revient",
+          "en": "The sun is coming back",
+          "fr": "Annonce le retour du soleil",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "Prends un parapluie",
+          "en": "Take an umbrella",
+          "fr": "Conseille à un ami de se protéger de la pluie",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b41916f2-8677-555d-8400-eab4faa7c34c",
+      "position": 16,
+      "language": "fr",
+      "title": "Les vêtements",
+      "titleEn": "Clothes and colors",
+      "icon": "👕",
+      "tip": "Most color adjectives follow the noun. Compare un sac noir and une robe noire.",
+      "words": [
+        {
+          "term": "une chemise",
+          "en": "a shirt",
+          "fr": "haut à col",
+          "example": "Je porte une chemise rouge",
+          "exampleEn": "I am wearing a red shirt",
+          "exampleFr": "Décris ta chemise couleur tomate"
+        },
+        {
+          "term": "un pantalon",
+          "en": "trousers",
+          "fr": "vêtement à deux jambes"
+        },
+        {
+          "term": "une robe",
+          "en": "a dress",
+          "fr": "vêtement avec jupe intégrée"
+        },
+        {
+          "term": "des chaussures",
+          "en": "shoes",
+          "fr": "pour les pieds"
+        },
+        {
+          "term": "rouge",
+          "en": "red",
+          "fr": "couleur d’une tomate mûre",
+          "example": "Je porte une chemise rouge",
+          "exampleEn": "I am wearing a red shirt",
+          "exampleFr": "Décris ta chemise couleur tomate"
+        },
+        {
+          "term": "bleu",
+          "en": "blue",
+          "fr": "couleur du ciel clair",
+          "example": "Ce pantalon est bleu",
+          "exampleEn": "These trousers are blue",
+          "exampleFr": "Donne la couleur du pantalon, comme le ciel"
+        },
+        {
+          "term": "noir",
+          "en": "black",
+          "fr": "couleur du charbon"
+        },
+        {
+          "term": "blanc",
+          "en": "white",
+          "fr": "couleur du lait"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Je porte une chemise rouge",
+          "en": "I am wearing a red shirt",
+          "fr": "Décris ta chemise couleur tomate",
+          "distractors": [
+            "bleu",
+            "noir",
+            "blanc"
+          ]
+        },
+        {
+          "answer": "Ce pantalon est bleu",
+          "en": "These trousers are blue",
+          "fr": "Donne la couleur du pantalon, comme le ciel",
+          "distractors": [
+            "rouge",
+            "noir",
+            "blanc"
+          ]
+        },
+        {
+          "answer": "Elle aime la robe noire",
+          "en": "She likes the black dress",
+          "fr": "Dis qu’elle aime la robe couleur charbon",
+          "distractors": [
+            "rouge",
+            "bleu",
+            "noir"
+          ]
+        },
+        {
+          "answer": "Mes chaussures sont blanches",
+          "en": "My shoes are white",
+          "fr": "Décris tes chaussures couleur lait",
+          "distractors": [
+            "rouge",
+            "bleu",
+            "noir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3907366b-7694-5dfe-8e72-b303a20ebb3f",
+      "position": 17,
+      "language": "fr",
+      "title": "En classe",
+      "titleEn": "In the classroom",
+      "icon": "🏫",
+      "tip": "Use pouvez-vous to make a polite request. Follow it with the infinitive.",
+      "words": [
+        {
+          "term": "le cahier",
+          "en": "notebook",
+          "fr": "pages pour écrire"
+        },
+        {
+          "term": "le livre",
+          "en": "book",
+          "fr": "ouvrage à lire",
+          "example": "Ouvrez le livre",
+          "exampleEn": "Open the book",
+          "exampleFr": "Demande au groupe d’ouvrir le livre"
+        },
+        {
+          "term": "le stylo",
+          "en": "pen",
+          "fr": "outil pour écrire à l’encre"
+        },
+        {
+          "term": "la leçon",
+          "en": "lesson",
+          "fr": "partie du cours",
+          "example": "Je comprends la leçon",
+          "exampleEn": "I understand the lesson",
+          "exampleFr": "Dis que tu saisis le sens de la leçon"
+        },
+        {
+          "term": "une question",
+          "en": "a question",
+          "fr": "ce qu’on demande",
+          "example": "J’ai une question",
+          "exampleEn": "I have a question",
+          "exampleFr": "Signale que tu veux poser une question"
+        },
+        {
+          "term": "la réponse",
+          "en": "answer",
+          "fr": "ce qu’on dit en retour"
+        },
+        {
+          "term": "répéter",
+          "en": "to repeat",
+          "fr": "redire",
+          "example": "Pouvez-vous répéter ?",
+          "exampleEn": "Can you repeat that?",
+          "exampleFr": "Demande poliment de redire une chose"
+        },
+        {
+          "term": "comprendre",
+          "en": "to understand",
+          "fr": "saisir le sens"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Ouvrez le livre",
+          "en": "Open the book",
+          "fr": "Demande au groupe d’ouvrir le livre",
+          "distractors": [
+            "répéter",
+            "comprendre",
+            "avec"
+          ]
+        },
+        {
+          "answer": "J’ai une question",
+          "en": "I have a question",
+          "fr": "Signale que tu veux poser une question",
+          "distractors": [
+            "répéter",
+            "comprendre",
+            "avec"
+          ]
+        },
+        {
+          "answer": "Pouvez-vous répéter ?",
+          "en": "Can you repeat that?",
+          "fr": "Demande poliment de redire une chose",
+          "distractors": [
+            "comprendre",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Je comprends la leçon",
+          "en": "I understand the lesson",
+          "fr": "Dis que tu saisis le sens de la leçon",
+          "distractors": [
+            "répéter",
+            "comprendre",
+            "avec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "244e8921-99c4-5ed5-9ab6-35de44a1830f",
+      "position": 18,
+      "language": "fr",
+      "title": "Au travail",
+      "titleEn": "At work",
+      "icon": "💼",
+      "tip": "Use à for a meeting time and avant for a deadline.",
+      "words": [
+        {
+          "term": "le bureau",
+          "en": "office",
+          "fr": "lieu de travail"
+        },
+        {
+          "term": "la réunion",
+          "en": "meeting",
+          "fr": "rassemblement de collègues",
+          "example": "La réunion commence à neuf heures",
+          "exampleEn": "The meeting starts at nine",
+          "exampleFr": "Indique le début de la réunion à 9 h"
+        },
+        {
+          "term": "le dossier",
+          "en": "file",
+          "fr": "ensemble de documents",
+          "example": "Je vais envoyer le dossier",
+          "exampleEn": "I am going to send the file",
+          "exampleFr": "Annonce ton intention d’envoyer le dossier"
+        },
+        {
+          "term": "le projet",
+          "en": "project",
+          "fr": "travail prévu"
+        },
+        {
+          "term": "une collègue",
+          "en": "a female coworker",
+          "fr": "femme de la même équipe"
+        },
+        {
+          "term": "envoyer",
+          "en": "to send",
+          "fr": "faire parvenir",
+          "example": "Je vais envoyer le dossier",
+          "exampleEn": "I am going to send the file",
+          "exampleFr": "Annonce ton intention d’envoyer le dossier"
+        },
+        {
+          "term": "finir",
+          "en": "to finish",
+          "fr": "terminer",
+          "example": "Nous devons finir avant vendredi",
+          "exampleEn": "We must finish before Friday",
+          "exampleFr": "Dis que vous devez terminer avant vendredi"
+        },
+        {
+          "term": "avant",
+          "en": "before",
+          "fr": "plus tôt que",
+          "example": "Nous devons finir avant vendredi",
+          "exampleEn": "We must finish before Friday",
+          "exampleFr": "Dis que vous devez terminer avant vendredi"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "La réunion commence à neuf heures",
+          "en": "The meeting starts at nine",
+          "fr": "Indique le début de la réunion à 9 h",
+          "distractors": [
+            "envoyer",
+            "finir",
+            "avant"
+          ]
+        },
+        {
+          "answer": "Je vais envoyer le dossier",
+          "en": "I am going to send the file",
+          "fr": "Annonce ton intention d’envoyer le dossier",
+          "distractors": [
+            "finir",
+            "avant",
+            "avec"
+          ]
+        },
+        {
+          "answer": "Ma collègue est au bureau",
+          "en": "My coworker is at the office",
+          "fr": "Situe ta collègue sur son lieu de travail",
+          "distractors": [
+            "envoyer",
+            "finir",
+            "avant"
+          ]
+        },
+        {
+          "answer": "Nous devons finir avant vendredi",
+          "en": "We must finish before Friday",
+          "fr": "Dis que vous devez terminer avant vendredi",
+          "distractors": [
+            "envoyer",
+            "avec",
+            "pour"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "71fb3e1b-a029-5692-ac4c-c4fb2b30a38b",
+      "position": 19,
+      "language": "fr",
+      "title": "Un appel à la famille",
+      "titleEn": "Calling family",
+      "icon": "📞",
+      "tip": "In je te rappelle, te means you and comes before the verb. Use vous for a formal call.",
+      "words": [
+        {
+          "term": "allô",
+          "en": "hello on the phone",
+          "fr": "début d’un appel",
+          "example": "Allô tu m’entends ?",
+          "exampleEn": "Hello can you hear me?",
+          "exampleFr": "Vérifie que ton ami t’entend au téléphone"
+        },
+        {
+          "term": "appeler",
+          "en": "to call",
+          "fr": "téléphoner"
+        },
+        {
+          "term": "rappeler",
+          "en": "to call back",
+          "fr": "téléphoner de nouveau"
+        },
+        {
+          "term": "entendre",
+          "en": "to hear",
+          "fr": "percevoir un son"
+        },
+        {
+          "term": "le réseau",
+          "en": "network",
+          "fr": "connexion du téléphone",
+          "example": "Le réseau est mauvais",
+          "exampleEn": "The signal is bad",
+          "exampleFr": "Signale une mauvaise connexion"
+        },
+        {
+          "term": "un message",
+          "en": "a message",
+          "fr": "mot envoyé"
+        },
+        {
+          "term": "la voix",
+          "en": "voice",
+          "fr": "son de la parole"
+        },
+        {
+          "term": "plus tard",
+          "en": "later",
+          "fr": "dans un moment",
+          "example": "Je te rappelle plus tard",
+          "exampleEn": "I will call you back later",
+          "exampleFr": "Promets de téléphoner de nouveau plus tard"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Allô tu m’entends ?",
+          "en": "Hello can you hear me?",
+          "fr": "Vérifie que ton ami t’entend au téléphone",
+          "distractors": [
+            "appeler",
+            "rappeler",
+            "entendre"
+          ]
+        },
+        {
+          "answer": "Je reconnais ta voix",
+          "en": "I recognize your voice",
+          "fr": "Dis que la voix de ton ami t’est familière",
+          "distractors": [
+            "appeler",
+            "rappeler",
+            "entendre"
+          ]
+        },
+        {
+          "answer": "Le réseau est mauvais",
+          "en": "The signal is bad",
+          "fr": "Signale une mauvaise connexion",
+          "distractors": [
+            "rappeler",
+            "entendre",
+            "allô"
+          ]
+        },
+        {
+          "answer": "Je te rappelle plus tard",
+          "en": "I will call you back later",
+          "fr": "Promets de téléphoner de nouveau plus tard",
+          "distractors": [
+            "entendre",
+            "allô",
+            "appeler"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b7104530-d318-5900-bf22-66caa55ec26d",
+      "position": 20,
+      "language": "fr",
+      "title": "Les émotions",
+      "titleEn": "Feelings",
+      "icon": "❤️",
+      "tip": "French uses avoir for hunger, thirst and fear. Say j’ai faim, literally I have hunger.",
+      "words": [
+        {
+          "term": "avoir faim",
+          "en": "to be hungry",
+          "fr": "vouloir manger"
+        },
+        {
+          "term": "avoir soif",
+          "en": "to be thirsty",
+          "fr": "vouloir boire"
+        },
+        {
+          "term": "avoir peur",
+          "en": "to be afraid",
+          "fr": "ressentir de la crainte"
+        },
+        {
+          "term": "être content",
+          "en": "to be happy",
+          "fr": "éprouver de la joie"
+        },
+        {
+          "term": "être triste",
+          "en": "to be sad",
+          "fr": "avoir de la peine"
+        },
+        {
+          "term": "être fatigué",
+          "en": "to be tired",
+          "fr": "manquer d’énergie"
+        },
+        {
+          "term": "aller mieux",
+          "en": "to feel better",
+          "fr": "se sentir moins mal"
+        },
+        {
+          "term": "être fier",
+          "en": "to be proud",
+          "fr": "éprouver de la fierté"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "J’ai faim",
+          "en": "I am hungry",
+          "fr": "Dis que tu veux manger",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "Tu as soif ?",
+          "en": "Are you thirsty?",
+          "fr": "Demande à un ami s’il veut boire",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "Elle est fière de toi",
+          "en": "She is proud of you",
+          "fr": "Dis qu’elle éprouve de la fierté pour toi",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "Je vais beaucoup mieux",
+          "en": "I feel much better",
+          "fr": "Indique une nette amélioration de ton état",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "00825e99-f4a2-54e3-89c0-00fa54ab8ede",
+      "position": 21,
+      "language": "fr",
+      "title": "Au restaurant",
+      "titleEn": "Ordering a meal",
+      "icon": "🍲",
+      "tip": "Je voudrais is a polite way to ask for something. Use sans to leave out an ingredient.",
+      "words": [
+        {
+          "term": "la carte",
+          "en": "menu",
+          "fr": "liste des plats",
+          "example": "Je voudrais voir la carte",
+          "exampleEn": "I would like to see the menu",
+          "exampleFr": "Demande poliment à voir le menu"
+        },
+        {
+          "term": "commander",
+          "en": "to order",
+          "fr": "choisir son repas"
+        },
+        {
+          "term": "un plat",
+          "en": "a dish",
+          "fr": "préparation à manger",
+          "example": "Un plat sans piment s’il vous plaît",
+          "exampleEn": "A dish without chili please",
+          "exampleFr": "Demande poliment un plat sans piment"
+        },
+        {
+          "term": "la sauce",
+          "en": "sauce",
+          "fr": "accompagnement liquide",
+          "example": "La sauce est délicieuse",
+          "exampleEn": "The sauce is delicious",
+          "exampleFr": "Complimente la sauce"
+        },
+        {
+          "term": "le piment",
+          "en": "chili pepper",
+          "fr": "condiment qui pique"
+        },
+        {
+          "term": "sans",
+          "en": "without",
+          "fr": "en l’absence de",
+          "example": "Un plat sans piment s’il vous plaît",
+          "exampleEn": "A dish without chili please",
+          "exampleFr": "Demande poliment un plat sans piment"
+        },
+        {
+          "term": "l’addition",
+          "en": "bill",
+          "fr": "note à payer",
+          "example": "Je peux avoir l’addition ?",
+          "exampleEn": "May I have the bill?",
+          "exampleFr": "Demande la note au serveur"
+        },
+        {
+          "term": "à emporter",
+          "en": "to go",
+          "fr": "pour manger ailleurs"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Je voudrais voir la carte",
+          "en": "I would like to see the menu",
+          "fr": "Demande poliment à voir le menu",
+          "distractors": [
+            "commander",
+            "sans",
+            "l’addition"
+          ]
+        },
+        {
+          "answer": "Un plat sans piment s’il vous plaît",
+          "en": "A dish without chili please",
+          "fr": "Demande poliment un plat sans piment",
+          "distractors": [
+            "commander",
+            "l’addition",
+            "avec"
+          ]
+        },
+        {
+          "answer": "La sauce est délicieuse",
+          "en": "The sauce is delicious",
+          "fr": "Complimente la sauce",
+          "distractors": [
+            "sans",
+            "l’addition",
+            "commander"
+          ]
+        },
+        {
+          "answer": "Je peux avoir l’addition ?",
+          "en": "May I have the bill?",
+          "fr": "Demande la note au serveur",
+          "distractors": [
+            "sans",
+            "commander",
+            "avec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "91578ec9-3382-5cd7-a100-c4baff730c79",
+      "position": 22,
+      "language": "fr",
+      "title": "Chez le médecin",
+      "titleEn": "At the doctor’s office",
+      "icon": "🩺",
+      "tip": "Say j’ai mal au dos but j’ai mal à la tête. À and le combine to make au.",
+      "words": [
+        {
+          "term": "la tête",
+          "en": "head",
+          "fr": "partie au-dessus du cou",
+          "example": "J’ai mal à la tête",
+          "exampleEn": "My head hurts",
+          "exampleFr": "Signale une douleur à la tête"
+        },
+        {
+          "term": "le ventre",
+          "en": "belly",
+          "fr": "partie sous la poitrine"
+        },
+        {
+          "term": "le dos",
+          "en": "back",
+          "fr": "partie arrière du tronc"
+        },
+        {
+          "term": "la gorge",
+          "en": "throat",
+          "fr": "partie interne du cou"
+        },
+        {
+          "term": "la fièvre",
+          "en": "fever",
+          "fr": "température du corps élevée"
+        },
+        {
+          "term": "tousser",
+          "en": "to cough",
+          "fr": "expulser de l’air brusquement"
+        },
+        {
+          "term": "depuis",
+          "en": "since",
+          "fr": "à partir d’un moment passé",
+          "example": "Je tousse depuis hier",
+          "exampleEn": "I have been coughing since yesterday",
+          "exampleFr": "Indique que ta toux a commencé la veille"
+        },
+        {
+          "term": "un rendez-vous",
+          "en": "an appointment",
+          "fr": "rencontre à heure fixée",
+          "example": "Je voudrais un rendez-vous",
+          "exampleEn": "I would like an appointment",
+          "exampleFr": "Demande poliment une consultation"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "J’ai mal à la tête",
+          "en": "My head hurts",
+          "fr": "Signale une douleur à la tête",
+          "distractors": [
+            "tousser",
+            "depuis",
+            "avec"
+          ]
+        },
+        {
+          "answer": "J’ai mal au dos",
+          "en": "My back hurts",
+          "fr": "Signale une douleur au dos",
+          "distractors": [
+            "tousser",
+            "depuis",
+            "avec"
+          ]
+        },
+        {
+          "answer": "Je tousse depuis hier",
+          "en": "I have been coughing since yesterday",
+          "fr": "Indique que ta toux a commencé la veille",
+          "distractors": [
+            "tousser",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Je voudrais un rendez-vous",
+          "en": "I would like an appointment",
+          "fr": "Demande poliment une consultation",
+          "distractors": [
+            "tousser",
+            "depuis",
+            "avec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0b8053b0-6f6e-5d9d-8d86-6ed722562bbf",
+      "position": 23,
+      "language": "fr",
+      "title": "Le voyage",
+      "titleEn": "At the airport",
+      "icon": "✈️",
+      "tip": "Use à with cities, au with masculine countries and en with feminine countries.",
+      "words": [
+        {
+          "term": "le passeport",
+          "en": "passport",
+          "fr": "document de voyage"
+        },
+        {
+          "term": "la valise",
+          "en": "suitcase",
+          "fr": "bagage à poignée"
+        },
+        {
+          "term": "le vol",
+          "en": "flight",
+          "fr": "voyage en avion",
+          "example": "Le vol est en retard",
+          "exampleEn": "The flight is delayed",
+          "exampleFr": "Annonce le retard de l’avion"
+        },
+        {
+          "term": "le départ",
+          "en": "departure",
+          "fr": "moment où on part"
+        },
+        {
+          "term": "l’arrivée",
+          "en": "arrival",
+          "fr": "fin du voyage"
+        },
+        {
+          "term": "en retard",
+          "en": "late for a schedule",
+          "fr": "après l’heure prévue",
+          "example": "Le vol est en retard",
+          "exampleEn": "The flight is delayed",
+          "exampleFr": "Annonce le retard de l’avion"
+        },
+        {
+          "term": "à l’heure",
+          "en": "on time",
+          "fr": "au moment prévu"
+        },
+        {
+          "term": "l’aéroport",
+          "en": "airport",
+          "fr": "lieu où atterrissent les avions"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Voici mon passeport",
+          "en": "Here is my passport",
+          "fr": "Présente ton document de voyage",
+          "distractors": [
+            "l’arrivée",
+            "l’aéroport",
+            "avec"
+          ]
+        },
+        {
+          "answer": "Ma valise est lourde",
+          "en": "My suitcase is heavy",
+          "fr": "Signale le poids de ta valise",
+          "distractors": [
+            "l’arrivée",
+            "l’aéroport",
+            "avec"
+          ]
+        },
+        {
+          "answer": "Le vol est en retard",
+          "en": "The flight is delayed",
+          "fr": "Annonce le retard de l’avion",
+          "distractors": [
+            "l’arrivée",
+            "l’aéroport",
+            "avec"
+          ]
+        },
+        {
+          "answer": "Nous arrivons à Kinshasa demain",
+          "en": "We arrive in Kinshasa tomorrow",
+          "fr": "Annonce votre arrivée à Kinshasa le lendemain",
+          "distractors": [
+            "l’arrivée",
+            "l’aéroport",
+            "avec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad1fa28e-3194-5f98-9585-3bbc97086c17",
+      "position": 24,
+      "language": "fr",
+      "title": "Une invitation",
+      "titleEn": "Inviting someone over",
+      "icon": "🎉",
+      "tip": "Chez means at someone’s place. Change the pronoun after chez to say whose place.",
+      "words": [
+        {
+          "term": "chez moi",
+          "en": "at my place",
+          "fr": "à mon domicile",
+          "example": "Tu veux venir chez moi ?",
+          "exampleEn": "Do you want to come over?",
+          "exampleFr": "Invite un ami à venir chez toi"
+        },
+        {
+          "term": "chez toi",
+          "en": "at your place",
+          "fr": "à ton domicile",
+          "example": "Je passe chez toi demain",
+          "exampleEn": "I will stop by your place tomorrow",
+          "exampleFr": "Annonce une visite chez ton ami le lendemain"
+        },
+        {
+          "term": "ce soir",
+          "en": "tonight",
+          "fr": "à la fin de cette journée",
+          "example": "On mange ensemble ce soir",
+          "exampleEn": "We are eating together tonight",
+          "exampleFr": "Annonce un repas partagé ce soir"
+        },
+        {
+          "term": "demain",
+          "en": "tomorrow",
+          "fr": "le jour suivant",
+          "example": "Je passe chez toi demain",
+          "exampleEn": "I will stop by your place tomorrow",
+          "exampleFr": "Annonce une visite chez ton ami le lendemain"
+        },
+        {
+          "term": "venir",
+          "en": "to come",
+          "fr": "se déplacer vers nous",
+          "example": "Tu veux venir chez moi ?",
+          "exampleEn": "Do you want to come over?",
+          "exampleFr": "Invite un ami à venir chez toi"
+        },
+        {
+          "term": "apporter",
+          "en": "to bring",
+          "fr": "venir avec un objet",
+          "example": "Je peux apporter du pain",
+          "exampleEn": "I can bring bread",
+          "exampleFr": "Propose d’apporter du pain"
+        },
+        {
+          "term": "ensemble",
+          "en": "together",
+          "fr": "les uns avec les autres",
+          "example": "On mange ensemble ce soir",
+          "exampleEn": "We are eating together tonight",
+          "exampleFr": "Annonce un repas partagé ce soir"
+        },
+        {
+          "term": "avec plaisir",
+          "en": "gladly",
+          "fr": "réponse enthousiaste"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Tu veux venir chez moi ?",
+          "en": "Do you want to come over?",
+          "fr": "Invite un ami à venir chez toi",
+          "distractors": [
+            "demain",
+            "apporter",
+            "ensemble"
+          ]
+        },
+        {
+          "answer": "On mange ensemble ce soir",
+          "en": "We are eating together tonight",
+          "fr": "Annonce un repas partagé ce soir",
+          "distractors": [
+            "demain",
+            "venir",
+            "apporter"
+          ]
+        },
+        {
+          "answer": "Je peux apporter du pain",
+          "en": "I can bring bread",
+          "fr": "Propose d’apporter du pain",
+          "distractors": [
+            "demain",
+            "venir",
+            "ensemble"
+          ]
+        },
+        {
+          "answer": "Je passe chez toi demain",
+          "en": "I will stop by your place tomorrow",
+          "fr": "Annonce une visite chez ton ami le lendemain",
+          "distractors": [
+            "venir",
+            "apporter",
+            "ensemble"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d18aabd6-2aaa-51d6-aa8a-775775b640e7",
+      "position": 25,
+      "language": "fr",
+      "title": "Les goûts et la musique",
+      "titleEn": "Music and preferences",
+      "icon": "🎶",
+      "tip": "Use j’aime with a noun and its article or directly with an infinitive.",
+      "words": [
+        {
+          "term": "la chanson",
+          "en": "song",
+          "fr": "texte chanté"
+        },
+        {
+          "term": "la danse",
+          "en": "dance",
+          "fr": "mouvements en rythme"
+        },
+        {
+          "term": "le rythme",
+          "en": "rhythm",
+          "fr": "pulsation musicale"
+        },
+        {
+          "term": "la guitare",
+          "en": "guitar",
+          "fr": "instrument à cordes pincées",
+          "example": "Elle joue de la guitare",
+          "exampleEn": "She plays guitar",
+          "exampleFr": "Dis de quel instrument à cordes elle joue"
+        },
+        {
+          "term": "écouter",
+          "en": "to listen to",
+          "fr": "prêter attention au son"
+        },
+        {
+          "term": "chanter",
+          "en": "to sing",
+          "fr": "produire une mélodie avec la voix",
+          "example": "Nous aimons chanter ensemble",
+          "exampleEn": "We like singing together",
+          "exampleFr": "Exprime votre plaisir de chanter en groupe"
+        },
+        {
+          "term": "préférer",
+          "en": "to prefer",
+          "fr": "aimer davantage"
+        },
+        {
+          "term": "adorer",
+          "en": "to love very much",
+          "fr": "aimer énormément"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "J’adore la rumba",
+          "en": "I love rumba",
+          "fr": "Exprime ton grand amour de la rumba",
+          "distractors": [
+            "écouter",
+            "chanter",
+            "préférer"
+          ]
+        },
+        {
+          "answer": "Je préfère cette chanson",
+          "en": "I prefer this song",
+          "fr": "Dis que cette chanson est ta préférée",
+          "distractors": [
+            "écouter",
+            "chanter",
+            "préférer"
+          ]
+        },
+        {
+          "answer": "Elle joue de la guitare",
+          "en": "She plays guitar",
+          "fr": "Dis de quel instrument à cordes elle joue",
+          "distractors": [
+            "écouter",
+            "chanter",
+            "préférer"
+          ]
+        },
+        {
+          "answer": "Nous aimons chanter ensemble",
+          "en": "We like singing together",
+          "fr": "Exprime votre plaisir de chanter en groupe",
+          "distractors": [
+            "écouter",
+            "préférer",
+            "adorer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dc264eff-7351-5287-a30d-540c6241a840",
+      "position": 26,
+      "language": "fr",
+      "title": "Dire non",
+      "titleEn": "Saying what you don’t do",
+      "icon": "🚫",
+      "tip": "Put ne before the conjugated verb and pas, plus or jamais after it. Before a vowel use n’.",
+      "words": [
+        {
+          "term": "ne… pas",
+          "en": "not",
+          "fr": "négation simple"
+        },
+        {
+          "term": "ne… plus",
+          "en": "no longer",
+          "fr": "fin d’une habitude"
+        },
+        {
+          "term": "ne… jamais",
+          "en": "never",
+          "fr": "à aucun moment"
+        },
+        {
+          "term": "ne… rien",
+          "en": "nothing",
+          "fr": "aucune chose"
+        },
+        {
+          "term": "personne",
+          "en": "nobody",
+          "fr": "aucun individu"
+        },
+        {
+          "term": "pas encore",
+          "en": "not yet",
+          "fr": "toujours en attente"
+        },
+        {
+          "term": "pas du tout",
+          "en": "not at all",
+          "fr": "absolument pas"
+        },
+        {
+          "term": "moi non plus",
+          "en": "me neither",
+          "fr": "accord avec une négation"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Je ne comprends pas",
+          "en": "I do not understand",
+          "fr": "Dis que tu ne saisis pas le sens",
+          "distractors": [
+            "personne",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Elle ne chante plus",
+          "en": "She no longer sings",
+          "fr": "Dis qu’elle a cessé de chanter",
+          "distractors": [
+            "personne",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Nous ne sortons jamais",
+          "en": "We never go out",
+          "fr": "Dis que vous ne sortez à aucun moment",
+          "distractors": [
+            "personne",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Je ne vois rien",
+          "en": "I see nothing",
+          "fr": "Dis que tu ne vois aucune chose",
+          "distractors": [
+            "personne",
+            "avec",
+            "pour"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "906156d6-9f79-5c90-be58-927c9243bfa4",
+      "position": 27,
+      "language": "fr",
+      "title": "Parler du passé",
+      "titleEn": "Talking about yesterday",
+      "icon": "🗓️",
+      "tip": "For many past actions use avoir and a past participle. With aller use être and match the subject.",
+      "words": [
+        {
+          "term": "hier",
+          "en": "yesterday",
+          "fr": "le jour précédent",
+          "example": "Hier j’ai vu ma tante",
+          "exampleEn": "Yesterday I saw my aunt",
+          "exampleFr": "Raconte ta rencontre avec ta tante la veille"
+        },
+        {
+          "term": "hier soir",
+          "en": "last night",
+          "fr": "la veille au soir"
+        },
+        {
+          "term": "la semaine dernière",
+          "en": "last week",
+          "fr": "semaine précédente"
+        },
+        {
+          "term": "j’ai vu",
+          "en": "I saw",
+          "fr": "voir au passé avec je",
+          "example": "Hier j’ai vu ma tante",
+          "exampleEn": "Yesterday I saw my aunt",
+          "exampleFr": "Raconte ta rencontre avec ta tante la veille"
+        },
+        {
+          "term": "j’ai pris",
+          "en": "I took",
+          "fr": "prendre au passé avec je",
+          "example": "J’ai pris le bus",
+          "exampleEn": "I took the bus",
+          "exampleFr": "Indique que tu as voyagé en bus"
+        },
+        {
+          "term": "j’ai fait",
+          "en": "I did",
+          "fr": "faire au passé avec je"
+        },
+        {
+          "term": "nous avons mangé",
+          "en": "we ate",
+          "fr": "manger au passé avec nous",
+          "example": "Nous avons mangé du poisson",
+          "exampleEn": "We ate fish",
+          "exampleFr": "Raconte votre repas de poisson"
+        },
+        {
+          "term": "elle est allée",
+          "en": "she went",
+          "fr": "aller au passé avec elle",
+          "example": "Elle est allée à Goma",
+          "exampleEn": "She went to Goma",
+          "exampleFr": "Indique qu’elle s’est rendue à Goma"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Hier j’ai vu ma tante",
+          "en": "Yesterday I saw my aunt",
+          "fr": "Raconte ta rencontre avec ta tante la veille",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "J’ai pris le bus",
+          "en": "I took the bus",
+          "fr": "Indique que tu as voyagé en bus",
+          "distractors": [
+            "hier",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Nous avons mangé du poisson",
+          "en": "We ate fish",
+          "fr": "Raconte votre repas de poisson",
+          "distractors": [
+            "hier",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Elle est allée à Goma",
+          "en": "She went to Goma",
+          "fr": "Indique qu’elle s’est rendue à Goma",
+          "distractors": [
+            "hier",
+            "avec",
+            "pour"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c723677a-46ce-555c-8bd2-3145f688e94f",
+      "position": 28,
+      "language": "fr",
+      "title": "Les projets",
+      "titleEn": "Making plans",
+      "icon": "🌱",
+      "tip": "Use a present form of aller followed by an infinitive for the near future.",
+      "words": [
+        {
+          "term": "je vais",
+          "en": "I am going",
+          "fr": "aller au présent, 1re personne du singulier",
+          "example": "Je vais apprendre le français",
+          "exampleEn": "I am going to learn French",
+          "exampleFr": "Annonce ton projet d’étudier le français"
+        },
+        {
+          "term": "tu vas",
+          "en": "you are going",
+          "fr": "aller avec tu",
+          "example": "Tu vas appeler ta mère ?",
+          "exampleEn": "Are you going to call your mother?",
+          "exampleFr": "Demande à ton ami s’il va téléphoner à sa mère"
+        },
+        {
+          "term": "il va",
+          "en": "he is going",
+          "fr": "aller avec il"
+        },
+        {
+          "term": "nous allons",
+          "en": "we are going",
+          "fr": "aller avec nous",
+          "example": "Nous allons partir bientôt",
+          "exampleEn": "We are going to leave soon",
+          "exampleFr": "Annonce votre départ imminent"
+        },
+        {
+          "term": "vous allez",
+          "en": "you are going (plural)",
+          "fr": "aller avec vous"
+        },
+        {
+          "term": "ils vont",
+          "en": "they are going",
+          "fr": "aller avec ils",
+          "example": "Ils vont venir dimanche",
+          "exampleEn": "They are going to come on Sunday",
+          "exampleFr": "Annonce leur venue dimanche"
+        },
+        {
+          "term": "bientôt",
+          "en": "soon",
+          "fr": "dans peu de temps",
+          "example": "Nous allons partir bientôt",
+          "exampleEn": "We are going to leave soon",
+          "exampleFr": "Annonce votre départ imminent"
+        },
+        {
+          "term": "la semaine prochaine",
+          "en": "next week",
+          "fr": "semaine à venir"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Je vais apprendre le français",
+          "en": "I am going to learn French",
+          "fr": "Annonce ton projet d’étudier le français",
+          "distractors": [
+            "bientôt",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Tu vas appeler ta mère ?",
+          "en": "Are you going to call your mother?",
+          "fr": "Demande à ton ami s’il va téléphoner à sa mère",
+          "distractors": [
+            "bientôt",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Nous allons partir bientôt",
+          "en": "We are going to leave soon",
+          "fr": "Annonce votre départ imminent",
+          "distractors": [
+            "avec",
+            "pour",
+            "chez"
+          ]
+        },
+        {
+          "answer": "Ils vont venir dimanche",
+          "en": "They are going to come on Sunday",
+          "fr": "Annonce leur venue dimanche",
+          "distractors": [
+            "bientôt",
+            "avec",
+            "pour"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fce71463-635a-5e30-80d0-6e4a9c56a7d3",
+      "position": 29,
+      "language": "fr",
+      "title": "Donner son avis",
+      "titleEn": "Giving an opinion",
+      "icon": "💬",
+      "tip": "Use parce que to give a reason and donc to introduce a result. Before a vowel write parce qu’.",
+      "words": [
+        {
+          "term": "je pense que",
+          "en": "I think that",
+          "fr": "pour exprimer une idée",
+          "example": "Je pense que tu as raison",
+          "exampleEn": "I think you are right",
+          "exampleFr": "Dis que selon toi ton ami a raison"
+        },
+        {
+          "term": "à mon avis",
+          "en": "in my opinion",
+          "fr": "selon moi"
+        },
+        {
+          "term": "parce que",
+          "en": "because",
+          "fr": "pour donner une raison"
+        },
+        {
+          "term": "mais",
+          "en": "but",
+          "fr": "pour marquer une opposition",
+          "example": "Il est tard mais je reste",
+          "exampleEn": "It is late but I am staying",
+          "exampleFr": "Malgré l’heure tardive, dis que tu restes"
+        },
+        {
+          "term": "donc",
+          "en": "therefore",
+          "fr": "pour indiquer une conséquence"
+        },
+        {
+          "term": "peut-être",
+          "en": "maybe",
+          "fr": "sans certitude"
+        },
+        {
+          "term": "pourquoi",
+          "en": "why",
+          "fr": "question sur la raison",
+          "example": "Pourquoi tu pars si tôt ?",
+          "exampleEn": "Why are you leaving so early?",
+          "exampleFr": "Demande la raison de son départ matinal"
+        },
+        {
+          "term": "pourtant",
+          "en": "yet",
+          "fr": "malgré cela"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Je pense que tu as raison",
+          "en": "I think you are right",
+          "fr": "Dis que selon toi ton ami a raison",
+          "distractors": [
+            "mais",
+            "donc",
+            "peut-être"
+          ]
+        },
+        {
+          "answer": "Pourquoi tu pars si tôt ?",
+          "en": "Why are you leaving so early?",
+          "fr": "Demande la raison de son départ matinal",
+          "distractors": [
+            "mais",
+            "donc",
+            "peut-être"
+          ]
+        },
+        {
+          "answer": "Je reste parce qu’il pleut",
+          "en": "I am staying because it is raining",
+          "fr": "Explique que la pluie te fait rester",
+          "distractors": [
+            "mais",
+            "donc",
+            "peut-être"
+          ]
+        },
+        {
+          "answer": "Il est tard mais je reste",
+          "en": "It is late but I am staying",
+          "fr": "Malgré l’heure tardive, dis que tu restes",
+          "distractors": [
+            "donc",
+            "peut-être",
+            "pourquoi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0c9263a-651f-5947-9c66-23018df62df4",
+      "position": 30,
+      "language": "fr",
+      "title": "Retrouver ses proches",
+      "titleEn": "Reconnecting with family",
+      "icon": "🌍",
+      "tip": "In tu me manques the person you miss is the subject. Reverse the pronouns in je te manque.",
+      "words": [
+        {
+          "term": "les proches",
+          "en": "loved ones",
+          "fr": "personnes qui nous sont chères"
+        },
+        {
+          "term": "les souvenirs",
+          "en": "memories",
+          "fr": "images du passé"
+        },
+        {
+          "term": "le pays natal",
+          "en": "home country",
+          "fr": "pays de naissance"
+        },
+        {
+          "term": "la langue maternelle",
+          "en": "mother tongue",
+          "fr": "première langue apprise"
+        },
+        {
+          "term": "tu me manques",
+          "en": "I miss you",
+          "fr": "je ressens ton absence",
+          "example": "Tu me manques beaucoup",
+          "exampleEn": "I miss you a lot",
+          "exampleFr": "Exprime combien son absence te pèse"
+        },
+        {
+          "term": "se souvenir de",
+          "en": "to remember",
+          "fr": "garder en mémoire"
+        },
+        {
+          "term": "revoir",
+          "en": "to see again",
+          "fr": "rencontrer de nouveau",
+          "example": "Je vais revoir mes proches",
+          "exampleEn": "I am going to see my loved ones again",
+          "exampleFr": "Annonce tes retrouvailles avec tes proches"
+        },
+        {
+          "term": "transmettre",
+          "en": "to pass on",
+          "fr": "faire passer à la génération suivante",
+          "example": "Je veux transmettre ma langue à mes enfants",
+          "exampleEn": "I want to pass my language on to my children",
+          "exampleFr": "Exprime ton souhait de léguer ta langue à tes enfants"
+        }
+      ],
+      "sentences": [
+        {
+          "answer": "Tu me manques beaucoup",
+          "en": "I miss you a lot",
+          "fr": "Exprime combien son absence te pèse",
+          "distractors": [
+            "revoir",
+            "transmettre",
+            "avec"
+          ]
+        },
+        {
+          "answer": "Je me souviens de notre maison",
+          "en": "I remember our house",
+          "fr": "Évoque le souvenir de votre maison",
+          "distractors": [
+            "revoir",
+            "transmettre",
+            "avec"
+          ]
+        },
+        {
+          "answer": "Je vais revoir mes proches",
+          "en": "I am going to see my loved ones again",
+          "fr": "Annonce tes retrouvailles avec tes proches",
+          "distractors": [
+            "transmettre",
+            "avec",
+            "pour"
+          ]
+        },
+        {
+          "answer": "Je veux transmettre ma langue à mes enfants",
+          "en": "I want to pass my language on to my children",
+          "fr": "Exprime ton souhait de léguer ta langue à tes enfants",
+          "distractors": [
+            "revoir",
+            "avec",
+            "pour"
+          ]
+        }
+      ]
+    }
+  ]
+}

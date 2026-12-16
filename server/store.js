@@ -10,7 +10,7 @@ const LANGUAGE_COLUMNS = 'code,name_fr,name_en,greeting,cheer,region_fr,region_e
 
 export class Store {
   constructor(pool) { this.pool = pool; }
-  async initialize({ email, password }) {
+  async initialize({ email, password, courses = [] }) {
     const db = await this.pool.connect();
     try {
       await db.query('BEGIN');
@@ -33,6 +33,7 @@ export class Store {
           VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,TRUE) ON CONFLICT(code) DO NOTHING`, [l.code,l.name_fr,l.name_en,l.greeting,l.cheer,l.region_fr,l.region_en,l.color,l.position]);
         await db.query("INSERT INTO studio_migrations(name) VALUES('languages-v1')");
       }
+      for (const install of courses) await install(db);
       // Recordings that no draft or published lesson references after a week were abandoned uploads.
       await db.query(`DELETE FROM studio_audio a WHERE a.created_at < now()-interval '7 days' AND NOT EXISTS
         (SELECT 1 FROM studio_lessons l WHERE l.content::text LIKE '%'||a.id::text||'%' OR l.published::text LIKE '%'||a.id::text||'%')`);
