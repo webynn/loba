@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#83cdff">
   <meta name="description" content="CongoLingo Studio: create and publish lessons for Congolese languages.">
   <title>CongoLingo Studio</title>
   <link rel="icon" href="/icons/icon-192.png?v=kapi-1">
+  <link rel="preload" href="/community/dela.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/admin/style.css">
   <script src="/admin/i18n.js" defer></script>
   <script src="/admin/audio-cleanup.js" defer></script>
@@ -39,13 +40,19 @@
     <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-3 1.5-4.5 2.6-5.6.3 1.8 1 2.8 2 3.4C10 8 10.8 5.2 12 3z"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2zM8 9h8M8 13h5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4M10 5h4"/></symbol>
+    <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
   </svg>
 
   <div id="loading" class="loading" role="status"><img src="/icons/icon-192.png?v=kapi-1" alt="" width="48" height="48"><p><span data-i18n="Opening CongoLingo Studio…">Ouverture de CongoLingo Studio…</span></p></div>
 
   <section id="login" class="auth" hidden>
     <div class="auth-card">
-      <div class="auth-brand"><img src="/icons/icon-192.png?v=kapi-1" alt="" width="40" height="40"><span>CongoLingo <b>Studio</b></span></div>
+      <div class="auth-brand"><span class="wordmark"><span class="mascot"><img src="/community/wave.webp" width="48" height="48" alt=""></span><span>CongoLingo <b>Studio</b></span></span><img class="teacher" src="/community/kapi-1.webp" alt="" width="627" height="627"></div>
       <form id="login-form" class="auth-form">
         <h1><span data-i18n="Sign in">Se connecter</span></h1>
         <p class="muted"><span data-i18n="Create, review and publish lessons for every CongoLingo language.">Créez, révisez et publiez des leçons pour chaque langue de CongoLingo.</span></p>
@@ -70,66 +77,98 @@
   </section>
 
   <div id="workspace" class="shell" hidden>
-    <aside class="side">
-      <a class="side-brand" href="/studio"><img src="/icons/icon-192.png?v=kapi-1" alt="" width="30" height="30"><span>CongoLingo <b>Studio</b></span></a>
+    <div id="menu-shade" hidden></div>
+    <aside class="side" id="studio-menu" aria-label="CongoLingo Studio">
+      <div class="side-head">
+        <a class="side-brand" href="/studio"><span class="wordmark"><span class="mascot"><img src="/community/wave.webp" width="48" height="48" alt=""></span><span>CongoLingo <b>Studio</b></span></span></a>
+        <button id="close-menu" class="icon-btn" aria-label="Fermer" data-i18n-aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      </div>
       <nav class="side-nav" aria-label="Studio">
-        <button data-view="overview" class="nav-item"><svg><use href="#i-home"/></svg><span><span data-i18n="Overview">Vue d’ensemble</span></span></button>
-        <button data-view="lessons" class="nav-item"><svg><use href="#i-book"/></svg><span><span data-i18n="Lessons">Leçons</span></span><small id="nav-count"></small></button>
-        <button data-view="languages" class="nav-item"><svg><use href="#i-globe"/></svg><span><span data-i18n="Languages">Langues</span></span><small id="nav-languages"></small></button>
-        <button data-view="learners" class="nav-item"><svg><use href="#i-cap"/></svg><span><span data-i18n="Learners">Apprenants</span></span><small id="nav-learners"></small></button>
-        <button data-view="speech" class="nav-item"><svg><use href="#i-mic"/></svg><span data-i18n="Speech Lab">Labo vocal</span></button>
-        <button data-view="music" class="nav-item"><svg><use href="#i-mic"/></svg><span data-i18n="Music">Musique</span></button>
-        <button data-view="feedback" class="nav-item"><svg><use href="#i-users"/></svg><span>Feedback</span></button><button data-view="testers" class="nav-item"><svg><use href="#i-users"/></svg><span>Testeurs · Testers</span></button>
-        <button data-view="accounts" class="nav-item"><svg><use href="#i-users"/></svg><span><span data-i18n="Team">Équipe</span></span><small id="nav-pending" class="alert-count" hidden></small></button>
-        <button data-view="activity" class="nav-item"><svg><use href="#i-activity"/></svg><span><span data-i18n="Activity">Activité</span></span></button>
+        <button data-view="overview" class="nav-item"><svg aria-hidden="true"><use href="#i-home"/></svg><span data-i18n="Overview">Vue d’ensemble</span></button>
+        <button data-view="lessons" class="nav-item"><svg aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="Lessons">Leçons</span><small id="nav-count"></small></button>
+        <button data-view="languages" class="nav-item"><svg aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="Languages">Langues</span><small id="nav-languages"></small></button>
+        <button data-view="speech" class="nav-item"><svg aria-hidden="true"><use href="#i-mic"/></svg><span data-i18n="Speech Lab">Labo vocal</span></button>
+        <button data-view="music" class="nav-item"><svg aria-hidden="true"><use href="#i-music"/></svg><span data-i18n="Music">Musique</span></button>
+        <button data-view="learners" class="nav-item"><svg aria-hidden="true"><use href="#i-cap"/></svg><span data-i18n="Learners">Apprenants</span><small id="nav-learners"></small></button>
+        <button data-view="feedback" class="nav-item"><svg aria-hidden="true"><use href="#i-message"/></svg><span data-i18n="Feedback">Retours</span></button>
+        <button data-view="testers" class="nav-item"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="Testers">Testeurs</span></button>
+        <button data-view="accounts" class="nav-item"><svg aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="Team">Équipe</span><small id="nav-pending" class="alert-count" hidden></small></button>
+        <button data-view="activity" class="nav-item"><svg aria-hidden="true"><use href="#i-activity"/></svg><span data-i18n="Activity">Activité</span></button>
       </nav>
       <div class="side-foot">
-        <div class="studio-language" role="group" aria-label="Langue / Language"><button type="button" data-ui-lang="fr" lang="fr" aria-pressed="true">Français</button><button type="button" data-ui-lang="en" lang="en" aria-pressed="false">English</button></div>
-        <a class="side-link" href="/learn" target="_blank" rel="noopener"><svg><use href="#i-external"/></svg><span data-i18n="Open learner app">Ouvrir l’application d’apprentissage</span></a>
-        <div class="me"><span id="avatar" class="me-avatar">L</span><span id="user-email" class="me-email"></span><button id="logout" class="icon-btn" title="Se déconnecter" data-i18n-title="Sign out" aria-label="Se déconnecter" data-i18n-aria-label="Sign out"><svg><use href="#i-logout"/></svg></button></div>
+        <a class="side-link" href="/learn" target="_blank" rel="noopener"><span data-i18n="Learner app">Application élève</span><svg><use href="#i-external"/></svg></a>
+        <div class="me">
+          <span id="avatar" class="me-avatar" aria-hidden="true"></span><span id="user-email" class="me-email"></span>
+          <button id="logout" class="icon-btn" title="Se déconnecter" data-i18n-title="Sign out" aria-label="Se déconnecter" data-i18n-aria-label="Sign out"><svg><use href="#i-logout"/></svg></button>
+        </div>
       </div>
     </aside>
 
-    <main class="main">
+    <main class="main" id="studio-main">
       <header class="page-head">
-        <div>
-          <h1 id="page-title"><span data-i18n="Overview">Vue d’ensemble</span></h1>
-          <p id="page-subtitle" class="muted"></p>
+        <button id="open-menu" class="icon-btn" aria-controls="studio-menu" aria-expanded="false" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+        <h1 id="page-title" tabindex="-1">Vue d’ensemble</h1>
+        <div class="studio-language" role="group" aria-label="Langue / Language">
+          <svg aria-hidden="true"><use href="#i-globe"/></svg>
+          <button type="button" data-ui-lang="fr" aria-label="Français" lang="fr" aria-pressed="true">FR</button>
+          <button type="button" data-ui-lang="en" aria-label="English" lang="en" aria-pressed="false">EN</button>
         </div>
-        <button id="primary-action" class="btn primary"><svg><use href="#i-plus"/></svg><span id="primary-label"><span data-i18n="New lesson">Nouvelle leçon</span></span></button>
       </header>
+      <div id="page-tools" hidden>
+        <p id="page-subtitle" class="muted"></p>
+        <button id="primary-action" class="btn primary" hidden><svg><use href="#i-plus"/></svg><span id="primary-label"></span></button>
+      </div>
 
       <div id="load-error" class="banner danger" hidden role="alert"><span></span><button id="retry" class="btn"><span data-i18n="Try again">Réessayer</span></button></div>
 
-      <section id="overview-view" class="view">
-        <div class="studio-welcome">
-          <span class="welcome-art" aria-hidden="true">🇨🇩</span>
-          <div><span class="eyebrow">CongoLingo · Studio</span><h2 data-i18n="Bring our languages to life.">Faisons vivre nos langues.</h2><p data-i18n="Every lesson, word and story you create helps someone connect with Congo.">Chaque leçon, mot et histoire que vous créez aide quelqu’un à se rapprocher du Congo.</p></div>
+      <section id="overview-view" class="view" aria-busy="true">
+        <div class="welcome">
+          <div class="welcome-copy">
+            <h2 lang="ln">Mbote!<svg class="voice-marks" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 29 9 2 16 4 9 30ZM14 32 33 8 40 15 17 35ZM20 39 44 31 46 39 21 43Z"/></svg></h2>
+            <p id="overview-note" role="status"></p>
+            <button class="btn primary new-lesson" disabled><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="New lesson">Nouvelle leçon</span></button>
+          </div>
+          <img src="/community/kapi-1.webp" alt="" width="627" height="627" fetchpriority="high">
         </div>
         <div id="stats" class="stats"></div>
         <div class="split">
           <section class="panel">
-            <header class="panel-head"><h2><span data-i18n="Languages">Langues</span></h2><button class="link-btn" data-view="languages"><span data-i18n="Manage">Gérer</span></button></header>
-            <div id="language-summary"></div>
+            <header class="panel-head">
+              <h2 data-i18n="Recent lessons">Leçons récentes</h2>
+              <button class="link-btn" data-filter-lessons="all" data-i18n-aria-label="All lessons"><span data-i18n="View all">Tout voir</span><svg><use href="#i-arrow"/></svg></button>
+            </header>
+            <div id="recent-table"></div>
           </section>
           <section class="panel">
-            <header class="panel-head"><h2><span data-i18n="Recent activity">Activité récente</span></h2><button class="link-btn" data-view="activity"><span data-i18n="View all">Tout voir</span></button></header>
-            <div id="recent-activity"></div>
+            <header class="panel-head">
+              <h2 data-i18n="Languages">Langues</h2>
+              <button class="link-btn" data-view="languages"><span data-i18n="Manage">Gérer</span><svg><use href="#i-arrow"/></svg></button>
+            </header>
+            <div class="segments" role="group" data-i18n-aria-label="Course progress">
+              <button data-coverage="lessons" aria-pressed="true" data-i18n="Published lessons">Leçons publiées</button>
+              <button data-coverage="audio" aria-pressed="false" data-i18n="Word audio">Audio des mots</button>
+            </div>
+            <p id="audio-note" class="hint" hidden data-i18n="Includes drafts. Choose a language to find missing word recordings.">Brouillons inclus. Choisissez une langue pour trouver les mots sans audio.</p>
+            <div id="language-summary"></div>
           </section>
         </div>
         <section class="panel">
-          <header class="panel-head"><h2><span data-i18n="Recently edited">Modifications récentes</span></h2><button class="link-btn" data-view="lessons"><span data-i18n="All lessons">Toutes les leçons</span></button></header>
-          <div id="recent-table"></div>
+          <header class="panel-head">
+            <h2 data-i18n="Recent activity">Activité récente</h2>
+            <button class="link-btn" data-view="activity" data-i18n-aria-label="All activity"><span data-i18n="View all">Tout voir</span><svg><use href="#i-arrow"/></svg></button>
+          </header>
+          <div id="recent-activity"></div>
         </section>
       </section>
 
       <section id="lessons-view" class="view" hidden>
         <div class="toolbar">
           <div class="segmented" role="group" aria-label="Statut" data-i18n-aria-label="Status">
-            <button class="selected" data-status="all"><span data-i18n="All">Tout</span></button><button data-status="draft"><span data-i18n="Drafts">Brouillons</span></button><button data-status="changes"><span data-i18n="Changes">Modifications</span></button><button data-status="published"><span data-i18n="Published">Publié</span></button>
+            <button class="selected" data-status="all"><span data-i18n="All">Tout</span></button><button data-status="review" data-i18n="Needs review">À réviser</button><button data-status="draft"><span data-i18n="Drafts">Brouillons</span></button><button data-status="changes"><span data-i18n="Changes">Modifications</span></button><button data-status="published"><span data-i18n="Published">Publié</span></button>
           </div>
           <div class="toolbar-right">
             <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Rechercher des titres et des mots" data-i18n-placeholder="Search titles and words" aria-label="Rechercher des leçons" data-i18n-aria-label="Search lessons"></label>
+            <select id="audio-filter" data-i18n-aria-label="Word audio"><option value="all" data-i18n="Any audio status">Avec ou sans audio</option><option value="missing" data-i18n="Missing audio">Audio manquant</option></select>
             <select id="language-filter" aria-label="Langue" data-i18n-aria-label="Language"></select>
           </div>
         </div>
@@ -142,7 +181,7 @@
       </section>
 
       <section id="speech-view" class="view" hidden>
-        <div class="studio-welcome"><span class="welcome-art" aria-hidden="true">🎙️</span><div><h2>Mbote, sango nini?</h2>
+        <div class="studio-welcome"><span class="welcome-art" aria-hidden="true"><svg><use href="#i-mic"/></svg></span><div><h2>Mbote, sango nini?</h2>
           <p data-i18n="Try a greeting, a longer sentence or a mix of Lingala and French.">Essayez une salutation, une phrase plus longue ou un mélange de lingala et de français.</p>
         </div></div>
         <div class="panel speech-panel">
@@ -166,11 +205,11 @@
         </div>
       </section>
       <section id="music-view" class="view" hidden>
-        <div class="studio-welcome"><span class="welcome-art" aria-hidden="true">♫</span><div><h2 data-i18n="The sounds of home">Les sons de chez nous</h2><p data-i18n="Songs shuffle quietly on browsing screens. Lessons stay focused on the teacher’s voice. Learners can switch music off.">Les chansons accompagnent la navigation en douceur et en ordre aléatoire. Les leçons restent centrées sur la voix de l’enseignant. Chacun peut couper la musique.</p></div></div>
+        <div class="studio-welcome"><span class="welcome-art" aria-hidden="true"><svg><use href="#i-music"/></svg></span><div><h2 data-i18n="The sounds of home">Les sons de chez nous</h2><p data-i18n="Songs shuffle quietly on browsing screens. Lessons stay focused on the teacher’s voice. Learners can switch music off.">Les chansons accompagnent la navigation en douceur et en ordre aléatoire. Les leçons restent centrées sur la voix de l’enseignant. Chacun peut couper la musique.</p></div></div>
         <label class="field"><span data-i18n="Add an audio track">Ajouter une piste audio</span><input id="music-upload" type="file" accept="audio/*"><small data-i18n="Maximum 15 MB per song.">15 Mo maximum par chanson.</small></label>
         <p id="music-upload-status" role="status" class="muted"></p><div id="music-list" class="music-grid"></div>
       </section>
-      <section id="feedback-view" class="view" hidden><div class="panel"><header class="panel-head"><h2>Feedback</h2><a href="/feedback" target="_blank">Feedback page ↗</a></header><div id="feedback-list"></div><div class="feedback-paging"><button id="feedback-prev" class="btn">←</button><span id="feedback-page"></span><button id="feedback-next" class="btn">→</button></div></div></section><section id="testers-view" class="view" hidden><div class="panel"><header class="panel-head"><h2>Testeurs · Testers</h2><a href="/testers" target="_blank">Signup page ↗</a></header><div id="testers-list" class="table-wrap"></div></div></section>
+      <section id="feedback-view" class="view" hidden><div class="panel"><header class="panel-head"><h2 data-i18n="Feedback">Retours</h2><a href="/feedback" target="_blank" rel="noopener" data-i18n="Feedback form">Formulaire de retour</a></header><div id="feedback-list"></div><div class="feedback-paging"><button data-i18n-aria-label="Previous" id="feedback-prev" class="btn">←</button><span id="feedback-page"></span><button data-i18n-aria-label="Next" id="feedback-next" class="btn">→</button></div></div></section><section id="testers-view" class="view" hidden><div class="panel"><header class="panel-head"><h2 data-i18n="Testers">Testeurs</h2><a href="/testers" target="_blank" rel="noopener" data-i18n="Signup page">Page d’inscription</a></header><div id="testers-list" class="table-wrap"></div></div></section>
       <section id="learners-view" class="view" hidden>
         <section id="ios-updates" class="panel downloads-panel" aria-live="polite"></section>
         <section class="panel downloads-panel">
@@ -202,9 +241,9 @@
       </section>
 
       <section id="activity-view" class="view" hidden>
-        <div class="activity-intro"><div><span class="activity-kicker">CONGOLINGO STUDIO</span><h2 data-i18n="Your team’s story">L’histoire de votre équipe</h2><p data-i18n="Every lesson starts with someone sharing what they know.">Chaque leçon commence par un savoir partagé.</p></div><button id="refresh-activity" class="btn" data-i18n="Refresh">Actualiser</button></div>
+        <button id="refresh-activity" class="btn" data-i18n="Refresh">Actualiser</button>
         <p id="activity-error" class="form-error" role="alert"></p>
-        <section class="panel activity-panel"><div id="activity-list" aria-live="polite"></div><nav class="activity-pagination" aria-label="Activity pages"><button id="activity-prev" class="btn" data-i18n="Previous">Précédent</button><span id="activity-page" role="status"></span><button id="activity-next" class="btn" data-i18n="Next">Suivant</button></nav></section>
+        <section class="panel activity-panel"><div id="activity-list" aria-live="polite"></div><nav class="activity-pagination" data-i18n-aria-label="Activity pages"><button id="activity-prev" class="btn" data-i18n="Previous">Précédent</button><span id="activity-page" role="status"></span><button id="activity-next" class="btn" data-i18n="Next">Suivant</button></nav></section>
       </section>
     </main>
   </div>
@@ -212,7 +251,7 @@
   <dialog id="editor" class="sheet" aria-labelledby="editor-heading">
     <form id="lesson-form" novalidate>
       <header class="sheet-head">
-        <div><p id="editor-eyebrow" class="eyebrow"></p><h2 id="editor-heading"><span data-i18n="New lesson">Nouvelle leçon</span></h2></div>
+        <div><h2 id="editor-heading"><span data-i18n="New lesson">Nouvelle leçon</span></h2><p id="editor-meta" class="byline"></p></div>
         <span id="editor-status"></span>
         <button type="button" id="close-editor" class="icon-btn" aria-label="Fermer" data-i18n-aria-label="Close"><svg><use href="#i-x"/></svg></button>
       </header>
@@ -293,7 +332,7 @@
 
   <dialog id="learner-dialog" class="sheet narrow" aria-labelledby="learner-heading">
     <div class="sheet-inner">
-      <header class="sheet-head"><span id="learner-avatar" class="me-avatar big"></span><div><h2 id="learner-heading"></h2><p id="learner-email" class="eyebrow"></p></div><button type="button" id="close-learner" class="icon-btn" aria-label="Fermer" data-i18n-aria-label="Close"><svg><use href="#i-x"/></svg></button></header>
+      <header class="sheet-head"><span id="learner-avatar" class="me-avatar big"></span><div><h2 id="learner-heading"></h2><p id="learner-email" class="byline"></p></div><button type="button" id="close-learner" class="icon-btn" aria-label="Fermer" data-i18n-aria-label="Close"><svg><use href="#i-x"/></svg></button></header>
       <div id="learner-body" class="sheet-body"></div>
     </div>
   </dialog>

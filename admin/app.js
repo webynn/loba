@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const SWATCHES = ['#1c9bef','#2bb673','#ef4e4e','#e0a100','#ff8a1f','#8b5cf6','#0fa3b1','#8f4f1c'];
-const state = {lessons:[],languages:[],activity:[],learners:0,learnerRows:null,learnerSearch:'',learnerLanguage:'all',learnerSort:'recent',learnerProvider:'all',activityPage:1,activityPages:1,activityTotal:0,activityItems:null,activityRequest:0,pending:0,view:'overview',status:'all',language:'all',search:'',editing:null,editingLanguage:null,dirty:false,busy:false};
+const state = {lessons:[],languages:[],activity:[],learners:0,learnerRows:null,learnerSearch:'',learnerLanguage:'all',learnerSort:'recent',learnerProvider:'all',activityPage:1,activityPages:1,activityTotal:0,activityItems:null,activityRequest:0,pending:0,view:'overview',coverage:'lessons',audio:'all',loaded:false,status:'all',language:'all',search:'',editing:null,editingLanguage:null,dirty:false,busy:false};
 let toastTimer;
 
 function toast(message) { $('toast').textContent=message; $('toast').hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('toast').hidden=true,3500); }
@@ -21,7 +21,7 @@ function applyVars(root=document) {
   root.querySelectorAll('[data-c]').forEach(el=>el.style.setProperty('--c',el.dataset.c));
   root.querySelectorAll('[data-pct]').forEach(el=>el.style.setProperty('--pct',el.dataset.pct+'%'));
 }
-function showLogin() { lab.clear(); $('loading').hidden=true; $('workspace').hidden=true; $('login').hidden=false; const signup=location.pathname.replace(/\/$/,'')==='/signup'; $('login-form').hidden=signup; $('signup-form').hidden=!signup; }
+function showLogin() { setMenu(false); lab.clear(); $('loading').hidden=true; $('workspace').hidden=true; $('login').hidden=false; const signup=location.pathname.replace(/\/$/,'')==='/signup'; $('login-form').hidden=signup; $('signup-form').hidden=!signup; }
 function showWorkspace(user) { $('loading').hidden=true; $('login').hidden=true; $('workspace').hidden=false; $('user-email').textContent=user.email; $('avatar').textContent=user.email[0].toUpperCase(); }
 
 const lang = code => state.languages.find(l=>l.code===code) || {code,name_en:code.toUpperCase(),name_fr:code.toUpperCase(),color:'#98a2b3',published:false,position:999};
@@ -58,27 +58,52 @@ function lessonIcon(content) {
 
 // ---------- data ----------
 async function refresh() {
+  $('retry').disabled=true;
   try {
     const data=await api('/api/admin/lessons');
-    Object.assign(state,{lessons:data.lessons,languages:data.languages,activity:data.activity,learners:data.learners});
+    Object.assign(state,{loaded:true,lessons:data.lessons,languages:data.languages,activity:data.activity,learners:data.learners});
     $('load-error').hidden=true; render();
-  } catch(error) { $('load-error').querySelector('span').textContent=t(error.message); $('load-error').hidden=false; }
+  } catch(error) {
+    $('load-error').querySelector('span').textContent=t(error.message); $('load-error').hidden=false;
+    if(!state.loaded) renderOverview([]);
+  } finally { $('retry').disabled=false; }
 }
 
 // ---------- navigation ----------
 const views = () => ({
-  feedback:["Feedback",StudioI18n.locale === "fr" ? "Bugs, idées et retours des testeurs." : "Bugs, ideas and feedback from testers.",null],
-  overview:[t("Overview"),t("Your curriculum at a glance."),'lesson'],
+  testers:[t('Testers'),'iOS / Android',null],
+  feedback:[t('Feedback'),StudioI18n.locale === "fr" ? "Bugs, idées et retours des testeurs." : "Bugs, ideas and feedback from testers.",null],
+  overview:[t("Overview"),'',null],
   lessons:[t("Lessons"),t("Write, review and publish units for each language."),'lesson'],
   languages:[t("Languages"),t("Every language CongoLingo teaches, and whether learners can see it."),'language'],
   learners:[t('Learners'),t('Everyone who created an account in the learner app, and how far they’ve got.'),null],
   accounts:[t("Team"),t("People who can edit lessons in Studio."),null],
-  speech:[t('Speech Lab'),t('Kinshasa Lingala · 20 seconds maximum'),null],
+  speech:[t('Speech Lab'),t('Kinshasa Lingala, up to 20 seconds.'),null],
   music:[t('Music'),t('Childhood songs, ready for a new generation.'),null],
   activity:[t("Activity"),t("What your team has created, edited and published."),null],
 });
 const lab = createSpeechLab($,t,api);
+const compactMenu=window.matchMedia('(max-width: 960px)');
+function setMenu(open) {
+  const drawer=compactMenu.matches && open;
+  $('studio-menu').hidden=compactMenu.matches && !drawer;
+  $('studio-main').inert=drawer;
+  $('menu-shade').hidden=!drawer;
+  $('open-menu').setAttribute('aria-expanded',String(drawer));
+  if(drawer) $('close-menu').focus();
+}
+function dismissMenu() { setMenu(false); $('open-menu').focus(); }
+$('open-menu').onclick=()=>setMenu(true);
+$('close-menu').onclick=$('menu-shade').onclick=dismissMenu;
+compactMenu.addEventListener('change',()=>setMenu(false));
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && !$('menu-shade').hidden) dismissMenu();
+});
+setMenu(false);
+
 function navigate(view) {
+  const fromDrawer=!$('menu-shade').hidden;
+  setMenu(false);
   if(state.view==='speech' && view!=='speech') lab.clear();
   if(view==='speech') lab.connect();
   state.view=view;
@@ -91,26 +116,97 @@ function navigate(view) {
   if(view==='activity') loadActivity(1);
   for(const section of document.querySelectorAll('.view')) section.hidden=section.id!==view+'-view';
   document.querySelectorAll('.nav-item').forEach(b=>{ const on=b.dataset.view===view; b.classList.toggle('active',on); if(on)b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-  const [title,subtitle,action]=view==='testers'?['Testeurs · Testers','iOS / Android',null]:views()[view];
-  $('page-title').textContent=title; $('page-subtitle').textContent=subtitle; document.title=`${title} · CongoLingo Studio`;
+  const [title,subtitle,action]=views()[view];
+  $('page-tools').hidden=!action&&!subtitle;
+  $('page-title').textContent=title; $('page-subtitle').textContent=subtitle; document.title=`${title} | CongoLingo Studio`;
   $('primary-action').hidden=!action; $('primary-label').textContent=action==='language'?t("Add language"):t("New lesson");
   render(); window.scrollTo({top:0});
+  if(fromDrawer) $('page-title').focus({preventScroll:true});
 }
 
 // ---------- rendering ----------
+// Recording totals describe the current editable vocabulary, including drafts.
+// A published snapshot can still be live while its replacement needs review.
+const hasAudio=word=>Boolean(word.audio);
+const missingAudio=row=>row.content.words.some(word=>!hasAudio(word));
+function matchesStatus(row, filter) {
+  if(filter==='all') return true;
+  if(filter==='published') return Boolean(row.published);
+  if(filter==='review') return status(row)!=='published';
+  return status(row)===filter;
+}
 function languageSummary() {
-  if(!state.languages.length) return `<div class="empty"><b>${t("No languages yet.")}</b><span>${t("Add the first language CongoLingo should teach.")}</span></div>`;
+  $('audio-note').hidden=state.coverage!=='audio'||!state.languages.length;
+  if(!state.languages.length) return `<div class="empty"><b>${t("No languages yet.")}</b><button class="btn new-language">${t("Add language")}</button></div>`;
+  const audio=state.coverage==='audio';
   return state.languages.map(l=>{
-    const lessons=state.lessons.filter(x=>x.content.language===l.code), live=lessons.filter(x=>x.published).length;
-    const pct=lessons.length?Math.round(live/lessons.length*100):0;
-    return `<button class="lang-row" data-filter-language="${esc(l.code)}"><span class="lang-swatch" data-c="${esc(l.color)}">${esc(l.code)}</span><span class="lang-name"><b>${esc(l['name_'+StudioI18n.locale]||l.name_en)}</b><small>${plural(lessons.length,'unit')} · ${esc(l['region_'+StudioI18n.locale]||l.name_fr)}</small></span><span class="meter-wrap"><span class="meter" data-c="${esc(l.color)}"><i data-pct="${pct}"></i></span><span class="meter-label">${t('{live} of {total} published',{live,total:lessons.length})}</span></span><span class="badge ${l.published?'visible':'hidden'}">${l.published?t("Visible"):t("Hidden")}</span></button>`;
+    const lessons=state.lessons.filter(x=>x.content.language===l.code);
+    const items=audio?lessons.flatMap(row=>row.content.words):lessons;
+    const total=items.length;
+    const n=items.filter(audio?hasAudio:row=>row.published).length;
+    const pct=total?Math.round(n*100/total):0;
+    const shown=l.published && lessons.some(row=>row.published);
+    const label=audio?t('{n} of {total} words recorded',{n,total}):t('{live} of {total} published',{live:n,total});
+    const name=l['name_'+StudioI18n.locale]||l.name_en;
+    const missing=audio && n<total;
+    return `<button class="lang-row" data-filter-language="${esc(l.code)}" data-audio="${missing?'missing':'all'}">
+      <span class="lang-swatch" data-c="${esc(l.color)}">${esc(l.code)}</span>
+      <span class="course-summary">
+        <span class="lang-line"><b>${esc(name)}</b>${shown?'':`<small>${t('Hidden')}</small>`}
+          <span class="meter-label" aria-hidden="true">${n} / ${total}</span>
+        </span>
+        <span class="sr-only">${label}${missing?', '+t('Missing audio'):''}</span>
+        <span class="meter" aria-hidden="true"><i data-pct="${pct}"></i></span>
+      </span>${icon('chevron')}</button>`;
   }).join('');
+}
+function recentLessons(rows) {
+  if(!rows.length) return `<div class="empty"><b>${t("No lessons yet.")}</b></div>`;
+  return rows.map(row=>{
+    const c=row.content, language=lang(c.language);
+    const title=StudioI18n.locale==='en'&&c.titleEn?c.titleEn:c.title;
+    return `<button class="recent-lesson" data-edit="${esc(row.id)}">
+      ${lessonIcon(c)}<span class="recent-copy"><b>${esc(title)}</b>
+      <small>${esc(language['name_'+StudioI18n.locale]||language.name_en)}, ${t('Unit {n}',{n:c.position})}</small></span>
+      ${badge(row)}${icon('chevron')}</button>`;
+  }).join('');
+}
+function renderOverview(all) {
+  const live=all.filter(row=>matchesStatus(row,'published')).length;
+  const review=all.filter(row=>matchesStatus(row,'review')).length;
+  const firstLanguage=state.loaded && !state.languages.length;
+  const action=document.querySelector('.welcome button');
+  action.disabled=!state.loaded;
+  action.classList.toggle('new-language',firstLanguage);
+  action.classList.toggle('new-lesson',!firstLanguage);
+  action.querySelector('span').textContent=t(firstLanguage?'Add language':'New lesson');
+  $('overview-note').textContent=!state.loaded?t($('load-error').hidden?'Your curriculum is loading…':'The curriculum couldn’t load.')
+    :firstLanguage?t('Add a language to get started.')
+    :!all.length?t('Create your first lesson.')
+    :!review?t('All lessons are up to date.')
+    :t(review===1?'1 lesson needs review.':'{n} lessons need review.',{n:review});
+  $('overview-view').setAttribute('aria-busy',String(!state.loaded && $('load-error').hidden));
+  $('overview-view').classList.toggle('pending',!state.loaded);
+  if(!state.loaded) return;
+  const totals=[
+    ['Lessons',all.length,'book','all','All lessons'],
+    ['Published',live,'done','published','Includes lessons with unpublished edits.'],
+    ['Needs review',review,'edit','review','Drafts and unpublished changes'],
+    ['Learners',state.learners,'cap',null,'See their progress']
+  ];
+  $('stats').innerHTML=totals.map(([label,value,symbol,filter,hint])=>
+    `<button class="stat" title="${esc(t(hint))}" ${filter?`data-filter-lessons="${filter}"`:'data-view="learners"'}>
+      <span class="stat-icon">${icon(symbol)}</span><span class="stat-label">${filter==='published' && StudioI18n.locale==='fr'?'Publiées':t(label)}</span>
+      <b>${value.toLocaleString(StudioI18n.locale)}</b>${icon('chevron')}</button>`).join('');
+  $('language-summary').innerHTML=languageSummary();
+  $('recent-activity').innerHTML=activities(state.activity.slice(0,5));
+  $('recent-table').innerHTML=recentLessons([...all].sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at)).slice(0,5));
 }
 const ACTIVITY = {created:['plus','created'],saved:['edit','edited'],published:['send','published'],unpublished:['refresh','unpublished'],deleted:['trash','deleted'],'account approved':['users','was approved for Studio'],'language added':['globe','added as a language'],'language updated':['globe','language settings updated'],'language deleted':['trash','removed as a language']};
 function activities(items) {
   if(!items.length) return `<div class="empty"><b>${t("Nothing yet.")}</b><span>${t("Edits and publications will show up here.")}</span></div>`;
   return items.map(item=>{ const [ic,verb]=ACTIVITY[item.action]||['activity',item.action]; const kind=item.action.split(' ').at(-1);
-    return `<div class="activity"><span class="activity-icon ${esc(kind)}">${icon(ic)}</span><div><p><b>${esc(item.lesson_title)}</b> ${esc(t(verb))}</p><small>${esc(item.admin_email)} · ${relative(item.created_at)}</small></div></div>`; }).join('');
+    return `<div class="activity"><span class="activity-icon ${esc(kind)}">${icon(ic)}</span><p><b>${esc(item.lesson_title)}</b> ${esc(t(verb))}</p><small>${esc(item.admin_email)}</small><time datetime="${esc(item.created_at)}">${relative(item.created_at)}</time></div>`; }).join('');
 }
 function providerBadge(l) {
   const label=l.googleLinked?(l.passwordLogin?'Google + '+t('Email and password'):'Google'):t('Email and password');
@@ -131,7 +227,7 @@ async function loadActivity(page=1) {
 }
 function renderActivity() {
   const items=state.activityItems;
-  if(!items){$('activity-list').innerHTML=`<div class="empty">${t('Loading activity…')}</div>`;return;}
+  if(!items){$('activity-list').innerHTML=$('activity-error').textContent?'':`<div class="empty">${t('Loading activity…')}</div>`;return;}
   let day='';
   $('activity-list').innerHTML=items.length?items.map(item=>{
     const when=new Date(item.created_at), group=when.toLocaleDateString(StudioI18n.locale,{year:'numeric',month:'long',day:'numeric'});
@@ -143,39 +239,59 @@ function renderActivity() {
   $('activity-prev').disabled=state.activityPage<=1;
   $('activity-next').disabled=state.activityPage>=state.activityPages;
 }
-function lessonTable(rows, {empty=t("No lessons match.")}={}) {
-  if(!rows.length) return `<div class="empty"><b>${empty}</b><span>${t("Try another filter, or start a new unit.")}</span><button class="btn new-lesson">${icon('plus')}${t("New lesson")}</button></div>`;
-  return `<table class="table"><thead><tr><th>${t("Lesson")}</th><th>${t("Language")}</th><th>${t("Status")}</th><th>${t("Content")}</th><th>${t("Updated")}</th></tr></thead><tbody>${rows.map(row=>`<tr data-edit="${esc(row.id)}"><td><button class="lesson-cell" data-edit="${esc(row.id)}">${lessonIcon(row.content)}<span><b>${esc(row.content.title)}</b><small>${t('Unit {n}',{n:row.content.position})}${row.content.titleEn?' · '+esc(row.content.titleEn):''}</small></span></button></td><td class="indent">${langTag(row.content.language)}</td><td class="indent">${badge(row)}</td><td class="num hide-sm">${plural(row.content.words.length,'word')} · ${plural(row.content.sentences.length,'sentence')}</td><td class="num hide-sm">${date(row.updated_at)}</td></tr>`).join('')}</tbody></table>`;
+function lessonTable(rows) {
+  if(!rows.length) {
+    const empty=!state.lessons.length?'No lessons yet.':state.search?'No lessons match.'
+      :state.audio==='missing'&&state.status==='all'?'No missing recordings.'
+      :state.status==='review'&&state.audio==='all'?'No lessons to review.':'No lessons match.';
+    const clear=state.lessons.length?`<button class="btn" data-filter-lessons="all">${t('Clear filters')}</button>`:'';
+    return `<div class="empty"><b>${t(empty)}</b>${clear}</div>`;
+  }
+  return `<table class="table"><thead><tr><th>${t("Lesson")}</th><th>${t("Language")}</th><th>${t("Status")}</th><th>${t("Content")}</th><th>${t("Word audio")}</th><th>${t("Updated")}</th></tr></thead><tbody>${rows.map(row=>{
+    const {words,sentences,title,titleEn,position}=row.content;
+    const recorded=words.filter(hasAudio).length;
+    const [primary,other]=StudioI18n.locale==='en' && titleEn?[titleEn,title]:[title,titleEn];
+    return `<tr data-edit="${esc(row.id)}">
+      <td><button class="lesson-cell" data-edit="${esc(row.id)}">${lessonIcon(row.content)}<span><b>${esc(primary)}</b><small>${t('Unit {n}',{n:position})}${other && other!==primary?', '+esc(other):''}</small></span></button></td>
+      <td class="indent">${langTag(row.content.language)}</td><td>${badge(row)}</td>
+      <td class="num hide-sm">${plural(words.length,'word')}<br>${plural(sentences.length,'sentence')}</td>
+      <td><button class="word-audio" data-word-audio="${esc(row.id)}" aria-label="${esc(primary)}, ${t('{n} of {total} words recorded',{n:recorded,total:words.length})}">${icon('mic')}${recorded} / ${words.length}</button></td>
+      <td class="num hide-sm">${date(row.updated_at)}</td></tr>`;
+  }).join('')}</tbody></table>`;
 }
 function languagesTable() {
   if(!state.languages.length) return `<div class="empty"><b>${t("No languages yet.")}</b><button class="btn new-language">${icon('plus')}${t("Add language")}</button></div>`;
   return `<table class="table"><thead><tr><th>${t("Language")}</th><th>${t("Code")}</th><th>${t("Greeting")}</th><th>${t("Units")}</th><th>${t("Learners see it")}</th></tr></thead><tbody>${state.languages.map(l=>{
     const lessons=state.lessons.filter(x=>x.content.language===l.code), live=lessons.filter(x=>x.published).length;
     const shown=l.published&&live>0;
-    return `<tr data-edit-language="${esc(l.code)}"><td><span class="lesson-cell"><span class="lang-swatch" data-c="${esc(l.color)}">${esc(l.code)}</span><span><b>${esc(l['name_'+StudioI18n.locale]||l.name_en)}</b><small>${esc(l.name_fr)}${l['region_'+StudioI18n.locale]?' · '+esc(l['region_'+StudioI18n.locale]):''}</small></span></span></td><td class="hide-sm"><span class="code">${esc(l.code)}</span></td><td class="hide-sm">${esc(l.greeting)||'<span class="muted">—</span>'}</td><td class="num indent">${t('{live} published · {total} total',{live,total:lessons.length})}</td><td class="indent"><span class="badge ${shown?'visible':'hidden'}">${shown?t("Visible"):l.published?t("Visible, no published units"):t("Hidden")}</span></td></tr>`;
+    return `<tr data-edit-language="${esc(l.code)}"><td><button class="lesson-cell" data-edit-language="${esc(l.code)}"><span class="lang-swatch" data-c="${esc(l.color)}">${esc(l.code)}</span><span><b>${esc(l['name_'+StudioI18n.locale]||l.name_en)}</b><small>${esc(l.name_fr)}${l['region_'+StudioI18n.locale]?' · '+esc(l['region_'+StudioI18n.locale]):''}</small></span></button></td><td class="hide-sm"><span class="code">${esc(l.code)}</span></td><td class="hide-sm">${esc(l.greeting)||'<span class="muted">—</span>'}</td><td class="num indent">${t('{live} published · {total} total',{live,total:lessons.length})}</td><td class="indent"><span class="badge ${shown?'visible':'hidden'}">${shown?t("Visible"):l.published?t("Visible, no published units"):t("Hidden")}</span></td></tr>`;
   }).join('')}</tbody></table>`;
 }
 function render() {
-  const all=state.lessons, live=all.filter(l=>l.published).length, review=all.filter(l=>status(l)!=='published').length;
+  const all=state.lessons;
+  if(state.loaded && state.language!=='all' && !state.languages.some(l=>l.code===state.language)) state.language='all';
   $('nav-count').textContent=all.length||''; $('nav-languages').textContent=state.languages.length||'';
-  $('nav-pending').textContent=state.pending; $('nav-pending').hidden=!state.pending;
-  const words=all.reduce((n,l)=>n+l.content.words.length,0);
-  $('stats').innerHTML=[['Lessons',all.length,`${plural(state.languages.length,'language')}`],['Published',live,'Live in the learner app'],['Needs review',review,'Drafts and unpublished changes'],['Learners',state.learners,'See their progress','learners']]
-    .map(([label,value,sub,view])=>`<div class="stat${view?' link':''}" ${view?`data-view="${view}" role="button" tabindex="0"`:''}><span>${t(label)}</span><b>${value.toLocaleString(StudioI18n.locale)}</b><small>${t(sub)}</small></div>`).join('');
+  renderPendingCount();
   $('nav-learners').textContent=state.learners||'';
-  $('language-summary').innerHTML=languageSummary();
-  $('recent-activity').innerHTML=activities(state.activity.slice(0,5)); renderActivity();
-  $('recent-table').innerHTML=lessonTable([...all].sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at)).slice(0,5),{empty:t("No lessons yet.")});
+  if(state.view==='overview') renderOverview(all);
+  if(state.view==='activity') renderActivity();
+  if(state.view==='learners') renderLearners();
+  if(state.view==='languages') $('languages-table').innerHTML=languagesTable();
+  if(state.view!=='lessons') { applyVars($(state.view+'-view')); return; }
+  document.querySelectorAll('[data-status]').forEach(b=>{
+    const selected=b.dataset.status===state.status;
+    b.classList.toggle('selected',selected);
+    b.setAttribute('aria-pressed',String(selected));
+  });
+  $('audio-filter').value=state.audio;
   const options=state.languages.map(l=>`<option value="${esc(l.code)}">${esc(l['name_'+StudioI18n.locale]||l.name_en)}</option>`).join('');
   $('language-filter').innerHTML=`<option value="all">${t("All languages")}</option>${options}`; $('language-filter').value=state.language;
   const query=state.search.toLowerCase().trim();
   const filtered=all.filter(row=>(state.language==='all'||row.content.language===state.language)
-    && (state.status==='all'||state.status==='published'&&!!row.published||status(row)===state.status)
+    && matchesStatus(row,state.status) && (state.audio==='all'||missingAudio(row))
     && (!query||[row.content.title,row.content.titleEn,...row.content.words.flatMap(w=>[w.term,w.fr,w.en])].join(' ').toLowerCase().includes(query))).sort(byCurriculum);
   $('lessons-table').innerHTML=lessonTable(filtered);
-  $('languages-table').innerHTML=languagesTable();
-  renderLearners();
-  applyVars();
+  applyVars($('lessons-view'));
 }
 
 // ---------- recordings ----------
@@ -262,7 +378,7 @@ function renderPickers(content) {
 function editorChrome(row, content) {
   const l=lang(content.language);
   $('editor-heading').textContent=row?content.title||t("Untitled lesson"):t("New lesson");
-  $('editor-eyebrow').textContent=row?`${l['name_'+StudioI18n.locale]||l.name_en} · ${t('Unit {n}',{n:content.position})}`:t("Draft");
+  $('editor-meta').textContent=row?`${l['name_'+StudioI18n.locale]||l.name_en}, ${t('Unit {n}',{n:content.position})}`:t("Draft");
   $('editor-status').innerHTML=row?badge(row):'';
   const notice=$('editor-notice'), s=row?status(row):'draft';
   notice.className='banner'+(s==='published'?' live':s==='changes'?' changes':'');
@@ -272,7 +388,7 @@ function editorChrome(row, content) {
 function openEditor(id) {
   if(!state.languages.length){ toast(t("Add a language first.")); openLanguage(); return; }
   const row=state.lessons.find(l=>l.id===id); state.editing=row||null; state.dirty=false;
-  const language=state.language!=='all'?state.language:state.languages[0].code;
+  const language=state.view==='lessons' && state.language!=='all'?state.language:state.languages[0].code;
   const content=row?.content||{language,position:Math.max(0,...state.lessons.filter(l=>l.content.language===language).map(l=>l.content.position))+1,title:'',titleEn:'',icon:'📚',tip:'',words:[],sentences:[]};
   renderPickers(content);
   for(const name of ['position','title','titleEn','tip']) $('lesson-form').elements.namedItem(name).value=content[name];
@@ -358,7 +474,7 @@ async function mutateLesson(action) {
 function closeEditor() { if(state.busy) return; if(state.dirty&&!confirm(t("Discard your unsaved changes?"))) return; recorder?.stop(); player?.pause(); state.dirty=false; $('editor').close(); }
 function preview() {
   const c=readEditor(), l=lang(c.language);
-  $('preview-content').innerHTML=`<div class="preview-title"><span class="big">${esc(c.icon)}</span><p class="eyebrow">${esc(l['name_'+StudioI18n.locale]||l.name_en)} · ${t('Unit {n}',{n:c.position})}</p><h2>${esc(c.title)||t("Untitled lesson")}</h2>${c.titleEn?`<p class="muted">${esc(c.titleEn)}</p>`:''}</div>${c.tip?`<p class="preview-note">${esc(c.tip)}</p>`:''}<h3>${t("Words")}</h3>${c.words.length?`<div class="preview-list">${c.words.map(w=>`<div><b>${esc(w.term)}</b><span>${esc(w.fr)}${w.en?' · '+esc(w.en):''}</span>${w.example?`<em>${esc(w.example)}${w.exampleFr?' — '+esc(w.exampleFr):''}</em>`:''}</div>`).join('')}</div>`:`<p class="muted">${t("No words yet.")}</p>`}${c.sentences.length?`<h3>${t("Sentences")}</h3><div class="preview-list">${c.sentences.map(s=>`<div><b>${esc(s.fr)}</b><span>${esc(s.answer)}</span></div>`).join('')}</div>`:''}`;
+  $('preview-content').innerHTML=`<div class="preview-title">${lessonIcon(c)}<h2>${esc(c.title)||t("Untitled lesson")}</h2><p class="byline">${esc(l['name_'+StudioI18n.locale]||l.name_en)}, ${t('Unit {n}',{n:c.position})}</p>${c.titleEn?`<p class="muted">${esc(c.titleEn)}</p>`:''}</div>${c.tip?`<p class="preview-note">${esc(c.tip)}</p>`:''}<h3>${t("Words")}</h3>${c.words.length?`<div class="preview-list">${c.words.map(w=>`<div><b>${esc(w.term)}</b><span>${esc(w.fr)}${w.en?' · '+esc(w.en):''}</span>${w.example?`<em>${esc(w.example)}${w.exampleFr?' — '+esc(w.exampleFr):''}</em>`:''}</div>`).join('')}</div>`:`<p class="muted">${t("No words yet.")}</p>`}${c.sentences.length?`<h3>${t("Sentences")}</h3><div class="preview-list">${c.sentences.map(s=>`<div><b>${esc(s.fr)}</b><span>${esc(s.answer)}</span></div>`).join('')}</div>`:''}`;
   $('preview').showModal();
 }
 
@@ -421,7 +537,7 @@ function renderLearners() {
   const list=rows.filter(l=>(state.learnerProvider==='all'||state.learnerProvider==='google'&&l.googleLinked||state.learnerProvider==='email'&&l.passwordLogin)&&(state.learnerLanguage==='all'||l.language===state.learnerLanguage)&&(!q||`${l.name} ${l.email}`.toLowerCase().includes(q))).sort(sorters[state.learnerSort]);
   if(!rows.length) { $('learners-table').innerHTML=`<div class="empty"><b>${t("No learners yet.")}</b><span>${t("People who create an account in the learner app appear here.")}</span></div>`; return; }
   if(!list.length) { $('learners-table').innerHTML=`<div class="empty"><b>${t("No learners match.")}</b><span>${t("Try another search or language.")}</span></div>`; return; }
-  $('learners-table').innerHTML=`<table class="table"><thead><tr><th>${t("Learner")}</th><th>${t("Learning")}</th><th>XP</th><th>${t("Streak")}</th><th>${t("Lessons")}</th><th>${t("Words")}</th><th>${t("Last practice")}</th><th>${t("Joined")}</th></tr></thead><tbody>${list.map(l=>`<tr data-learner="${esc(l.id)}"><td><span class="lesson-cell"><span class="me-avatar">${esc(l.name[0]?.toUpperCase()||'?')}</span><span><b>${esc(l.name)}</b><small>${esc(l.email)}</small>${providerBadge(l)}</span></span></td><td class="indent">${l.language?langTag(l.language):`<span class="muted">${t("Not chosen")}</span>`}</td><td class="num indent">${l.xp.toLocaleString(StudioI18n.locale)} XP</td><td class="num hide-sm">${l.streak?`<span class="streak">${icon('flame')}${l.streak}</span>`:'<span class="muted">0</span>'}</td><td class="num hide-sm">${l.lessonsDone}</td><td class="num hide-sm">${l.wordsLearned}</td><td class="num indent">${lastSeen(l)}</td><td class="num hide-sm">${date(l.joined)}</td></tr>`).join('')}</tbody></table>`;
+  $('learners-table').innerHTML=`<table class="table"><thead><tr><th>${t("Learner")}</th><th>${t("Learning")}</th><th>XP</th><th>${t("Streak")}</th><th>${t("Lessons")}</th><th>${t("Words")}</th><th>${t("Last practice")}</th><th>${t("Joined")}</th></tr></thead><tbody>${list.map(l=>`<tr data-learner="${esc(l.id)}"><td><button class="lesson-cell" data-learner="${esc(l.id)}"><span class="me-avatar">${esc(l.name[0]?.toUpperCase()||'?')}</span><span><b>${esc(l.name)}</b><small>${esc(l.email)}</small>${providerBadge(l)}</span></button></td><td class="indent">${l.language?langTag(l.language):`<span class="muted">${t("Not chosen")}</span>`}</td><td class="num indent">${l.xp.toLocaleString(StudioI18n.locale)} XP</td><td class="num hide-sm">${l.streak?`<span class="streak">${icon('flame')}${l.streak}</span>`:'<span class="muted">0</span>'}</td><td class="num hide-sm">${l.lessonsDone}</td><td class="num hide-sm">${l.wordsLearned}</td><td class="num indent">${lastSeen(l)}</td><td class="num hide-sm">${date(l.joined)}</td></tr>`).join('')}</tbody></table>`;
   applyVars($('learners-table'));
 }
 function openLearner(id) {
@@ -444,10 +560,13 @@ function openLearner(id) {
 }
 
 // ---------- team ----------
+function renderPendingCount() {
+  $('nav-pending').textContent=state.pending; $('nav-pending').hidden=!state.pending;
+}
 async function refreshAccounts(quiet=false) {
   if(!quiet) { $('accounts-error').textContent=''; $('accounts-list').innerHTML=`<div class="empty">${t("Loading…")}</div>`; }
   try {
-    const {accounts}=await api('/api/admin/accounts'); state.pending=accounts.length; render();
+    const {accounts}=await api('/api/admin/accounts'); state.pending=accounts.length; renderPendingCount();
     $('accounts-list').innerHTML=accounts.length?accounts.map(a=>`<div class="request"><div><b>${esc(a.email)}</b><small>${t('Requested {date}',{date:date(a.created_at)})}</small></div><button class="btn" data-approve="${esc(a.id)}" data-email="${esc(a.email)}">${icon('check')}${t("Approve")}</button></div>`).join(''):`<div class="empty"><b>${t("No pending requests.")}</b><span>${t("New requests from /signup appear here.")}</span></div>`;
   } catch(error) { if(!quiet){ $('accounts-list').textContent=''; $('accounts-error').textContent=t(error.message); } }
 }
@@ -465,37 +584,63 @@ $('signup-form').onsubmit=async event=>{
   event.preventDefault(); const form=event.currentTarget, button=form.querySelector('button[type=submit]');
   const fields=new FormData(form); $('signup-error').textContent='';
   if(fields.get('password')!==fields.get('confirmation')) { $('signup-error').textContent=t("The passwords don’t match."); return; }
-  button.disabled=true;
+  button.disabled=true; button.querySelector('span').textContent=t('Requesting access…');
   try {
     const result=await api('/api/auth/signup',{method:'POST',body:JSON.stringify({email:fields.get('email'),password:fields.get('password')})});
     form.reset(); form.querySelectorAll('label').forEach(el=>el.hidden=true); button.hidden=true;
     $('signup-success').textContent=t(result.message); $('signup-success').hidden=false;
   } catch(error) { $('signup-error').textContent=t(error.message); }
-  finally { button.disabled=false; }
+  finally { button.disabled=false; button.querySelector('span').textContent=t('Request access'); }
 };
 $('login-form').addEventListener('submit',async event=>{
-  event.preventDefault(); const button=event.currentTarget.querySelector('button'); button.disabled=true; $('login-error').textContent='';
+  event.preventDefault(); const button=event.currentTarget.querySelector('button'); button.disabled=true; button.querySelector('span').textContent=t('Signing in…'); $('login-error').textContent='';
   try { const {user}=await api('/api/auth/login',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(event.currentTarget)))}); $('login-form').reset(); await start(user); }
-  catch(error){ $('login-error').textContent=t(error.message); } finally { button.disabled=false; }
+  catch(error){ $('login-error').textContent=t(error.message); } finally { button.disabled=false; button.querySelector('span').textContent=t('Sign in'); }
 });
-$('logout').onclick=async()=>{ try{ await api('/api/auth/logout',{method:'POST',body:'{}'}); Object.assign(state,{lessons:[],activity:[],languages:[]}); showLogin(); }catch(error){ toast(t(error.message)); } };
+$('logout').onclick=async()=>{ try{ await api('/api/auth/logout',{method:'POST',body:'{}'}); Object.assign(state,{loaded:false,view:'overview',lessons:[],activity:[],languages:[],learnerRows:null,learners:0,pending:0,activityItems:null}); showLogin(); }catch(error){ toast(t(error.message)); } };
 
 // ---------- events ----------
 document.addEventListener('click',event=>{
   const target=event.target.closest('button,tr,[data-view]'); if(!target) return;
   const d=target.dataset;
-  if(d.view) navigate(d.view);
+  if(d.view) {
+    navigate(d.view);
+    if(!target.classList.contains('nav-item')) $('page-title').focus({preventScroll:true});
+  }
   if(target.classList.contains('new-lesson')) openEditor();
   if(target.classList.contains('new-language')) openLanguage();
   if(d.edit) openEditor(d.edit);
   if(d.editLanguage) openLanguage(d.editLanguage);
   if(d.learner) openLearner(d.learner);
   if(d.tab) switchTab(d.tab);
-  if(d.filterLanguage) { state.language=d.filterLanguage; state.status='all'; document.querySelectorAll('[data-status]').forEach(b=>b.classList.toggle('selected',b.dataset.status==='all')); navigate('lessons'); }
-  if(d.status) { state.status=d.status; document.querySelectorAll('[data-status]').forEach(b=>b.classList.toggle('selected',b===target)); render(); }
+  if(d.filterLanguage || d.filterLessons) {
+    state.language=d.filterLanguage||'all';
+    state.status=d.filterLessons||'all';
+    state.audio=d.audio||'all';
+    state.search=$('search').value='';
+    navigate('lessons');
+    $('page-title').focus({preventScroll:true});
+  }
+  if(d.coverage) {
+    state.coverage=d.coverage;
+    document.querySelectorAll('[data-coverage]').forEach(b=>b.setAttribute('aria-pressed',String(b===target)));
+    $('language-summary').innerHTML=languageSummary();
+    applyVars($('language-summary'));
+  }
+  if(d.wordAudio) {
+    openEditor(d.wordAudio);
+    switchTab('words');
+    const missing=[...$('word-rows').children].find(row=>!row.querySelector('[data-field="audio"]').value);
+    if(missing) {
+      missing.scrollIntoView({block:'start'});
+      missing.querySelector('.a-record').focus({preventScroll:true});
+    }
+  }
+  if(d.status) { state.status=d.status; render(); }
   if(target.classList.contains('remove')) { target.closest('.word-row,.sentence-row').remove(); state.dirty=true; renumber(); }
 });
 $('primary-action').onclick=()=>views()[state.view][2]==='language'?openLanguage():openEditor();
+$('audio-filter').onchange=e=>{ state.audio=e.target.value; render(); };
 $('search').oninput=e=>{ state.search=e.target.value; render(); };
 $('language-filter').onchange=e=>{ state.language=e.target.value; render(); };
 $('retry').onclick=refresh;
@@ -513,7 +658,6 @@ $('activity-prev').onclick=()=>loadActivity(state.activityPage-1);
 $('activity-next').onclick=()=>loadActivity(state.activityPage+1);
 $('learner-sort').onchange=e=>{ state.learnerSort=e.target.value; renderLearners(); };
 $('close-learner').onclick=()=>$('learner-dialog').close();
-document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.matches?.('.stat.link')) e.target.click(); });
 $('lesson-form').onsubmit=e=>{ e.preventDefault(); save(); };
 $('publish-lesson').onclick=()=>save(true); $('delete-lesson').onclick=()=>mutateLesson('delete'); $('unpublish-lesson').onclick=()=>mutateLesson('unpublish');
 $('close-editor').onclick=closeEditor; $('editor').addEventListener('cancel',e=>{ e.preventDefault(); closeEditor(); });
@@ -530,8 +674,9 @@ async function start(user) { showWorkspace(user); navigate(state.view); await re
 })();
 
 document.addEventListener('studio-language-change',()=>{
+  if($('workspace').hidden) return;
   navigate(state.view);
-  if(state.editing || $('editor').open) editorChrome(state.editing,readEditor());
+  if($('editor').open) editorChrome(state.editing,readEditor());
   $('language-heading').textContent=state.editingLanguage?t('Edit {name}',{name:state.editingLanguage['name_'+StudioI18n.locale]}):t('Add a language');
 });
 
@@ -632,10 +777,12 @@ $('lesson-form').elements.position.addEventListener('input',puzzleStatus);
 
 
 async function loadTesters() {
-  $('testers-list').textContent = 'Loading…';
+  $('testers-list').textContent = t('Loading…');
   try {
     const {testers} = await api('/api/admin/testers');
-    $('testers-list').innerHTML = testers.length ? '<table class="table"><thead><tr><th>Name</th><th>Store email</th><th>' + (StudioI18n.locale === 'fr' ? 'Portable' : 'Mobile') + '</th><th>' + (StudioI18n.locale === 'fr' ? 'Accord pour le canal' : 'Channel consent') + '</th><th>Platform</th><th>Joined</th></tr></thead><tbody>' + testers.map(row => '<tr><td>' + esc(row.name) + '</td><td>' + esc(row.email) + '</td><td>' + esc(row.phone || '—') + '</td><td>' + (row.channel_consent_at ? date(row.channel_consent_at) : '—') + '</td><td>' + esc(row.platform === 'ios' ? 'iOS · TestFlight' : 'Android · Google Play') + '</td><td>' + date(row.created_at) + '</td></tr>').join('') + '</tbody></table>' : '<p class="empty">No signups yet / Aucune inscription.</p>';
+    $('testers-list').innerHTML = testers.length ? '<table class="table"><thead><tr>'+['Name','Store email','Mobile','Channel consent','Platform','Joined'].map(label=>'<th>'+t(label)+'</th>').join('')+'</tr></thead><tbody>' + testers.map(row => '<tr><td>' + esc(row.name) + '</td><td>' + esc(row.email) + '</td><td>' + esc(row.phone || '—') + '</td><td>' + (row.channel_consent_at ? date(row.channel_consent_at) : '—') + '</td><td>' + esc(row.platform === 'ios' ? 'iOS · TestFlight' : 'Android · Google Play') + '</td><td>' + date(row.created_at) + '</td></tr>').join('') + '</tbody></table>' : '<p class="empty">' + t('No signups yet.') + '</p>';
+    const labels=[...$('testers-list').querySelectorAll('th')].map(th=>th.textContent);
+    $('testers-list').querySelectorAll('td').forEach(td=>td.dataset.label=labels[td.cellIndex]);
   } catch (error) { $('testers-list').textContent = error.message; }
 }
 
@@ -648,7 +795,7 @@ async function loadMusic() {
     const result = await api('/api/admin/music');
     musicRows = result.tracks;
     list.innerHTML = musicRows.map(song => `<form class="music-card" data-song="${esc(song.id)}">
-      <div class="music-card-head"><span aria-hidden="true">♫</span><h2>${esc(song.title)}</h2><span class="badge ${song.enabled?'published':'draft'}">${song.enabled?t('Enabled'):t('Disabled')}</span></div>
+      <div class="music-card-head"><span aria-hidden="true">${icon("music")}</span><h2>${esc(song.title)}</h2><span class="badge ${song.enabled?'published':'draft'}">${song.enabled?t('Enabled'):t('Disabled')}</span></div>
       <audio controls preload="none" src="/api/admin/music/${esc(song.id)}/audio"></audio>
       <label class="field">${t('Song title')}<input name="title" value="${esc(song.title)}" maxlength="100" required></label>
       <label class="field">${t('Credit / source')}<input name="credit" value="${esc(song.credit)}" maxlength="500"></label>
