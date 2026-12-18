@@ -97,6 +97,7 @@ export async function discovery(path,res,store,method) {
     res.end(method==='HEAD'?undefined:data);
     return true;
   }
+  if (path==='/googlec952a5e5c0f26324.html') return send('text/html', 'google-site-verification: googlec952a5e5c0f26324.html');
   if (path==='/robots.txt') return send('text/plain', 'User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n');
   if (path==='/sitemap.xml') {
     const paths = ['/learn/home', ...guides.flatMap(p=>p.paths)];
