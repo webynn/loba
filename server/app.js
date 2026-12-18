@@ -1,3 +1,6 @@
+import {homeDiscovery} from './home-discovery.js';
+import {countLearning,referralTotals} from './referrals.js';
+import { discovery } from './discovery.js';
 import {arcade} from './arcade.js';
 import * as phoneLib from 'libphonenumber-js/min';
 import {testerNumber} from '../testers/number.js';
@@ -37,6 +40,9 @@ async function serveLearn(req, res, path, method, learnDir) {
   catch (error) {
     if (error.code !== 'ENOENT') throw error;
     throw file === 'index.html' ? fail(503, 'The learner app has not been built. Run npm run build:learn.') : fail(404, 'Page not found.');
+  }
+  if (file === 'index.html' && ['/learn','/learn/','/learn/home','/learn/home/'].includes(path)) {
+    data = Buffer.from(homeDiscovery(data.toString()).replace('</head>','<script defer src="/learning-counts.js"></script></head>'));
   }
   // Hashed asset names change with their content, so they can be cached forever.
   if (ext === 'mp3') return sendAudio(req,res,{mime:'audio/mpeg',data});
@@ -177,6 +183,10 @@ export function createApp(store, {origin, production = false, speech = speechLab
         if (!['GET','HEAD'].includes(method)) {
           if (!allowedOrigins.has(req.headers.origin)) throw fail(403, 'Request origin is not allowed.');
           if (path !== '/api/learn/speech' && path !== '/api/admin/speech' && path !== '/api/admin/ios-downloads' && path !== '/api/admin/audio' && path !== '/api/admin/music/upload' && !(req.headers['content-type'] || '').startsWith('application/json')) throw fail(415, 'Use application/json.');
+        }
+        if (method === 'POST' && path === '/api/public/learning-count') {
+          if (!await countLearning(store.pool,await body(req,128))) throw fail(400,'Invalid counter.');
+          res.writeHead(204); return res.end();
         }
         const productPhoto = path.match(/^\/api\/(shop|admin)\/products\/([a-z0-9-]{1,40})\/image$/);
         const sendPhoto = async (studio) => {
@@ -450,7 +460,8 @@ export function createApp(store, {origin, production = false, speech = speechLab
         if (path === '/api/auth/logout' && method === 'POST') { await store.logout(tokenHash); res.setHeader('Set-Cookie',cookie('',0)); return json(200,{ok:true}); }
         if (path==='/api/admin/growth' && method==='GET') {
           const days=Number(new URL(req.url,origin).searchParams.get('days') ?? 30);
-          return json(200,await growth(store.pool,days));
+          const report=await growth(store.pool,days);
+          return json(200,{...report,referrals:await referralTotals(store.pool,days)});
         }
         if (productPhoto?.[1]==='admin' && ['GET','HEAD'].includes(method)) return await sendPhoto(true);
         const productsRoute=path.match(/^\/api\/admin\/products(?:\/([a-z0-9-]{1,40})(\/restore)?)?$/);
@@ -575,6 +586,9 @@ export function createApp(store, {origin, production = false, speech = speechLab
         throw fail(404, 'Endpoint not found.');
       }
       if (method !== 'GET' && method !== 'HEAD') throw fail(405, 'Method not allowed.');
+      const studio = String(req.headers.host || '').split(':')[0].toLowerCase() === 'studio.congolingo.com';
+      if (studio || path === '/studio' || path === '/learn/account') res.setHeader('X-Robots-Tag','noindex');
+      if (!studio && await discovery(path, res, store, method)) return;
       if (path === '/') {
         const studioHost = String(req.headers.host || '').toLowerCase() === 'studio.congolingo.com';
         res.writeHead(302, {Location: studioHost ? '/studio' : '/learn/'}); return res.end();
@@ -582,6 +596,9 @@ export function createApp(store, {origin, production = false, speech = speechLab
       if (path.startsWith('/learn/arcade/')) return await arcade(req,res,path.slice('/learn/arcade/'.length));
       if (path === '/learn' || path.startsWith('/learn/')) return await serveLearn(req, res, path, method, learnDir);
       const files = {
+        '/learning-counts.js':'./learning-counts.js',
+        '/discovery.css':'./discovery.css',
+        '/discovery.js':'./discovery-client.js',
         '/admin/growth.js':'../admin/growth.js',
         '/admin/products.js':'../admin/products.js',
         '/admin/goods.webp':'../learn/src/shop/goods.webp',

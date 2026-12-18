@@ -185,3 +185,9 @@ CREATE TABLE IF NOT EXISTS shop_products (
   deleted_at TIMESTAMPTZ,
   CHECK (deleted_at IS NULL OR NOT published)
 );
+
+-- Counts only. No person, session, URL, query or device identifiers.
+CREATE TABLE IF NOT EXISTS public_learning_counts (
+  day date NOT NULL, source text NOT NULL, action text NOT NULL, total bigint NOT NULL,
+  PRIMARY KEY(day,source,action)
+);

@@ -43,6 +43,10 @@ const StudioGrowth = (() => {
       <header class="panel-head"><div><h2>${title}</h2><p class="muted">${label(days[0].day)} – ${label(last.day)} · ${fr('Today is partial','Journée en cours')}</p></div>
         ${controls('period',[7,14,30].map(v=>[v,v+' '+t('days')]),range)}</header>
       <div class="growth-metrics">${metrics.map(([name,v])=>`<div><span>${name}</span><strong>${v}</strong></div>`).join('')}</div>
+      <details><summary>${fr('Web activity by referral source','Activité Web par source')}</summary>
+        <p>${fr('Event counts, not unique visitors. Other includes unknown sources. Store clicks do not confirm installs.', 'Nombre d’actions, sans décompte des visiteurs uniques. Other inclut les sources inconnues. Un clic ne confirme pas une installation.')}</p>
+        <div style="overflow:auto"><table><thead><tr><th>Source</th><th>${fr('Entries','Entrées')}</th><th>${fr('Quiz starts','Débuts')}</th><th>${fr('Finished','Terminés')}</th><th>iOS</th><th>Android</th></tr></thead>
+        <tbody>${(report.referrals||[]).map(r=>`<tr><th>${r.source}</th>${['visit','start','finish','ios','android'].map(key=>`<td>${number(r[key])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>
       <div class="growth-toolbar">
         ${controls('series',[['daily',fr('Daily','Par jour')],['total',fr('Cumulative','Cumul')],['rate',rate]],mode)}
         <div class="growth-key">${daily?`<span class="g-bars">${created}</span><span class="g-line">${used}</span>`:ratios?fr('Daily active share','Part active du jour'):total}</div>

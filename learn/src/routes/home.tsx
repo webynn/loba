@@ -111,7 +111,13 @@ function Home() {
   const onboarded = useSelector(game, (s) => s.onboarded)
   const start = useStartLink()
   const languages = useLanguages()
-  const [choice, setChoice] = useState('ln')
+  const [choice, setChoice] = useState(() =>
+    new URLSearchParams(location.search).get('course') === 'sw' ? 'sw' : 'ln',
+  )
+  useEffect(() => {
+    const locale = new URLSearchParams(location.search).get('ui')
+    if (locale === 'fr' || locale === 'en') actions.setUi(locale)
+  }, [])
   const taste = languages.find((l) => l.code === choice)?.code ?? languages[0]!.code
   const nav = [
     ['play', tr('Learn', 'Apprendre')],
@@ -344,8 +350,8 @@ function Home() {
               <h2>{tr('Take Kapi with you', 'Emportez Kapi partout')}</h2>
               <p>
                 {tr(
-                  'CongoLingo began with a question. How can a child growing up far from Congo join in when Grandma calls? Practise a few words on your iPhone or Android phone before the next call.',
-                  'CongoLingo est né d’une question. Comment un enfant qui grandit loin du Congo peut-il participer à la conversation quand mamie appelle ? Avant le prochain appel, révisez quelques mots sur iPhone ou Android.',
+                  'Download CongoLingo free on Android or iPhone. Practise Lingala and Swahili on Android, or try three questions on the web without an account before Grandma calls.',
+                  'Téléchargez gratuitement CongoLingo sur Android ou iPhone. Pratiquez le lingala et le swahili sur Android ou essayez trois questions sur le Web sans inscription avant le prochain appel de mamie.',
                 )}
               </p>
               <div className="fc-downloads">
@@ -370,6 +376,9 @@ function Home() {
       <footer className="fc-footer">
         <div className="fc-wrap">
           <Brand />
+          <a href={tr('/learn-lingala', '/fr/apprendre-le-lingala')}>Lingala</a>
+          <a href={tr('/learn-swahili', '/fr/apprendre-le-swahili')}>Swahili</a>
+          <a href={tr('/lingala-dictionary', '/fr/dictionnaire-lingala')}>{tr('Dictionary', 'Dictionnaire')}</a>
           <a href="/creators">{tr('Teach with us', 'Enseigner')}</a>
           <a href="/testers">{tr('Test the app', 'Tester l’appli')}</a>
           <a href="/feedback">{tr('Feedback', 'Votre avis')}</a>

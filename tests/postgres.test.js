@@ -11,6 +11,9 @@ test('PostgreSQL bootstrap, transactions, snapshots, conflicts and deletion', {s
     const existing=await pool.query("SELECT tablename FROM pg_tables WHERE schemaname='public'");
     assert.equal(existing.rows.length,0,'TEST_DATABASE_URL must point at an empty disposable database.');
     const store=new Store(pool);await store.initialize({email:'test@example.com',password:'temporary-test-password'});
+    const {countLearning,referralTotals}=await import("../server/referrals.js");
+    for(let i=0;i<2;i++) await countLearning(pool,{source:"ChatGPT",action:"start"});
+    assert.equal((await referralTotals(pool,7)).find(r=>r.source==="ChatGPT").start,2);
     assert.equal((await store.lessons()).length,24);
     await store.initialize({});assert.equal((await store.lessons()).length,24,'Reboot should not reseed');
     const original=(await store.lessons())[0];const content={...original.content,title:'Private change'};
