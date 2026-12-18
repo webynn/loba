@@ -1,4 +1,8 @@
-# 🇨🇩 Loba — Apprends le lingala et le swahili
+# 🇨🇩 CongoLingo — Lingala et swahili en famille
+
+CongoLingo est publié par Webynn LLC. [Site officiel](https://congolingo.com/learn/home) · [Android](https://play.google.com/store/apps/details?id=com.congolingo.loba) · [iPhone et iPad](https://apps.apple.com/app/congolingo/id6836552772)
+
+Le projet dérive de Loba. La documentation historique et les crédits du projet d’origine sont conservés ci-dessous.
 
 ## Loba Studio — tableau de bord éditorial
 
@@ -6,7 +10,7 @@ Un tableau de bord avec connexion, gestion des leçons, brouillons et publicatio
 
 **Loba** (« parle ! » en lingala) est une application façon Duolingo pour apprendre le **lingala** de Kinshasa et le **swahili**, pensée pour la diaspora congolaise : celles et ceux qui comprennent la langue de la famille… mais n'osent pas la parler.
 
-👉 **Démo : https://christophembadu.github.io/loba/** (installable sur téléphone : « Ajouter à l'écran d'accueil »)
+👉 **Démo historique : https://christophembadu.github.io/loba/** (installable sur téléphone : « Ajouter à l'écran d'accueil »)
 
 <p align="center"><img src="screenshot.png" width="320" alt="Capture d'écran de Loba"></p>
 

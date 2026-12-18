@@ -52,6 +52,7 @@ export function MiniLesson({ taste, setTaste }: { taste: Taste; setTaste: (t: Ta
 
   const next = () => {
     if (step === questions.length - 1) {
+      document.dispatchEvent(new Event('quiz:finish'))
       sfx('complete')
       confetti()
       setPhase('done')
@@ -106,6 +107,11 @@ export function MiniLesson({ taste, setTaste }: { taste: Taste; setTaste: (t: Ta
             <Link {...start} className="btn green">{start.to === '/account' ? t('doneCta') : t('start')}</Link>
             <button className="btn outline" onClick={() => reset()}>{t('again')}</button>
           </div>
+          <p>
+            <a href="https://play.google.com/store/apps/details?id=com.congolingo.loba">Android · Google Play</a>
+            {' / '}
+            <a href="https://apps.apple.com/app/congolingo/id6836552772">iPhone · App Store</a>
+          </p>
         </div>
       ) : (
         <>
@@ -124,7 +130,10 @@ export function MiniLesson({ taste, setTaste }: { taste: Taste; setTaste: (t: Ta
                     const state = locked ? (i === q.answer ? 'is-correct' : i === picked ? 'is-wrong' : '') : ''
                     return (
                       <button key={opt} className={`choice ${state}`} aria-pressed={picked === i} disabled={locked}
-                        onClick={() => { sfx('tap'); setPicked(i) }}>
+                        onClick={() => {
+                          if (step === 0 && picked === null && mistakes === 0) document.dispatchEvent(new Event('quiz:start'))
+                          sfx('tap'); setPicked(i)
+                        }}>
                         <span className="key" aria-hidden="true">{i + 1}</span>
                         <span lang={q.kind === 'say' ? taste : ui}>{opt}</span>
                       </button>
