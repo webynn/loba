@@ -12,7 +12,8 @@ const schema = {
   description:'Free Lingala and Swahili practice with short lessons, stories and games for families.'
 };
 export function homeDiscovery(html) {
-  const head = `<link rel="canonical" href="${schema.url}">
+  const head = `<meta name="msvalidate.01" content="8517D07A7BA13FFA119660CE5538C71F" />
+    <link rel="canonical" href="${schema.url}">
     <script type="application/ld+json">${JSON.stringify(schema)}</script>`;
   const content = `<main lang="en" style="max-width:55rem;margin:3em auto;padding:1.3em;font:18px/1.6 system-ui;color:#192044">
     <h1>CongoLingo</h1>
