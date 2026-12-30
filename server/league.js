@@ -1,7 +1,7 @@
 import {randomBytes, randomInt} from 'node:crypto';
 import {fail,hashToken} from './security.js';
 
-const games=new Set('runner gems river wires heritage academy numbers map puzzle guess beats market'.split(' '));
+const games=new Set('runner gems river wires heritage academy numbers map puzzle guess beats market typing'.split(' '));
 const practice=new Set(['review','radio','book','voice','phrase','story']);
 const day=d=>d.toISOString().slice(0,10);
 export function monday(now){

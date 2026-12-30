@@ -54,6 +54,7 @@ export function usePractice() {
       tile('heritage', tr('History & culture', 'Histoire et cultures'), 'books', 'lilac'),
       tile('academy', tr('Mandombe Academy', 'Académie Mandombe'), 'mandombe', 'blue'),
       tile('river', tr('Congo River', 'Fleuve Congo'), 'river', 'blue'),
+      tile('typing', tr('Quick Fingers', 'Doigts rapides'), 'typing', 'lilac'),
       tile('wires', tr('Word Wires', 'Mots reliés'), 'wires', 'peach'),
       tile('hunt', tr('Word hunt', 'Mots mêlés')),
       tile('map', tr('Congo map', 'Carte du Congo'), 'map', 'blue'),
