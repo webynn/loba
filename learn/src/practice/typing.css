@@ -1,0 +1,717 @@
+/* Quick Fingers. Everything fits one screen: numbers, race, word, keyboard. */
+.typing {
+  --key: min(62px, (100vw - 48px) / 11.2, (100dvh - 420px) / 4.6);
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto auto minmax(150px, 340px) auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+.typing > * {
+  width: min(100%, 860px);
+}
+.ty-stats {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+.ty-dial,
+.ty-stat {
+  background: #fff;
+  border-radius: 16px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+}
+.ty-dial {
+  gap: 12px;
+}
+.ty-dial svg {
+  width: 104px;
+  overflow: visible;
+}
+.ty-dial path {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.ty-dial .ground {
+  stroke: #f0e8da;
+}
+.ty-dial .fill {
+  stroke: #8657e0;
+  transition: stroke-dasharray 0.12s linear;
+}
+.ty-dial.quick .fill {
+  stroke: #1e8f58;
+}
+.ty-dial .needle {
+  fill: #281740;
+  stroke: none;
+  transform-origin: 60px 60px;
+  transition: transform 0.12s linear;
+}
+.ty-dial circle {
+  fill: #281740;
+}
+.ty-dial text {
+  font-size: 16px;
+  text-anchor: middle;
+  fill: #ffb300;
+  stroke: #fff;
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+.ty-dial b,
+.ty-stat b {
+  display: block;
+  font: 680 1.75rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ty-dial > span {
+  min-width: 66px;
+}
+.ty-dial.quick b {
+  color: #1e7f50;
+}
+.typing small {
+  font: 700 0.86rem/1.3 var(--font);
+  color: #62566f;
+  white-space: nowrap;
+}
+.ty-stat {
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.ty-stat.alarm b {
+  color: #c02626;
+}
+.ty-tools {
+  display: grid;
+  gap: 6px;
+}
+.ty-tools button {
+  min-height: 44px;
+  min-width: 84px;
+  border: 0;
+  border-radius: 13px;
+  background: #fff2b8;
+  color: #322254;
+  font: 700 1rem var(--display);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.ty-tools i {
+  font-style: normal;
+  font-size: 0.85rem;
+  min-width: 22px;
+  line-height: 22px;
+  border-radius: 11px;
+  background: #342154;
+  color: #fff;
+}
+.ty-tools button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.typing svg[viewBox='0 0 20 20'] {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ty-race {
+  padding: 50px 34px 8px;
+}
+.ty-track {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: #fff;
+}
+.ty-track > i {
+  display: block;
+  height: 100%;
+  min-width: 14px;
+  border-radius: 7px;
+  background: #2bb673;
+  transition: width 0.15s ease-out;
+}
+.ty-track u {
+  position: absolute;
+  top: 5px;
+  width: 4px;
+  height: 4px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: #cfc3b2;
+}
+.ty-track u.on {
+  background: #fff;
+}
+.ty-glass {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #62566f;
+  color: #fff;
+  transition: left 0.12s linear;
+}
+.ty-glass svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+.ty-glass.late {
+  background: #c73434;
+}
+.ty-okapi {
+  position: absolute;
+  bottom: 6px;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  background-size: 400% 300%;
+  transition: left 0.3s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+
+.ty-card {
+  position: relative;
+  background: #fff;
+  border-radius: 22px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 16px 14px 14px;
+  text-align: center;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.ty-word {
+  align-self: center;
+  animation: ty-in 0.24s ease-out;
+}
+.ty-word > p {
+  font: 750 0.95rem var(--font);
+  color: #62566f;
+}
+.ty-word > p.memory {
+  color: #6d3fd0;
+}
+.ty-word h2 {
+  font: 680 clamp(1.25rem, 3.4vw, 1.75rem)/1.2 var(--display);
+  overflow-wrap: anywhere;
+}
+.ty-letters {
+  --size: min(76px, 118cqw / var(--n), 11dvh);
+  margin-top: 6px;
+  display: flex;
+  justify-content: center;
+  gap: 0.03em;
+  font: 680 var(--size) / 1.25 var(--display);
+}
+.ty-letters.shake {
+  animation: ty-shake 0.28s linear;
+}
+.ty-letters span {
+  position: relative;
+  min-width: 0.3em;
+  border-bottom: 6px solid transparent;
+}
+.ty-letters .space {
+  min-width: 0.4em;
+}
+.ty-letters .done {
+  color: #1e8f58;
+}
+.ty-letters .here {
+  color: #6d3fd0;
+  border-color: #8657e0;
+}
+.ty-letters .blank {
+  color: transparent;
+}
+.ty-letters .blank:not(.here) {
+  border-color: #ddd2c2;
+}
+.ty-coming {
+  min-height: 32px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+}
+.ty-coming span {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: #f7f0e3;
+  color: #62566f;
+  border-radius: 16px;
+  padding: 0 13px;
+  font: 700 1rem/32px var(--font);
+}
+.ty-cheer {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  white-space: nowrap;
+  background: #dbf7e8;
+  color: #17704a;
+  border-radius: 20px;
+  padding: 4px 16px;
+  font: 680 1.2rem/1.4 var(--display);
+  translate: -50% 0;
+  animation: ty-cheer 1.3s ease-out both;
+  pointer-events: none;
+}
+.ty-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.typing > .ty-keys {
+  width: auto;
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+  border-radius: 22px;
+  background: #e3d5f8;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ty-keys > div {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+.ty-keys button {
+  --face: #fff;
+  --side: #b9a2dc;
+  width: var(--key);
+  height: calc(var(--key) * 0.92);
+  min-height: 38px;
+  padding: 0 0 5px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--side);
+  color: #281740;
+  font: 700 clamp(1rem, calc(var(--key) * 0.4), 1.5rem) var(--display);
+  touch-action: none;
+}
+.ty-keys button span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: 11px;
+  background: var(--face);
+}
+.ty-keys .space {
+  width: calc(var(--key) * 5.6);
+  font-size: 0.95rem;
+}
+.ty-keys .bump span::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  width: 13px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.35;
+}
+.ty-keys .next {
+  --face: #6d3fd0;
+  --side: #46248f;
+  color: #fff;
+}
+.ty-keys .good {
+  --face: #1e8f58;
+  --side: #1e8f58;
+  color: #fff;
+}
+.ty-keys .bad {
+  --face: #c73434;
+  --side: #c73434;
+  color: #fff;
+}
+.ty-keys :is(.good, .bad) {
+  transform: translateY(4px);
+}
+
+.typing > .ty-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  place-items: safe center;
+  padding: 14px;
+  background: rgb(255 247 231 / 82%);
+  z-index: 2;
+}
+.ty-sheet {
+  width: min(100%, 520px);
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 14px 44px rgb(40 23 64 / 20%);
+  text-align: center;
+  animation: ty-in 0.24s ease-out;
+}
+.ty-sheet h2 {
+  font: 700 1.8rem/1.15 var(--display);
+}
+.ty-level {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 680 1.1rem var(--display);
+}
+.ty-level button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 13px;
+  background: #f4eddf;
+  color: #342154;
+  font: 700 1.5rem/1 var(--display);
+}
+.ty-level button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.ty-stars {
+  display: block;
+  line-height: 1.1;
+}
+.ty-stars i {
+  font-style: normal;
+  font-size: 1.2rem;
+  color: #ded4c5;
+}
+.ty-stars.big i {
+  font-size: 3rem;
+}
+.ty-stars .on {
+  color: #ffb300;
+}
+.ty-words {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  text-align: left;
+}
+.ty-words :is(button, span) {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 13px;
+  background: #f7f0e3;
+  color: #554964;
+  font: 650 0.98rem/1.3 var(--font);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ty-words button {
+  padding-right: 38px;
+}
+.ty-words svg {
+  position: absolute;
+  right: 11px;
+  top: 18px;
+  color: #6d3fd0;
+  stroke-width: 1.8 !important;
+}
+.ty-words b {
+  display: block;
+  color: #281740;
+  font: 680 1.12rem/1.25 var(--display);
+}
+.ty-goals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  font-weight: 700;
+}
+.ty-plain {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: #5c33b5;
+  font: 700 1rem var(--display);
+}
+.ty-quiz {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.ty-quiz legend {
+  padding: 0 0 10px;
+  width: 100%;
+  font-weight: 700;
+}
+.ty-quiz legend b {
+  display: block;
+  font: 700 1.6rem/1.25 var(--display);
+}
+.ty-quiz button {
+  min-height: 50px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: #f4eddf;
+  color: inherit;
+  font: 700 1.05rem var(--font);
+}
+.ty-quiz button:disabled {
+  cursor: default;
+}
+.ty-quiz .right {
+  background: #dbf7e8;
+  color: #17704a;
+}
+.ty-quiz .miss {
+  background: #ffe3e1;
+  color: #a62323;
+}
+.ty-quiz kbd {
+  font: 700 0.85rem var(--font);
+  color: #62566f;
+  background: #fff;
+  border-radius: 6px;
+  padding: 2px 7px;
+  margin-right: 6px;
+}
+.ty-quiz [role='status'] {
+  min-height: 1.45em;
+  font-weight: 700;
+}
+
+@keyframes ty-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes ty-shake {
+  20%,
+  60% {
+    transform: translateX(-7px);
+  }
+  40%,
+  80% {
+    transform: translateX(7px);
+  }
+}
+@keyframes ty-cheer {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  15%,
+  75% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@media (min-width: 641px) {
+  .ty-cheer {
+    left: auto;
+    right: 14px;
+    translate: none;
+  }
+}
+/* On a phone the keys run edge to edge, like the phone's own keyboard. */
+@media (max-width: 640px) {
+  .typing {
+    --key: calc((100vw - 58px) / 10);
+    padding: 8px 0 0;
+    gap: 8px;
+    grid-template-rows: auto auto minmax(120px, 1fr) auto;
+  }
+  .typing > :is(.ty-stats, .ty-race, .ty-card) {
+    width: calc(100% - 20px);
+  }
+  .ty-stats {
+    gap: 6px;
+  }
+  .ty-dial svg,
+  .ty-stat.extra {
+    display: none;
+  }
+  .ty-dial,
+  .ty-stat {
+    padding: 7px 10px;
+    border-radius: 13px;
+  }
+  .ty-dial > span {
+    min-width: 62px;
+  }
+  .ty-dial b,
+  .ty-stat b {
+    font-size: 1.35rem;
+  }
+  .ty-dial > span {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .ty-tools {
+    display: flex;
+  }
+  .ty-coming span:nth-child(3) {
+    display: none;
+  }
+  /* Over the words to come, never over the meaning. */
+  .ty-cheer {
+    top: auto;
+    bottom: 12px;
+  }
+  .ty-tools button {
+    min-width: 44px;
+    padding: 0 8px;
+  }
+  .ty-race {
+    padding: 38px 24px 6px;
+  }
+  .ty-okapi {
+    width: 48px;
+    height: 48px;
+    margin-left: -24px;
+  }
+  .typing > .ty-keys {
+    width: 100%;
+    gap: 7px;
+    padding: 9px 2px 10px;
+    border-radius: 18px 18px 0 0;
+  }
+  .ty-keys > div {
+    gap: 5px;
+  }
+  .ty-keys button {
+    height: clamp(38px, 7dvh, 54px);
+    border-radius: 8px;
+  }
+  .ty-keys button span {
+    border-radius: 8px;
+  }
+  .ty-sheet {
+    padding: 18px 14px;
+    gap: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .ty-stats {
+    gap: 4px;
+  }
+  .ty-dial,
+  .ty-stat {
+    padding: 6px;
+  }
+  .ty-dial > span {
+    min-width: 54px;
+  }
+  .typing small {
+    font-size: 0.78rem;
+  }
+  .ty-dial b,
+  .ty-stat b {
+    font-size: 1.12rem;
+  }
+  .ty-tools button {
+    min-width: 40px;
+    padding: 0 6px;
+    gap: 4px;
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 640px) and (max-height: 620px) {
+  .ty-card {
+    padding-block: 8px;
+    gap: 4px;
+  }
+  .ty-race {
+    padding-top: 30px;
+  }
+  .ty-okapi {
+    width: 40px;
+    height: 40px;
+    margin-left: -20px;
+  }
+  .ty-letters {
+    margin-top: 0;
+    border-width: 4px;
+  }
+}
+/* A short window gives the word the room. */
+@media (max-height: 640px) and (min-width: 641px) {
+  .typing {
+    --key: min(48px, (100vw - 48px) / 11.2);
+    gap: 8px;
+    padding-block: 8px;
+  }
+  .ty-race {
+    display: none;
+  }
+  .typing {
+    grid-template-rows: auto minmax(120px, 300px) auto;
+  }
+  .typing > .ty-keys {
+    padding: 8px;
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing *,
+  .typing *::after {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+  .ty-letters.shake {
+    animation: none;
+  }
+}

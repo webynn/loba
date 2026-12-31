@@ -7,6 +7,7 @@ import { game, actions } from '../game/store'
 import { SpeakingPage } from '../components/KapiSpeak'
 import { usePractice } from '../practice/usePractice'
 import { Arcade } from '../practice/Arcade'
+import { Typing } from '../practice/Typing'
 import { embedded } from '../practice/deck'
 import { Beats, Books, Guess, Phrasebook } from '../practice/Activities'
 import { LeagueView } from '../practice/LeagueView'
@@ -37,7 +38,7 @@ function Play() {
   const owner = useQuery({
     queryKey: ['practice-id', email],
     queryFn: () => digest(email || 'offline'),
-    enabled: arcade || id === 'phrase',
+    enabled: arcade || id === 'phrase' || id === 'typing',
     retry: false,
   })
   const storage = 'cl.play.' + owner.data + '.' + s.lang + '.' + id
@@ -75,7 +76,7 @@ function Play() {
           <span>{s.xp} XP</span>
         </header>
       )}
-      {(arcade || id === 'phrase') && !owner.data && (
+      {(arcade || id === 'phrase' || id === 'typing') && !owner.data && (
         <div className="center-screen">
           {owner.isError ? (
             <p role="alert">
@@ -95,6 +96,7 @@ function Play() {
       {id === 'chat' && <KapiChat />}
       {id === 'guess' && <Guess words={pool} />}
       {id === 'phrase' && owner.data && <Phrasebook words={[...pool, ...sentences]} storage={storage} />}
+      {id === 'typing' && owner.data && <Typing key={storage} storage={storage} />}
       {id === 'books' && <Books />}
       {(id === 'beats' || id === 'radio') && <Beats radio={id === 'radio'} />}
     </main>

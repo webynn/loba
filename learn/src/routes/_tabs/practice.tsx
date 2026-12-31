@@ -9,11 +9,11 @@ export const Route = createFileRoute('/_tabs/practice')({
     search.shelf === 1 || search.shelf === 2 ? { shelf: search.shelf } : {},
   component: PracticePage,
 })
-const icons = import.meta.glob('../../practice/art/*.webp', { eager: true, import: 'default' }) as Record<
+const icons = import.meta.glob('../../practice/art/*.{webp,svg}', { eager: true, import: 'default' }) as Record<
   string,
   string
 >
-const art = (name: string) => icons['../../practice/art/' + name + '.webp']
+const art = (name: string) => icons['../../practice/art/' + name + '.webp'] ?? icons['../../practice/art/' + name + '.svg']
 function PracticePage() {
   const { t, tr, pool, lingala, league, radio, shelves, canJoin } = usePractice()
   const { shelf = 0 } = Route.useSearch()
