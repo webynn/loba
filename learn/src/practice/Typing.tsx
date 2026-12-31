@@ -83,7 +83,12 @@ export function Typing({ storage }: { storage: string }) {
   const [saved, setSaved] = useState(() => load(storage))
   const [touch] = useState(() => matchMedia('(pointer: coarse)').matches)
   const [layout, setLayout] = useState<Layout>(() => {
-    const kept = localStorage.getItem(LAYOUT)
+    let kept: string | null = null
+    try {
+      kept = localStorage.getItem(LAYOUT)
+    } catch {
+      /* Storage is blocked. Guess from the language. */
+    }
     return kept === 'azerty' || kept === 'qwertz' || kept === 'qwerty' ? kept : /^fr(-(FR|BE))?$/.test(navigator.language) ? 'azerty' : /^de/.test(navigator.language) ? 'qwertz' : 'qwerty'
   })
   // Levels are cut once per visit, so finishing a lesson elsewhere never moves the words under a round.
